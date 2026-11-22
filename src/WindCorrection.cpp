@@ -41,6 +41,48 @@ bool correction_row_valid(const correction_row &r)
     return slope_ok(prev_da, 10L * (180 - prev_angle));
 }
 
+// d_speed of a row at integer angle x (0..180) as the exact fraction
+// num/den (den > 0): the same piecewise-linear shape row_lookup() uses, with
+// the taper to 0 at 0 and 180 deg.
+static void row_d_speed_at(const correction_row &r, int x, long &num, long &den)
+{
+    int xs[CORRECTION_ANCHORS + 2];
+    long vs[CORRECTION_ANCHORS + 2];
+    xs[0] = 0;
+    vs[0] = 0;
+    for (int i = 0; i < CORRECTION_ANCHORS; i++)
+    {
+        xs[i + 1] = r.anchors[i].angle;
+        vs[i + 1] = r.anchors[i].d_speed;
+    }
+    xs[CORRECTION_ANCHORS + 1] = 180;
+    vs[CORRECTION_ANCHORS + 1] = 0;
+    int i = 0;
+    while (i < CORRECTION_ANCHORS && x > xs[i + 1])
+        i++;
+    den = xs[i + 1] - xs[i];
+    num = vs[i] * den + (vs[i + 1] - vs[i]) * (x - xs[i]);
+}
+
+// Both rows' d_speed are piecewise linear in angle, so their difference is
+// too: it peaks at a breakpoint of either row. Check the limit at each one.
+static bool rows_slope_ok(const correction_row &a, const correction_row &b)
+{
+    long dtws = (long)b.tws - (long)a.tws;
+    for (int k = 0; k < 2 * CORRECTION_ANCHORS; k++)
+    {
+        int x = (k < CORRECTION_ANCHORS) ? a.anchors[k].angle : b.anchors[k - CORRECTION_ANCHORS].angle;
+        long na, da, nb, db;
+        row_d_speed_at(a, x, na, da);
+        row_d_speed_at(b, x, nb, db);
+        // 2 * |nb/db - na/da| <= dtws, cross-multiplied
+        long long diff = (long long)nb * da - (long long)na * db;
+        if (2 * (diff < 0 ? -diff : diff) > (long long)dtws * da * db)
+            return false;
+    }
+    return true;
+}
+
 bool correction_table_valid(const correction_table &t)
 {
     if (t.enabled > 1 || t.n_rows > CORRECTION_MAX_ROWS)
@@ -54,9 +96,8 @@ bool correction_table_valid(const correction_table &t)
             const correction_row &a = t.rows[i - 1], &b = t.rows[i];
             if (b.tws <= a.tws)
                 return false;
-            for (int j = 0; j < CORRECTION_ANCHORS; j++)
-                if (!slope_ok(b.anchors[j].d_speed - a.anchors[j].d_speed, b.tws - a.tws))
-                    return false;
+            if (!rows_slope_ok(a, b))
+                return false;
         }
     }
     return true;

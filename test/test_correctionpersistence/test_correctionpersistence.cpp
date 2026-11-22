@@ -116,6 +116,59 @@ void test_corrupt_block(void)
     TEST_ASSERT_EQUAL_UINT8(0, t.n_rows);
 }
 
+static void store_raw(uint8_t version, const correction_table &t)
+{
+    uint8_t hdr[2] = {CORRECTION_EEPROM_MAGIC, version};
+    mockEEPROM.set_data(CORRECTION_EEPROM_OFFSET, hdr, 2);
+    mockEEPROM.set_data(CORRECTION_EEPROM_OFFSET + 2, (const uint8_t *)&t, sizeof(t));
+}
+
+void test_write_uses_current_version(void)
+{
+    CorrectionPersistence p;
+    TEST_ASSERT_TRUE(p.write(make_t1()));
+    mockEEPROM.begin(EEPROM_TOTAL_SIZE); // write() ended its session
+    TEST_ASSERT_EQUAL_UINT8(CORRECTION_EEPROM_VERSION, mockEEPROM.read(CORRECTION_EEPROM_OFFSET + 1));
+    TEST_ASSERT_EQUAL_UINT8(2, CORRECTION_EEPROM_VERSION);
+}
+
+// Review finding: a table stored by older firmware is read only if it still
+// passes the current validation; otherwise it is ignored (and logged).
+void test_previous_version_valid_table_is_kept(void)
+{
+    correction_table t1 = make_t1();
+    store_raw(CORRECTION_EEPROM_VERSION_PREVIOUS, t1);
+    CorrectionPersistence p;
+    correction_table t = filled();
+    TEST_ASSERT_TRUE(p.read(t));
+    TEST_ASSERT_EQUAL_MEMORY(&t1, &t, sizeof(t));
+}
+
+void test_previous_version_table_failing_new_rules_is_ignored(void)
+{
+    correction_table steep;
+    correction_clear(steep);
+    steep.n_rows = 2;
+    // different anchor angles, 1 kn jump over 1 kn of TWS: only the new rules reject it
+    steep.rows[0] = {100, {{10, 0, 0}, {20, 0, 10}, {30, 0, 0}}};
+    steep.rows[1] = {110, {{100, 0, 0}, {110, 0, 10}, {170, 0, 0}}};
+    store_raw(CORRECTION_EEPROM_VERSION_PREVIOUS, steep);
+    CorrectionPersistence p;
+    correction_table t = filled();
+    TEST_ASSERT_FALSE(p.read(t));
+    TEST_ASSERT_EQUAL_UINT8(0, t.enabled);
+    TEST_ASSERT_EQUAL_UINT8(0, t.n_rows);
+}
+
+void test_unknown_version_is_ignored(void)
+{
+    store_raw(CORRECTION_EEPROM_VERSION + 1, make_t1());
+    CorrectionPersistence p;
+    correction_table t = filled();
+    TEST_ASSERT_FALSE(p.read(t));
+    TEST_ASSERT_EQUAL_UINT8(0, t.n_rows);
+}
+
 int main(int argc, char **argv)
 {
     (void)argc;
@@ -126,5 +179,9 @@ int main(int argc, char **argv)
     RUN_TEST(test_old_image_keeps_configuration);
     RUN_TEST(test_config_write_does_not_clobber_table);
     RUN_TEST(test_corrupt_block);
+    RUN_TEST(test_write_uses_current_version);
+    RUN_TEST(test_previous_version_valid_table_is_kept);
+    RUN_TEST(test_previous_version_table_failing_new_rules_is_ignored);
+    RUN_TEST(test_unknown_version_is_ignored);
     return UNITY_END();
 }

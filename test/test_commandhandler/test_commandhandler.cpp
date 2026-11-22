@@ -79,7 +79,12 @@ public:
 };
 
 static int table_changed_calls = 0;
-static void on_table_changed() { table_changed_calls++; }
+static correction_table last_committed;
+static void on_table_changed(const correction_table &committed)
+{
+    table_changed_calls++;
+    last_committed = committed;
+}
 
 #define TEST_CONTEXT                                        \
     configuration conf;                                     \
@@ -712,6 +717,40 @@ void test_command_table_clear(void)
     TEST_ASSERT_EQUAL_INT(3, table_changed_calls);
 }
 
+// Review finding: a row that breaks the slope limits against its neighbours is
+// not a "table full" error.
+void test_command_table_upsert_conflict_is_not_table_full(void)
+{
+    TEST_CONTEXT
+    TEST_ASSERT_EQUAL(CommandResult::SUCCESS, handler.exec_command("U10.0,40,0,0,95,0,0,150,0,0"));
+    correction_table before = table;
+    // +2 kn over 1 kn of TWS
+    TEST_ASSERT_EQUAL(CommandResult::TABLE_CONFLICT, handler.exec_command("U11.0,40,0,2.0,95,0,0,150,0,0"));
+    TEST_ASSERT_EQUAL_MEMORY(&before, &table, sizeof(table));
+    TEST_ASSERT_EQUAL_INT(1, tablePersistence.writes);
+    TEST_ASSERT_EQUAL_INT(1, table_changed_calls);
+}
+
+void test_command_table_upsert_conflict_when_replacing_in_full_table(void)
+{
+    TEST_CONTEXT
+    char cmd[64];
+    for (int i = 1; i <= CORRECTION_MAX_ROWS; i++)
+    {
+        snprintf(cmd, sizeof(cmd), "U%d.0,40,-3.5,0.0,95,-1.0,0.0,150,2.0,0.5", i);
+        TEST_ASSERT_EQUAL(CommandResult::SUCCESS, handler.exec_command(cmd));
+    }
+    // existing row, so the table is not the problem: 1.4 kn over 1 kn of TWS
+    TEST_ASSERT_EQUAL(CommandResult::TABLE_CONFLICT, handler.exec_command("U5.0,40,-3.5,1.4,95,-1.0,0.0,150,2.0,0.5"));
+}
+
+void test_command_table_callback_gets_committed_table(void)
+{
+    TEST_CONTEXT
+    TEST_ASSERT_EQUAL(CommandResult::SUCCESS, handler.exec_command(ROW10));
+    TEST_ASSERT_EQUAL_MEMORY(&table, &last_committed, sizeof(table));
+}
+
 void test_command_table_full_rejected(void)
 {
     TEST_CONTEXT
@@ -843,6 +882,9 @@ void setup(void)
     RUN_TEST(test_command_table_enable_invalid);
     RUN_TEST(test_command_table_delete);
     RUN_TEST(test_command_table_clear);
+    RUN_TEST(test_command_table_upsert_conflict_is_not_table_full);
+    RUN_TEST(test_command_table_upsert_conflict_when_replacing_in_full_table);
+    RUN_TEST(test_command_table_callback_gets_committed_table);
     RUN_TEST(test_command_table_full_rejected);
     RUN_TEST(test_command_table_invalid_row_rejected);
     RUN_TEST(test_command_table_write_error_leaves_table);

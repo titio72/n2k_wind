@@ -47,6 +47,21 @@ void test_table_ids(void)
     TEST_ASSERT_EQUAL_HEX32(0x41D912FF, correction_table_id(t));
 }
 
+// Encoding once is enough: the table_id is in the payload header.
+void test_payload_table_id_matches_table_id(void)
+{
+    correction_table t = make_t1();
+    uint8_t buf[CORRECTION_MAX_PAYLOAD];
+    size_t n = encode_correction_table(t, 0x123, buf, sizeof(buf));
+    TEST_ASSERT_TRUE(n > 0);
+    TEST_ASSERT_EQUAL_HEX32(correction_table_id(t), correction_payload_table_id(buf, n));
+    correction_clear(t);
+    n = encode_correction_table(t, 0x123, buf, sizeof(buf));
+    TEST_ASSERT_EQUAL_HEX32(0x41D912FF, correction_payload_table_id(buf, n));
+    TEST_ASSERT_EQUAL_HEX32(0, correction_payload_table_id(buf, 7));
+    TEST_ASSERT_EQUAL_HEX32(0, correction_payload_table_id(nullptr, 20));
+}
+
 void test_full_table_size(void)
 {
     correction_table t;
@@ -95,6 +110,7 @@ int main(int argc, char **argv)
     RUN_TEST(test_crc32_check_value);
     RUN_TEST(test_encode_t1_golden);
     RUN_TEST(test_table_ids);
+    RUN_TEST(test_payload_table_id_matches_table_id);
     RUN_TEST(test_full_table_size);
     RUN_TEST(test_buffer_too_small);
     RUN_TEST(test_status_byte);

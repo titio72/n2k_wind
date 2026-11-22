@@ -26,7 +26,7 @@
 void on_n2k_source(unsigned char old_src, unsigned char new_src);
 bool on_calibration_complete(const Range &s_range, const Range &c_range);
 void on_ble_command(const char *command);
-void on_table_changed();
+void on_table_changed(const correction_table &committed);
 void on_n2k_message(const tN2kMsg &msg);
 
 #pragma region Global objects
@@ -41,13 +41,20 @@ Calibration calibration(on_calibration_complete);
 BLEWind ble_wind(on_ble_command);
 N2KWind n2k_wind(on_n2k_message, on_n2k_source);
 ConfPersistence confPersistence;
-// BLE commands (NimBLE task) edit table_edit and raise table_changed;
-// the main loop adopts it into table_active (see _loop).
+// BLE commands (NimBLE task) edit table_edit. After each committed edit the
+// callback hands the whole table over in table_pending, under table_lock, and
+// the main loop adopts it into table_active (see manage_correction_table).
+// The main loop never reads table_edit after setup.
 correction_table table_edit;
 CorrectionPersistence correctionPersistence;
-volatile bool table_changed = false;
-correction_table table_active; // used by the main loop only
-uint32_t table_id = 0;          // correction_table_id(table_active)
+static portMUX_TYPE table_lock = portMUX_INITIALIZER_UNLOCKED;
+correction_table table_pending; // guarded by table_lock
+bool table_changed = false;     // guarded by table_lock
+correction_table table_active;  // used by the main loop only
+uint32_t table_id = 0;          // id of table_active
+// table_active encoded once (PGN 130900 payload = BLE characteristic value)
+uint8_t table_payload[CORRECTION_MAX_PAYLOAD];
+size_t table_payload_len = 0;
 BoatSpeed boat_speed;
 CommandHandler cmd_handler(conf, confPersistence, calibration, ble_wind, table_edit, correctionPersistence, on_table_changed);
 #pragma endregion
@@ -59,6 +66,15 @@ inline void on_timer(unsigned long t_micros)
   wind_direction.loop_micros(t_micros);
 }
 
+// Makes t the active table and encodes it once: the same payload feeds the
+// table_id, the N2K broadcast and the BLE characteristic.
+void adopt_table(const correction_table &t)
+{
+  table_active = t;
+  table_payload_len = encode_correction_table(table_active, N2K_MANIFACTURER_CODE, table_payload, sizeof(table_payload));
+  table_id = correction_payload_table_id(table_payload, table_payload_len);
+}
+
 void _setup()
 {
   Serial.begin(115200);
@@ -67,8 +83,7 @@ void _setup()
   // read configuration from eeprom
   confPersistence.read(conf);
   correctionPersistence.read(table_edit); // empty + disabled if missing/invalid
-  table_active = table_edit;
-  table_id = correction_table_id(table_active);
+  adopt_table(table_edit);
   WindSystem::enable_usb_tracing(true);
 
   // initialize wind measurement
@@ -88,7 +103,7 @@ void _setup()
   // initialize ble
   ble_wind.set_device_name(conf.ble_name);
   ble_wind.setup();
-  ble_wind.set_correction_table(table_active);
+  ble_wind.set_correction_table(table_payload, table_payload_len);
 
   Log::trace("[APP] Setup done\n");
 }
@@ -128,9 +143,13 @@ void on_ble_command(const char *command)
   CommandResult res = cmd_handler.exec_command(command);
 }
 
-void on_table_changed()
+// Runs on the BLE task, after the table was validated and persisted.
+void on_table_changed(const correction_table &committed)
 {
+  portENTER_CRITICAL(&table_lock);
+  table_pending = committed;
   table_changed = true;
+  portEXIT_CRITICAL(&table_lock);
 }
 
 // Called from n2k_wind.loop() (main loop)
@@ -154,29 +173,29 @@ void manage_correction_table(unsigned long t_ms)
 {
   static bool broadcast_done = false;
   static unsigned long last_broadcast = 0;
+  bool changed = false;
+  correction_table copy;
+  portENTER_CRITICAL(&table_lock);
   if (table_changed)
   {
     table_changed = false;
-    correction_table copy = table_edit;
-    // table_edit is written by the BLE task: if another edit raced with the
-    // copy (flag raised again, or a torn/invalid copy) retry on the next loop.
-    if (table_changed || !correction_table_valid(copy))
-    {
-      table_changed = true;
-      return;
-    }
-    table_active = copy;
-    table_id = correction_table_id(table_active);
+    copy = table_pending; // whole table: the BLE task writes it under the same lock
+    changed = true;
+  }
+  portEXIT_CRITICAL(&table_lock);
+  if (changed)
+  {
+    adopt_table(copy);
     Log::trace("[CORR] New table id {%08x} enabled {%d} rows {%d}\n", table_id, table_active.enabled, table_active.n_rows);
-    n2k_wind.send_correction_table(table_active);
-    ble_wind.set_correction_table(table_active);
+    n2k_wind.send_correction_table(table_payload, table_payload_len);
+    ble_wind.set_correction_table(table_payload, table_payload_len);
     broadcast_done = true;
     last_broadcast = t_ms;
   }
   else if ((!broadcast_done && t_ms >= CORRECTION_TABLE_FIRST_BROADCAST) ||
            (broadcast_done && (t_ms - last_broadcast) >= CORRECTION_TABLE_BROADCAST_PERIOD))
   {
-    n2k_wind.send_correction_table(table_active);
+    n2k_wind.send_correction_table(table_payload, table_payload_len);
     broadcast_done = true;
     last_broadcast = t_ms;
   }

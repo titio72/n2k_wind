@@ -13,7 +13,8 @@ enum class CommandResult : uint8_t
     INTERNAL_ERROR = 4,
     BUFFER_OVERFLOW = 5,
     WRITE_ERROR = 6,
-    UNKNOWN_COMMAND = 7
+    UNKNOWN_COMMAND = 7,
+    TABLE_CONFLICT = 8 // correction row breaks the slope limits against a neighbouring row
 };
 
 class Calibration;
@@ -23,8 +24,9 @@ class IBLEWind;
 struct correction_table;
 class CorrectionPersistence;
 
-// Called after an accepted, persisted change to the correction table.
-typedef void (*table_changed_callback)();
+// Called after an accepted, persisted change to the correction table, with the
+// table as committed. It runs on the caller's (BLE) task.
+typedef void (*table_changed_callback)(const correction_table &committed);
 
 class CommandHandler
 {

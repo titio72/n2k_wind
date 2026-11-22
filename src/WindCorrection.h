@@ -19,10 +19,11 @@
 // to correct: the sample passes through.
 #define CORRECTION_MIN_AWS_KN 0.1
 
-// Validation also bounds every correction slope to 0.5 (dA per degree of
-// angle, including the tapers to 0 at 0 and 180 deg; dS per knot of TWS,
-// including dS against the row's own TWS). Steeper tables fold the output
-// across itself and cannot be inverted by the router.
+// Validation also bounds every correction slope to 0.5: dA per degree of
+// angle (including the tapers to 0 at 0 and 180 deg), dS per knot of TWS
+// against the row's own TWS, and dS per knot of TWS between adjacent rows,
+// checked at every angle where either row has an anchor. Steeper tables fold
+// the output across itself and cannot be inverted by the router.
 
 struct correction_anchor
 {

@@ -67,6 +67,13 @@ uint32_t correction_table_id(const correction_table &t)
     return crc32_ieee(buf + CORRECTION_HEADER_SIZE, len - CORRECTION_HEADER_SIZE);
 }
 
+uint32_t correction_payload_table_id(const uint8_t *payload, size_t len)
+{
+    if (payload == nullptr || len < CORRECTION_HEADER_SIZE)
+        return 0;
+    return (uint32_t)payload[4] | ((uint32_t)payload[5] << 8) | ((uint32_t)payload[6] << 16) | ((uint32_t)payload[7] << 24);
+}
+
 uint8_t wind_ellipse_byte(double ellipse)
 {
     if (isnan(ellipse) || ellipse < 0.0)

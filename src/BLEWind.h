@@ -1,12 +1,13 @@
 #ifndef _BLE_WIND_H
 #define _BLE_WIND_H
+#include <stddef.h>
+#include <stdint.h>
 #include <BTInterface.h>
 #include "WindUtil.h"
 
 class Calibration;
 struct all_data;
 struct configuration;
-struct correction_table;
 
 typedef void (*on_command_callback)(const char *command);
 
@@ -28,8 +29,9 @@ public:
 
     void send_BLE(const configuration& conf, const all_data& wdata, const Calibration &calib);
 
-    // Sets the value of the table characteristic. Call after setup(), from the main loop.
-    void set_correction_table(const correction_table &t);
+    // Sets the value of the table characteristic to an encoded table payload
+    // (see CorrectionProtocol.h). Call after setup(), from the main loop.
+    void set_correction_table(const uint8_t *payload, size_t len);
 
     void loop(unsigned long milli_seconds);
 

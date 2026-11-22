@@ -29,6 +29,10 @@ size_t encode_correction_table(const correction_table &t, uint16_t manufacturer_
 
 uint32_t correction_table_id(const correction_table &t);
 
+// The table_id stored in an already encoded payload (bytes 4..7); 0 if the
+// payload is shorter than its header. Lets callers encode a table once.
+uint32_t correction_payload_table_id(const uint8_t *payload, size_t len);
+
 // PGN 130306 trailer. Byte 5 stays the standard wind reference (apparent),
 // so standard equipment sees a normal message. The last two bytes are
 // reserved in the standard; this sensor has always used them for the vane

@@ -50,16 +50,14 @@ void BLEWind::send_BLE(const configuration& conf, const all_data &wdata, const C
     }
 }
 
-void BLEWind::set_correction_table(const correction_table &t)
+void BLEWind::set_correction_table(const uint8_t *payload, size_t len)
 {
     // Set whether or not anybody is connected. It is read, not streamed: pushing it makes the
     // stack send it on the live connection, and the data indications stop on that connection.
-    uint8_t payload[CORRECTION_MAX_PAYLOAD];
-    size_t len = make_table_message(t, payload, sizeof(payload));
-    if (len == 0)
+    if (payload == nullptr || len == 0)
         Log::trace("[BLE] Correction table does not fit\n");
     else
-        bt.store_field_value(ble_table_handle, payload, (int)len);
+        bt.store_field_value(ble_table_handle, const_cast<uint8_t *>(payload), (int)len); // copied by the stack
 }
 
 void BLEWind::loop(unsigned long milli_seconds)

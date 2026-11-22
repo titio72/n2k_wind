@@ -273,6 +273,47 @@ void test_table_rejects_steep_speed_change_between_rows(void)
     TEST_ASSERT_FALSE(correction_table_valid(t));
 }
 
+// Review finding: the slope between rows must hold at every angle, not only
+// between anchors with the same index. These rows have different anchor
+// angles, so an anchor-by-anchor comparison sees no difference at all.
+void test_table_rejects_steep_speed_change_with_different_anchor_angles(void)
+{
+    correction_table t;
+    correction_clear(t);
+    t.n_rows = 2;
+    // +1 kn peak at 20 deg; the second row is flat there. 1 kn over 1 kn of TWS.
+    t.rows[0] = {100, {{10, 0, 0}, {20, 0, 10}, {30, 0, 0}}};
+    t.rows[1] = {110, {{100, 0, 0}, {110, 0, 10}, {170, 0, 0}}};
+    TEST_ASSERT_FALSE(correction_table_valid(t));
+
+    // peak of the first row falls inside a segment of the second row
+    t.rows[0] = {100, {{50, 0, 0}, {60, 0, 10}, {70, 0, 0}}};
+    t.rows[1] = {110, {{40, 0, 0}, {95, 0, 0}, {150, 0, 0}}};
+    TEST_ASSERT_FALSE(correction_table_valid(t));
+
+    // upsert refuses it and leaves the table alone
+    correction_table u;
+    correction_clear(u);
+    TEST_ASSERT_TRUE(correction_upsert(u, {100, {{50, 0, 0}, {60, 0, 10}, {70, 0, 0}}}));
+    correction_table before = u;
+    TEST_ASSERT_FALSE(correction_upsert(u, {110, {{40, 0, 0}, {95, 0, 0}, {150, 0, 0}}}));
+    TEST_ASSERT_EQUAL_MEMORY(&before, &u, sizeof(u));
+}
+
+void test_table_accepts_gentle_speed_change_with_different_anchor_angles(void)
+{
+    correction_table t;
+    correction_clear(t);
+    t.n_rows = 2;
+    t.rows[0] = {100, {{10, 0, 0}, {20, 0, 0}, {30, 0, 0}}};
+    // 1 kn over 2 kn of TWS: exactly on the limit (inclusive)
+    t.rows[1] = {120, {{40, 0, 10}, {95, 0, 0}, {150, 0, 0}}};
+    TEST_ASSERT_TRUE(correction_table_valid(t));
+    // just over
+    t.rows[1].anchors[0].d_speed = 11;
+    TEST_ASSERT_FALSE(correction_table_valid(t));
+}
+
 void test_delete(void)
 {
     correction_table t = make_t1();
@@ -359,6 +400,8 @@ int runUnityTests(void)
     RUN_TEST(test_upsert_invalid_rows_rejected);
     RUN_TEST(test_row_rejects_folding_slopes);
     RUN_TEST(test_table_rejects_steep_speed_change_between_rows);
+    RUN_TEST(test_table_rejects_steep_speed_change_with_different_anchor_angles);
+    RUN_TEST(test_table_accepts_gentle_speed_change_with_different_anchor_angles);
     RUN_TEST(test_delete);
     RUN_TEST(test_table_valid);
     RUN_TEST(test_parse_row);

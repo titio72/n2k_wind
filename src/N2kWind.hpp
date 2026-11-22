@@ -68,20 +68,19 @@ public:
         }
     }
 
-    // Proprietary fast-packet PGN 130900 with the active correction table.
-    void send_correction_table(const correction_table &t)
+    // Proprietary fast-packet PGN 130900 with the active correction table,
+    // already encoded (encode_correction_table with N2K_MANIFACTURER_CODE).
+    void send_correction_table(const uint8_t *payload, size_t len)
     {
         if (N2K_ENABLED)
         {
-            uint8_t buf[CORRECTION_MAX_PAYLOAD];
-            size_t len = encode_correction_table(t, N2K_MANIFACTURER_CODE, buf, sizeof(buf));
-            if (len == 0)
+            if (payload == nullptr || len == 0)
                 return;
             tN2kMsg msg(n2k.get_source());
             msg.SetPGN(CORRECTION_PGN);
             msg.Priority = 7;
             for (size_t i = 0; i < len; i++)
-                msg.AddByte(buf[i]);
+                msg.AddByte(payload[i]);
             bool ok = n2k.send_msg(msg);
             Log::trace("[N2K] Correction table sent {%d bytes} {%s}\n", (int)len, ok ? "OK" : "KO");
         }

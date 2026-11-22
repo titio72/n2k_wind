@@ -34,7 +34,7 @@ struct CommandContext
         }
         table = edited;
         if (on_table_changed)
-            on_table_changed();
+            on_table_changed(table);
         return CommandResult::SUCCESS;
     }
 };
@@ -278,7 +278,15 @@ CommandResult command_table_upsert(CommandContext &ctx, const char *command_valu
         return CommandResult::INVALID_FORMAT;
     correction_table edited = ctx.table;
     if (!correction_upsert(edited, row))
-        return CommandResult::OUT_OF_RANGE; // row was valid, so the table is full
+    {
+        // the row is valid on its own: either the table is full or the row
+        // breaks the slope limits against a neighbour
+        bool replaces = false;
+        for (int i = 0; i < ctx.table.n_rows; i++)
+            replaces = replaces || ctx.table.rows[i].tws == row.tws;
+        bool full = !replaces && ctx.table.n_rows >= CORRECTION_MAX_ROWS;
+        return full ? CommandResult::OUT_OF_RANGE : CommandResult::TABLE_CONFLICT;
+    }
     return ctx.commit_table(edited);
 }
 
