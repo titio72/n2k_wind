@@ -85,6 +85,7 @@ struct all_data
 {
   // system data
   uint8_t n2k_err = 1;
+  unsigned long n2k_rx_dropped = 0; // received CAN frames lost since boot
   unsigned long heap = 0;
 
   wind_data wind;

@@ -3,6 +3,7 @@
 
 #include <N2K.h>
 #include <Log.h>
+#include "Constants.h"
 #include "WindUtil.h"
 #include "WindCorrection.h"
 #include "CorrectionProtocol.h"
@@ -26,6 +27,7 @@ public:
             n2k.add_pgn(130306L);
             n2k.add_pgn(CORRECTION_PGN);
             n2k.add_rx_pgn(128259L); // STW for the correction table
+            n2k.set_rx_queue_size(N2K_RX_QUEUE_SIZE);
             n2k_device_info info;
             info.ModelSerialCode = N2K_MODEL_SERIAL_CODE;
             info.ProductCode = N2K_PRODUCT_CODE;
@@ -103,6 +105,12 @@ public:
     bool is_n2k_err()
     {
         return n2k_err;
+    }
+
+    // received CAN frames lost since boot
+    unsigned long get_rx_dropped()
+    {
+        return last_stats.dropped;
     }
 
 private:
