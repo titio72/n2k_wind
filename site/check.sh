@@ -19,4 +19,10 @@ grep -q 'esp32-c3-seeed_1_0' site/docs/flash.md || fail "flash: v1.0 env missing
 ! grep -q 'seeed_2_0' site/docs/flash.md || fail "flash: mentions the v2.0 env"
 grep -q 130306 site/docs/reference.md && grep -q 128259 site/docs/reference.md || fail "reference: PGNs missing"
 grep -qi apache site/docs/reference.md || fail "reference: licence missing"
+# app page (Task 4)
+for n in wind calibration adjust correction settings; do
+  [ -s "site/docs/img/app/$n.png" ] || fail "missing screenshot $n.png"
+  grep -q "img/app/$n.png" site/docs/app.md || fail "app.md does not show $n.png"
+done
+grep -qi 'sample data' site/docs/app.md || fail "app.md: screenshots not captioned as sample data"
 echo "ALL CHECKS PASSED"

@@ -16,7 +16,7 @@ own tools. Each command is the letter followed by its value, e.g. `O-5` sets a �
 | Letter | Command | Value |
 |---|---|---|
 | `O` | Direction offset | −360 … 360 degrees |
-| `K` | Speed adjustment | 0 … 255 percent |
+| `K` | Speed adjustment | 0 … 255, in hundredths (100 = ×1.00) |
 | `Q` | Direction smoothing | 0 … 100 |
 | `W` | Speed smoothing | 0 … 100 |
 | `V` | Vane type | 0 = ST50, 1 = ST60 |

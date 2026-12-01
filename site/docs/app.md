@@ -1,4 +1,84 @@
-# Install the app
+# 4. Install the app
 
-!!! note "Coming soon"
-    This page is being written.
+**NMEAWind2** is the Android app that talks to the board over Bluetooth. You need it to
+calibrate and set up the board, and it's a handy wind display too.
+
+## Install
+
+1. On your phone, open the
+   [WindXAndroid releases page](https://github.com/titio72/WindXAndroid/releases)
+   and download the latest `.apk` (currently 0.1.0, a pre-release).
+2. Open the downloaded file. Android asks you to allow installing apps from your browser
+   or file manager: allow it for this install.
+3. Open the app and allow **Bluetooth** access when asked.
+
+## Connect
+
+Power the board. Swipe to the last page, **Devices**, and tap your board in the list. It's
+called `WindSensor` unless you've renamed it. The bar at the bottom turns green and says
+**Connected**. The app remembers the board and reconnects by itself next time. The ⚙ in the
+bottom bar takes you back to the Devices page.
+
+## A tour of the pages
+
+Swipe left and right to move between pages. The screenshots below show **sample data**.
+
+### Wind
+
+<figure markdown>
+  ![Wind page: wind dial with 12.4 kn apparent wind speed at 38° to starboard](img/app/wind.png){ width="300" loading=lazy }
+  <figcaption>Wind page (sample data)</figcaption>
+</figure>
+
+The live wind dial, with the apparent wind speed in the middle. The pointer shows the
+apparent wind angle sent to the network. Below the dial: the **Ellipse** quality
+of the vane signal, the **Vane** type, and the angle (S = starboard, P = port). **Speed 𝛂**
+and **Direction 𝛂** set the smoothing ([details](calibrate.md#5-smoothing-wind)).
+
+### Calibration
+
+<figure markdown>
+  ![Calibration page: auto calibration running with coverage bar and score](img/app/calibration.png){ width="300" loading=lazy }
+  <figcaption>Calibration page (sample data)</figcaption>
+</figure>
+
+Raw angle, speed and pulse frequency, plus the **auto calibration**: coverage of the
+circle so far, the score against the threshold, and the live SIN and COS readings inside
+their ranges. See [Direction calibration](calibrate.md#2-direction-calibration-calibration).
+
+### Adjust
+
+<figure markdown>
+  ![Adjust page: sin and cos ranges, offset and speed adjustment](img/app/adjust.png){ width="300" loading=lazy }
+  <figcaption>Adjust page (sample data)</figcaption>
+</figure>
+
+Fine-tuning by hand: the SIN and COS ranges (with a selectable **Step**), the direction
+**Offset** and the **Speed adjustment**. See [Direction offset](calibrate.md#3-direction-offset-adjust).
+
+### Correction
+
+<figure markdown>
+  ![Correction page: correction switch on, four-row table in sync with the sensor](img/app/correction.png){ width="300" loading=lazy }
+  <figcaption>Correction page (sample data)</figcaption>
+</figure>
+
+The upwash correction table: switch it on or off, see what it's correcting right now, edit
+values (tap one, then use − / + with the chosen step), add or delete rows, import a table or
+clear it. **In sync** means the board holds exactly the table you see.
+See [Upwash correction table](calibrate.md#6-upwash-correction-table-correction-optional).
+
+### Settings
+
+<figure markdown>
+  ![Settings page: device name, vane type, USB debug log](img/app/settings.png){ width="300" loading=lazy }
+  <figcaption>Settings page (sample data)</figcaption>
+</figure>
+
+The board's Bluetooth **Device name**, the **Vane type** (ST50/ST60), the **USB debug log**
+switch, and two diagnostics: free memory and the board's NMEA 2000 address (**N2K source**).
+
+## Source code
+
+The app is open source (Apache 2.0):
+[github.com/titio72/WindXAndroid](https://github.com/titio72/WindXAndroid).

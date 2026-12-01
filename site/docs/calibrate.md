@@ -40,7 +40,7 @@ wind angle reads 0°.
 
 ## 4. Speed adjustment: **Adjust**
 
-**Speed adjustment** scales the wind speed, in percent: 100 means no change. Use it to match
+**Speed adjustment** multiplies the wind speed: 1.00 means no change. Use it to match
 a trusted reference.
 
 ## 5. Smoothing: **Wind**
