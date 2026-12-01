@@ -22,8 +22,10 @@ round a full circle.
 3. Watch **Coverage**: the dial fills in as the vane passes through each direction.
    **Score** says how good the samples are.
 4. When the score reaches the **Score threshold**, the board applies and saves the new
-   calibration by itself. **Commit** applies it right away with the samples collected so far.
-   **Cancel** stops the calibration and keeps the old one.
+   calibration by itself. **Cancel** throws away the samples collected so far and starts
+   collecting again. (**Commit** is only available while auto calibration is off.)
+5. When you're happy with the result, switch **Auto calibration** off. Otherwise it keeps
+   running and calibrates again whenever it collects a new full circle.
 
 **Ellipse** shows how round the circle traced by the two signals is: close to 1.00 is good.
 
@@ -53,18 +55,22 @@ steadier, slower reading. Higher values react faster but jump around more.
 On the wind, the sails bend the airflow around the mast. The masthead sees the wind further
 from the bow than it really is, and the error changes with wind strength. As a result, the
 true wind direction you see changes when you tack. The correction table fixes this
-the way high-end systems do. For each true wind speed (TWS) it holds up to three anchor points,
-each with a true wind angle, an angle correction and a speed correction. The board uses boat
+the way high-end systems do. For each true wind speed (TWS) it holds three anchor points,
+each with a true wind angle, an angle correction (dA) and a speed correction (dS). The board uses boat
 speed from the network (PGN 128259) to work out true wind, applies the correction, and
 sends the corrected apparent wind.
 
+**Sign of the corrections:** positive dA moves the angle away from the bow (wider), negative
+dA moves it towards the bow. A masthead that reads too wide needs **negative** dA. Positive dS
+adds wind speed, negative dS removes it.
+
 - **Add row**, tap a value to change it, **Delete row**. The table holds up to 10 rows.
 - **Import…**: paste or open lines in this format (knots and degrees, one row per line;
-  `#` starts a comment, an optional leading `U` is ignored):
+  lines starting with `#` are comments, an optional leading `U` is ignored):
 
     ```text
     # tws, angle1, dA1, dS1, angle2, dA2, dS2, angle3, dA3, dS3
-    10.0, 40, 6.0, 0.4, 90, 3.0, 0.2, 150, 1.0, 0.0
+    10.0, 40, -6.0, -0.4, 90, -3.0, -0.2, 150, -1.0, 0.0
     ```
 
 - Turn the correction on or off with the **Correction** switch. While it's on, the board
@@ -75,7 +81,3 @@ sends the corrected apparent wind.
     between neighbouring rows (more than 0.5° per degree, or 0.5 kn per knot), and it never
     corrects by more than 30° or 10 kn.
 
-## Start over
-
-The **X** command (factory reset, see [Reference](reference.md#bluetooth-commands)) restores
-the default calibration and clears the correction table.

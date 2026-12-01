@@ -25,7 +25,7 @@ own tools. Each command is the letter followed by its value, e.g. `O-5` sets a â
 | `R` | Commit the auto calibration | none |
 | `A` | Abort the auto calibration | none |
 | `S` | Set calibration by hand | `sinLow|sinHigh|cosLow|cosHigh`, 0 â€¦ 4095 |
-| `X` | Factory reset (calibration and correction table) | none |
+| `X` | Reset **all** settings to defaults (calibration, offset, smoothing, speed adjustment, vane type back to ST50, name back to `Wind`, USB log on) and clear the correction table (not available in the app). | none |
 | `N` | Bluetooth device name | text |
 | `D` | USB debug log | 0 = off, 1 = on |
 | `H` | Heartbeat (keeps the connection alive) | none |
@@ -38,7 +38,7 @@ own tools. Each command is the letter followed by its value, e.g. `O-5` sets a â
 
 ??? question "No wind on the chartplotter"
     - Check the board has power: 12 V between J6 pins 3 and 4.
-    - Check JP4 is fitted, and JP1 is open unless the board is at a backbone end.
+    - Check JP4 is fitted and JP1 is open.
     - Open the serial monitor ([Flash the firmware](flash.md#check-it-runs)) and look
       at the error counters.
     - Some plotters need the new device selected as the wind source.

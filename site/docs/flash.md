@@ -33,7 +33,7 @@ pio run -e esp32-c3-seeed_1_0 -t upload
 !!! tip "Upload port"
     `platformio.ini` sets the upload port to `/dev/ttyACM0`, the usual name on Linux. On
     Windows (`COM3`, `COM4`…) or macOS (`/dev/cu.usbmodem…`), change `upload_port` in the
-    `[env:esp32-c3-seeed_1_0]` section, or delete that line and let PlatformIO find the board.
+    `[env:esp32-c3-seeed_1_0]` section to your port. The serial monitor uses the same setting.
     If the upload doesn't start, hold the XIAO's **BOOT** button while you plug it in.
 
 ## Check it runs
@@ -44,8 +44,8 @@ Open the serial monitor:
 pio device monitor -e esp32-c3-seeed_1_0
 ```
 
-The board stays quiet until you turn on **USB debug log** on the app's Settings page. Then
-it prints a status line continuously, like this:
+The board prints a status line continuously, like this (you can turn it off with **USB debug
+log** on the app's Settings page):
 
 ```text
 [APP] Wind ST50 Sin/Cos {2051[1020..3080]/2049[1018..3077] 1.0} Dir { 42.0[ 41.8]} Speed {11.9Kn/12.1Hz} Auto {0} Err {0 0} RxDrop {0}

@@ -41,12 +41,21 @@ drop cable (field-attachable connectors work too) and crimp a JST EH housing on 
 | 4 | GND (NET-C) | Black |
 | — | Shield (drain) | Bare: leave unconnected at this end |
 
+!!! danger "No reverse-polarity protection"
+    The v1.0 board has **no reverse-polarity protection** on J6: 12 V goes straight to C6
+    and the regulators. A housing crimped the wrong way round puts 12 V on the CAN lines
+    and reverses C6. Check the pin order against the table, and the check below, before
+    you plug in.
+
+Check before the first connection:
+
+1. Plug the drop cable into a powered backbone, but **not** into the board yet.
+2. At the crimped JST housing, measure **+12 V** on position 3 against position 4 (positive
+   on 3), and check that positions 1 and 2 don't carry 12 V.
+3. Only then plug the housing into J6, matching position 1 to J6 pin 1.
+
 Plug the drop cable into a free T-piece on the backbone. Keep JP1 (termination) open: see
 [Jumpers](build-board.md#jumpers).
-
-!!! tip "Check before you connect"
-    With the drop cable plugged into a powered backbone but not yet into the board, measure
-    12 V between the red and black wires.
 
 ## Where to put the board
 

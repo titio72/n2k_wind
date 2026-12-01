@@ -5,17 +5,22 @@ calibrate and set up the board, and it's a handy wind display too.
 
 ## Install
 
+!!! danger "TODO (owner): publish the app"
+    The [WindXAndroid releases page](https://github.com/titio72/WindXAndroid/releases)
+    has no release yet, and the app can't be built by others because it uses the private
+    `marine-kit` library. Publish an APK release before publishing this page.
+
 1. On your phone, open the
    [WindXAndroid releases page](https://github.com/titio72/WindXAndroid/releases)
-   and download the latest `.apk` (currently 0.1.0, a pre-release).
+   and download the latest `.apk`.
 2. Open the downloaded file. Android asks you to allow installing apps from your browser
    or file manager: allow it for this install.
-3. Open the app and allow **Bluetooth** access when asked.
+3. Open the app (it's called **N2KWind** on your phone) and allow **Bluetooth** access when asked.
 
 ## Connect
 
 Power the board. Swipe to the last page, **Devices**, and tap your board in the list. It's
-called `WindSensor` unless you've renamed it. The bar at the bottom turns green and says
+called `Wind` unless you've renamed it. The bar at the bottom turns green and says
 **Connected**. The app remembers the board and reconnects by itself next time. The ⚙ in the
 bottom bar takes you back to the Devices page.
 

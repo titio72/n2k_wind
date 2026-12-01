@@ -63,7 +63,7 @@ Work from the lowest parts to the tallest, so the board sits flat on the bench w
 solder:
 
 1. **The two SMD parts first**, D2 and U1, while nothing else is in the way. Tack one pin,
-   check alignment, then do the rest.
+   check alignment, then do the rest. **Read the U1 warning below first.**
 2. Resistors R1–R12.
 3. Ceramic capacitors C1–C5, C7, C8.
 4. The U4 socket (or U4), the LED D1 (long leg is +).
@@ -75,8 +75,16 @@ solder:
 Before inserting the XIAO and U4, power the board from 12 V and check with a multimeter
 that you read **8 V, 5 V and 3.3 V** on the C5, C2 and C1/C3 pads.
 
+!!! danger "TODO (owner): U1 is wired backwards on the v1.0 PCB"
+    In the v1.0 design files, U1's power pins are swapped: pad 3 (the chip's GND pin) is
+    on 3.3 V and pad 5 (the chip's VCC pin) is on ground. A U1 soldered as the footprint
+    shows is powered in reverse: the wind speed won't work and the chip can drag down
+    the 3.3 V supply. The v2.x boards fix this. Document the fix used on the working v1.0
+    board (a bodge, or a corrected PCB) before publishing this page.
+
 !!! note "The LED"
-    The v1.0 firmware build doesn't drive the LED, so D1 and R4 can be left off.
+    The v1.0 firmware build doesn't drive the LED, and the LED footprint on v1.0 is also
+    reversed. Leave D1 and R4 off.
 
 ## Jumpers
 
@@ -85,7 +93,7 @@ that you read **8 V, 5 V and 3.3 V** on the C5, C2 and C1/C3 pads.
 | **JP1** | The 120 Ω terminator R7 across CAN-H and CAN-L | **Open** on a normal install (see below) |
 | **JP2** | The XIAO's 5 V pin to the board's 5 V rail | See the to-do below |
 | **JP3** | Supply for the masthead and the speed pull-up: pins 1–2 = 8 V, pins 2–3 = 5 V | **1–2 (8 V)** for a Raymarine masthead |
-| **JP4** | NMEA 2000 12 V into the three regulators | **Fitted** on the boat. Remove it to run the board from USB only on the bench. |
+| **JP4** | NMEA 2000 12 V into the three regulators | **Fitted** |
 
 !!! danger "Termination (JP1): leave it open"
     An NMEA 2000 backbone must have exactly **two** terminators, one at each end. This board
@@ -94,15 +102,26 @@ that you read **8 V, 5 V and 3.3 V** on the C5, C2 and C1/C3 pads.
     every instrument on the boat, not only the wind. Fit JP1 only on a bench setup where this
     board and one other device are the only two nodes.
 
-!!! warning "TODO (owner): JP2 and USB"
-    Say when JP2 should be fitted, and whether USB can be plugged in while the board is
-    powered from NMEA 2000 with JP2 fitted.
+!!! warning "TODO (owner): JP2, JP4 and USB"
+    Say when JP2 should be fitted, whether USB can be plugged in while the board is
+    powered from NMEA 2000 with JP2 fitted, and whether removing JP4 is a safe way to run
+    the board from USB alone (with JP4 out, the 8 V masthead supply is off).
 
 ## Set the trimpots
 
 RV1 (SIN) and RV2 (COS) each form a voltage divider with a 3.3 kΩ resistor (R2, R3). They
-bring the masthead's sine and cosine signals down to a range the XIAO can read. Do this once
-the firmware is loaded, the masthead is wired and the app is connected:
+bring the masthead's sine and cosine signals down to a range the XIAO can read. The
+masthead's signals can reach about 6 V, and the XIAO's pins must never see more than
+3.3 V, so set the trimpots safely before the XIAO goes in.
+
+**First, without the XIAO** (masthead wired, board powered from NMEA 2000):
+
+1. Measure with a multimeter between GND and the XIAO header pin **D2** (SIN, from RV1),
+   then **D1** (COS, from RV2).
+2. Turn the vane slowly through a full circle and note the highest voltage on each pin.
+3. Turn RV1 and RV2 until the highest voltage stays below **3.0 V**.
+
+**Then, with the XIAO fitted**, the firmware loaded and the app connected, fine-tune:
 
 1. Open the **Calibration** page in the app. It shows the raw SIN and COS readings.
 2. Turn the vane slowly through a full circle by hand.
