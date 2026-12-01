@@ -14,4 +14,9 @@ site/.venv/bin/mkdocs build --strict -f site/mkdocs.yml 2>&1 | { grep -vE '^INFO
 grep -q '!!! danger' site/docs/build-board.md || fail "build-board: no danger box"
 grep -qi 'terminat' site/docs/build-board.md || fail "build-board: termination not covered"
 grep -qi 'swap' site/docs/wiring.md && grep -qi 'green' site/docs/wiring.md || fail "wiring: green/blue swap test missing"
+# firmware pages (Task 3)
+grep -q 'esp32-c3-seeed_1_0' site/docs/flash.md || fail "flash: v1.0 env missing"
+! grep -q 'seeed_2_0' site/docs/flash.md || fail "flash: mentions the v2.0 env"
+grep -q 130306 site/docs/reference.md && grep -q 128259 site/docs/reference.md || fail "reference: PGNs missing"
+grep -qi apache site/docs/reference.md || fail "reference: licence missing"
 echo "ALL CHECKS PASSED"
