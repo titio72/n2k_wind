@@ -1,0 +1,67 @@
+site_name: N2K Wind
+site_description: Turn a Raymarine ST50/ST60 masthead wind transducer into an NMEA 2000 wind sensor.
+site_url: https://titio72.github.io/n2k_wind/
+repo_url: https://github.com/titio72/n2k_wind
+repo_name: titio72/n2k_wind
+edit_uri: edit/main/site/docs/
+docs_dir: docs
+copyright: "N2K Wind is open source under the Apache License 2.0"
+
+theme:
+  name: material
+  icon:
+    logo: material/weather-windy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.footer
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+nav:
+  - Home: index.md
+  - How it works: how-it-works.md
+  - Build it:
+      - 1. Build the board: build-board.md
+      - 2. Flash the firmware: flash.md
+      - 3. Install and wire: wiring.md
+      - 4. Install the app: app.md
+      - 5. Calibrate and correct: calibrate.md
+  - Reference: reference.md
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn

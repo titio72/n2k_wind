@@ -7,3 +7,7 @@ WindPCB-backups
 ~WindPCB.kicad_pcb.lck
 ~WindPCB.kicad_sch.lck
 nmea.log
+
+# project site
+site/site/
+site/.venv/
