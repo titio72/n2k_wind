@@ -463,8 +463,8 @@ void test_make_message_correction_status(void) {
     make_message(conf, data, calib, buf);
 
     size_t off = correction_offset(calib);
-    TEST_ASSERT_EQUAL_UINT32(off + 10, buf.length());
-    TEST_ASSERT_TRUE(buf.length() <= 128); // BLEWind buffer
+    TEST_ASSERT_EQUAL_UINT32(off + 10 + 8, buf.length()); // correction status + candidate ranges
+    TEST_ASSERT_TRUE(buf.length() <= 125); // one BLE packet: MTU 128 - 3
     TEST_ASSERT_EQUAL_HEX32(0x5330A1DE, get_uint32(buf, off));
     TEST_ASSERT_EQUAL_UINT8(1, get_uint8(buf, off + 4));
     TEST_ASSERT_EQUAL_UINT8(1, get_uint8(buf, off + 5));
@@ -501,6 +501,44 @@ void test_make_message_correction_awa_wraps(void) {
     size_t off = correction_offset(calib);
     TEST_ASSERT_EQUAL_UINT16(0, get_uint16(buf, off + 6));
     TEST_ASSERT_EQUAL_UINT16(0, get_uint16(buf, off + 8));
+}
+
+// ============================================================================
+// Candidate calibration ranges (appended after the correction status)
+// ============================================================================
+
+void test_make_message_candidate_ranges(void) {
+    configuration conf = create_default_config();
+    all_data data = create_default_data();
+
+    Calibration calib;
+    calib.record_reading(700, 3300, 10.0);
+    calib.record_reading(3350, 650, 100.0);
+    calib.record_reading(2000, 2000, 200.0);
+    ByteBuffer buf(256);
+    make_message(conf, data, calib, buf);
+
+    size_t off = correction_offset(calib) + 10;
+    TEST_ASSERT_EQUAL_UINT16(700, get_uint16(buf, off));
+    TEST_ASSERT_EQUAL_UINT16(3350, get_uint16(buf, off + 2));
+    TEST_ASSERT_EQUAL_UINT16(650, get_uint16(buf, off + 4));
+    TEST_ASSERT_EQUAL_UINT16(3300, get_uint16(buf, off + 6));
+}
+
+// nothing recorded yet: low > high tells the app there is no candidate
+void test_make_message_candidate_ranges_empty(void) {
+    configuration conf = create_default_config();
+    all_data data = create_default_data();
+
+    Calibration calib;
+    ByteBuffer buf(256);
+    make_message(conf, data, calib, buf);
+
+    size_t off = correction_offset(calib) + 10;
+    TEST_ASSERT_EQUAL_UINT16(MAX_ADC_VALUE, get_uint16(buf, off));
+    TEST_ASSERT_EQUAL_UINT16(0, get_uint16(buf, off + 2));
+    TEST_ASSERT_EQUAL_UINT16(MAX_ADC_VALUE, get_uint16(buf, off + 4));
+    TEST_ASSERT_EQUAL_UINT16(0, get_uint16(buf, off + 6));
 }
 
 // ============================================================================
@@ -640,6 +678,8 @@ int main(int argc, char **argv) {
     RUN_TEST(test_make_message_correction_status);
     RUN_TEST(test_make_message_correction_status_nan);
     RUN_TEST(test_make_message_correction_awa_wraps);
+    RUN_TEST(test_make_message_candidate_ranges);
+    RUN_TEST(test_make_message_candidate_ranges_empty);
     RUN_TEST(test_make_table_message_t1);
     RUN_TEST(test_make_table_message_crc_is_table_id);
     RUN_TEST(test_make_table_message_empty);

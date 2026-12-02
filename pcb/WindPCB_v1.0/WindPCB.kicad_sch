@@ -7140,16 +7140,16 @@
 	)
 	(symbol
 		(lib_id "74xGxx:74AHC1G14")
-		(at 80.01 38.1 180)
+		(at 80.01 38.1 0)
+		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "4b12c199-c607-4590-b2be-36047c4799ae")
 		(property "Reference" "U1"
-			(at 95.25 33.1468 0)
+			(at 95.25 43.0532 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7157,7 +7157,7 @@
 			)
 		)
 		(property "Value" "74AHC1G14"
-			(at 95.25 35.6868 0)
+			(at 95.25 40.5132 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7174,7 +7174,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc1g14.pdf"
-			(at 80.01 31.75 0)
+			(at 80.01 44.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)

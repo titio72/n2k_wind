@@ -67,7 +67,10 @@ ByteBuffer& make_message(const configuration &conf, const all_data &wdata, const
             << wdata.correction.enabled                 // +4 u8
             << wdata.correction.corrected               // +5 u8
             << i_corr_awa                               // +6 u16 0.1 deg, 0xFFFF = n/a
-            << i_corr_aws;                              // +8 u16 0.1 kn, 0xFFFF = n/a
+            << i_corr_aws                               // +8 u16 0.1 kn, 0xFFFF = n/a
+            // candidate calibration recorded so far (low > high = nothing recorded yet)
+            << calib.get_candidate_range_sin()          // +10 u16 low, u16 high
+            << calib.get_candidate_range_cos();         // +14 u16 low, u16 high
 
     return buffer;
 }
