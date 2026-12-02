@@ -1,5 +1,8 @@
 name: Publish site
 
+# Builds the site from main and sends it straight to GitHub Pages.
+# Needs Settings > Pages > Source set to "GitHub Actions".
+
 on:
   push:
     branches: [main]
@@ -9,25 +12,35 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: site
-  cancel-in-progress: true
+  group: pages
+  cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install -r site/requirements.txt
-      - name: Build and push to gh-pages
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdocs gh-deploy --force --strict -f site/mkdocs.yml
+      - run: mkdocs build --strict -f site/mkdocs.yml
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
