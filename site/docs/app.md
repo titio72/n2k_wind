@@ -26,7 +26,8 @@ bottom bar takes you back to the Devices page.
 
 ## A tour of the pages
 
-Swipe left and right to move between pages. The screenshots below show **sample data**.
+Swipe left and right to move between pages. The Wind and Correction screenshots show
+**sample data**. The others come from a real sensor with no wind, so some values are zero.
 
 ### Wind
 
@@ -43,19 +44,19 @@ and **Direction 𝛂** set the smoothing ([details](calibrate.md#5-smoothing-win
 ### Calibration
 
 <figure markdown>
-  ![Calibration page: auto calibration running with coverage bar and score](img/app/calibration.png){ width="300" loading=lazy }
-  <figcaption>Calibration page (sample data)</figcaption>
+  ![Calibration page: auto calibration running, with current and proposed ranges](img/app/calibration.png){ width="300" loading=lazy }
+  <figcaption>Calibration page</figcaption>
 </figure>
 
 Raw angle, speed and pulse frequency, plus the **auto calibration**: coverage of the
-circle so far, the score against the threshold, and the live SIN and COS readings inside
-their ranges. See [Direction calibration](calibrate.md#2-direction-calibration-calibration).
+circle so far, the score against the threshold, and the live SIN and COS readings. For
+each signal you see the **current** range and the **proposed** new one. See [Direction calibration](calibrate.md#2-direction-calibration-calibration).
 
 ### Adjust
 
 <figure markdown>
   ![Adjust page: sin and cos ranges, offset and speed adjustment](img/app/adjust.png){ width="300" loading=lazy }
-  <figcaption>Adjust page (sample data)</figcaption>
+  <figcaption>Adjust page</figcaption>
 </figure>
 
 Fine-tuning by hand: the SIN and COS ranges (with a selectable **Step**), the direction
@@ -77,11 +78,20 @@ See [Upwash correction table](calibrate.md#6-upwash-correction-table-correction-
 
 <figure markdown>
   ![Settings page: device name, vane type, USB debug log](img/app/settings.png){ width="300" loading=lazy }
-  <figcaption>Settings page (sample data)</figcaption>
+  <figcaption>Settings page</figcaption>
 </figure>
 
 The board's Bluetooth **Device name**, the **Vane type** (ST50/ST60), the **USB debug log**
 switch, and two diagnostics: free memory and the board's NMEA 2000 address (**N2K source**).
+
+### Devices
+
+<figure markdown>
+  ![Devices page: one connected sensor called Wind](img/app/devices.png){ width="300" loading=lazy }
+  <figcaption>Devices page (Bluetooth address hidden)</figcaption>
+</figure>
+
+The sensors the app has found. Tap one to connect, or tap the search icon to look again.
 
 ## Source code
 
