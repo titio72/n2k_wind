@@ -246,10 +246,17 @@ order**, whether you order 5 boards or 50. Parts and boards come on top.
 
 ### Check the rotation before paying
 
-KiCad and JLCPCB do not always agree on which way is 0°. The placement file already corrects the five parts where JLCPCB's preview
-differed: Q1, U2, U3, U5 and U7 (see `TURN` in `tools/jlc_files.py`). Check them all the same: in the preview, compare these parts with
-[WindPCB_top.png](fabrication/WindPCB_top.png) and rotate them there if needed. A wrong rotation is the most common way to
-receive boards that don't work.
+JLCPCB does not use the footprints on this board to place parts. It looks up the part number and places **its own drawing** of that part,
+and that drawing may be turned or centred differently. So the same package can need a correction for one part number and none for another:
+never copy a correction from part to part because the packages have the same name.
+
+`tools/jlc_files.py` corrects the angle of D11, Q1, U1, U2, U3, U4, U5 and U7 and the position of J3. `tools/check_fab.py` then places
+JLCPCB's drawings (`tools/jlc_drawings.csv`) as the placement file says, and checks that their pads land on ours. If you change a part number,
+the check stops until you add its drawing.
+
+The preview is still the last word, so compare it with [WindPCB_top.png](fabrication/WindPCB_top.png). In the preview the space bar turns a part
+90° anticlockwise. Look first at **U1, U3, U4, D2, D3, D4 and D5**: their drawings come from a sister part or from the usual drawing for the
+package, not from the part number itself.
 
 | Parts | Must look like this, with the antenna at the top |
 |---|---|
@@ -268,7 +275,7 @@ receive boards that don't work.
 | D6, D12 | Cathode (often a green mark) to the right |
 | J3 | Opening at the bottom edge |
 
-Look twice at **D2, D3, D5, D6 and D12**: their data sheets could not settle the marking.
+Look twice at **D2, D3, D5, D6 and D12** for another reason too: their data sheets could not settle the marking.
 
 ## First power-up
 

@@ -1,19 +1,45 @@
 #!/usr/bin/env python3
 """Check the files that go to JLCPCB: nothing missing, nothing that should be fitted by hand."""
-import csv, pathlib, re, sys, zipfile
+import csv, math, pathlib, re, sys, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FAB = ROOT / "fabrication"
 WANT = {"Copper,L1,Top": 1, "Copper,L2,Inr": 1, "Copper,L3,Inr": 1, "Copper,L4,Bot": 1, "Soldermask,Top": 1, "Soldermask,Bot": 1,
         "Legend,Top": 1, "Legend,Bot": 1, "Paste,Top": 1, "Profile,NP": 1}
-# Seen in JLCPCB's preview: their drawing of these parts starts from another angle than KiCad's (degrees, anticlockwise)
-TURN = {"Q1": 180, "U2": -90, "U3": -90, "U5": -90, "U7": -90}
 bad = []
 
 
 def need(ok, what):
     if not ok:
         bad.append(what)
+
+
+def turned(x, y, deg):
+    """Turn a point anticlockwise, with y pointing down as KiCad counts it."""
+    a = math.radians(deg); return x * math.cos(a) + y * math.sin(a), y * math.cos(a) - x * math.sin(a)
+
+
+def check_placement(code, cpl):
+    """JLCPCB puts its own drawing of a part at the place and angle we send. Do the pads of that drawing land on ours?"""
+    angle, pads = {}, {}
+    for f in (ROOT / "WindPCB.kicad_pcb").read_text().split("\n\t(footprint ")[1:]:
+        ref = re.search(r'"Reference" "(.*?)"', f)[1]; x, y, a = re.search(r"\n\t\t\(at (\S+) (\S+?)(?: (\S+))?\)", f).groups()
+        angle[ref] = float(a or 0)
+        for n, px, py in re.findall(r'\n\t\t\(pad "(.*?)" [^\n]*\n\t\t\t\(at (\S+) ([^\s)]+)', f):
+            dx, dy = turned(float(px), float(py), angle[ref]); pads[ref, n] = float(x) + dx, float(y) + dy
+    cpl = {r["Designator"]: r for r in cpl}; known = set()
+    for d in csv.DictReader((ROOT / "tools/jlc_drawings.csv").open()):
+        for ref in d["Designators"].split(","):
+            known.add(ref); r = cpl[ref]
+            need(code[ref] == d["LCSC"], f"{ref} is now {code[ref]}: look up its drawing for jlc_drawings.csv (it has {d['LCSC']})")
+            dx, dy = turned(float(d["X"]), float(d["Y"]), float(r["Rotation"])); ours = pads[ref, d["Our pad"]]
+            off = math.dist((float(r["Mid X"][:-2]) + dx, -float(r["Mid Y"][:-2]) + dy), ours)
+            need(off < 0.4, f"{ref} pad {d['Our pad']}: JLCPCB would put it {off:.2f} mm away from ours")
+    for ref, r in cpl.items():
+        if re.match(r"[DJQU]\d", ref) and ref != "D1":  # D1 works both ways round
+            need(ref in known, f"{ref} has no line in jlc_drawings.csv")
+        if ref not in known:
+            need(float(r["Rotation"]) == angle[ref] % 360, f"{ref} rotation is {r['Rotation']}, on the board it is {angle[ref] % 360:.0f}")
 
 
 def main():
@@ -42,12 +68,7 @@ def main():
     everything = {r for r in netlist()[0] if not re.match(r"TP|H\d|JP", r)} - {"J1", "J2", "R16"}
     need(set(inbom) == everything, f"parts missing from the files: {sorted(everything ^ set(inbom))}")
     need(all(re.fullmatch(r"C\d+", row["LCSC Part #"]) for row in bom), "a BOM line has no LCSC number")
-    on_board = {}
-    for f in (ROOT / "WindPCB.kicad_pcb").read_text().split("\n\t(footprint ")[1:]:
-        at = re.search(r"\n\t\t\(at \S+ \S+?(?: (\S+))?\)", f); on_board[re.search(r'"Reference" "(.*?)"', f)[1]] = float(at[1] or 0)
-    for r in cpl:
-        want = (on_board[r["Designator"]] + TURN.get(r["Designator"], 0)) % 360
-        need(float(r["Rotation"]) == want, f"{r['Designator']} rotation is {r['Rotation']}, JLCPCB needs {want:.0f}")
+    check_placement({r: row["LCSC Part #"] for row in bom for r in row["Designator"].split(",")}, cpl)
     need(all(r["Layer"] == "Top" for r in cpl), "a part is not on the top side")
     for n in ("WindPCB_schematic.pdf", "WindPCB_assembly.pdf", "WindPCB_top.png", "WindPCB_bottom.png"):
         need((FAB / n).exists() and (FAB / n).stat().st_size > 10000, f"{n} missing or empty")
