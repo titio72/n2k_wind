@@ -254,9 +254,16 @@ never copy a correction from part to part because the packages have the same nam
 JLCPCB's drawings (`tools/jlc_drawings.csv`) as the placement file says, and checks that their pads land on ours. If you change a part number,
 the check stops until you add its drawing.
 
-The preview is still the last word, so compare it with [WindPCB_top.png](fabrication/WindPCB_top.png). In the preview the space bar turns a part
-90° anticlockwise. Look first at **U1, U3, U4, D2, D3, D4 and D5**: their drawings come from a sister part or from the usual drawing for the
-package, not from the part number itself.
+Check twice against [WindPCB_orientation.png](fabrication/WindPCB_orientation.png), which shows pin 1 of every polarised part as a red dot and
+every cathode as a blue bar:
+
+1. **In the preview, before paying.** The space bar turns a part 90° anticlockwise. If a part needs turning, correct `TURN` in
+   `tools/jlc_files.py` as well, or the next order is wrong again.
+2. **In the production file, after ordering.** JLCPCB puts it in the order history. It is what their machine will follow, so it counts more than
+   the preview.
+
+The angles of D11, Q1, U1, U2, U3, U4, U5 and U7 were seen in JLCPCB's preview. Look hardest at **D2, D3, D4 and D5**: their drawing is the usual one
+for the package, not looked up by part number. On D6 and D12 the red dot is the anode, because JLCPCB counts the pins of that LED the other way.
 
 | Parts | Must look like this, with the antenna at the top |
 |---|---|

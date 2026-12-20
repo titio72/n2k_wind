@@ -30,5 +30,7 @@ python3 tools/jlc_files.py $T/pos.csv
 $K cli sch export pdf -o fabrication/WindPCB_schematic.pdf WindPCB.kicad_sch > $T/pdf.txt &
 $K cli pcb export pdf --mode-single --layers "F.Fab,F.Mask,Edge.Cuts" --black-and-white -o fabrication/WindPCB_assembly.pdf WindPCB.kicad_pcb > $T/pdf2.txt &
 for s in top bottom; do $K cli pcb render --side $s --width 1800 --height 1400 -o fabrication/WindPCB_$s.png WindPCB.kicad_pcb > $T/$s.txt & done
+$K cli pcb render --side top --width 2700 --height 2100 -o $T/large.png WindPCB.kicad_pcb > $T/large.txt &
 wait
+python3 tools/orientation.py $T/large.png
 python3 tools/check_fab.py

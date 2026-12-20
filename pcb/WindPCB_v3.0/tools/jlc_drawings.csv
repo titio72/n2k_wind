@@ -16,14 +16,14 @@ J3,C165948,USB-C_SMD-TYPE-C-31-M-12_1,B8,-1.75,-2.474,this part
 J3,C165948,USB-C_SMD-TYPE-C-31-M-12_1,A8,1.25,-2.474,this part
 Q1,C10493,SOT-23_L2.9-W1.3-P1.90-LS2.4-BR,1,1.15,0.95,this part
 Q1,C10493,SOT-23_L2.9-W1.3-P1.90-LS2.4-BR,3,-1.15,0,this part
-U1,C2071868,TSOT-26_L2.9-W1.6-P0.95-LS2.8-BL,1,-0.95,1.2,sister part AP63203WU (C780769)
-U1,C2071868,TSOT-26_L2.9-W1.6-P0.95-LS2.8-BL,4,0.95,-1.2,sister part AP63203WU (C780769)
+U1,C2071868,TSOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR,1,1.2,0.95,seen in JLCPCB's preview
+U1,C2071868,TSOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR,4,-1.2,-0.95,seen in JLCPCB's preview
 U2,C16430,HVSSOP-8_L3.0-W3.0-P0.65-LS4.9-BL-EP_DGN0008D,1,-0.98,2.2,this part
 U2,C16430,HVSSOP-8_L3.0-W3.0-P0.65-LS4.9-BL-EP_DGN0008D,5,0.98,-2.2,this part
-U3,C2669887,SOIC-14_L8.7-W3.9-P1.27-LS6.0-BL,1,-3.81,2.77,usual drawing for this package
-U3,C2669887,SOIC-14_L8.7-W3.9-P1.27-LS6.0-BL,8,3.81,-2.77,usual drawing for this package
-U4,C19829593,SOT-23-5_L3.0-W1.5-P0.95-LS2.8-BL,1,-0.95,1.25,sister part from the same maker (C19829662)
-U4,C19829593,SOT-23-5_L3.0-W1.5-P0.95-LS2.8-BL,4,0.95,-1.25,sister part from the same maker (C19829662)
+U3,C2669887,SOIC-14_L8.7-W3.9-P1.27-LS6.0-BL,1,-3.81,2.77,usual drawing for this package; angle seen in JLCPCB's preview
+U3,C2669887,SOIC-14_L8.7-W3.9-P1.27-LS6.0-BL,8,3.81,-2.77,usual drawing for this package; angle seen in JLCPCB's preview
+U4,C19829593,SOT-23-5_L3.0-W1.5-P0.95-LS2.8-BL,1,-0.95,1.25,sister part from the same maker (C19829662); angle seen in JLCPCB's preview
+U4,C19829593,SOT-23-5_L3.0-W1.5-P0.95-LS2.8-BL,4,0.95,-1.25,sister part from the same maker (C19829662); angle seen in JLCPCB's preview
 U5,C22433320,SOP-8_L5.0-W4.0-P1.27-LS6.0-BL-1,1,-1.905,2.7,this part (pads worked out from the name)
 U5,C22433320,SOP-8_L5.0-W4.0-P1.27-LS6.0-BL-1,5,1.905,-2.7,this part (pads worked out from the name)
 U6,C2934560,BULETM-SMD_ESPRESSIF_ESP32-C3-WROOM-02-N4-4MB,1,-8.75,-6,this part

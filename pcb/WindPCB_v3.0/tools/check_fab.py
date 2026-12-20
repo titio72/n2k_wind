@@ -70,7 +70,7 @@ def main():
     need(all(re.fullmatch(r"C\d+", row["LCSC Part #"]) for row in bom), "a BOM line has no LCSC number")
     check_placement({r: row["LCSC Part #"] for row in bom for r in row["Designator"].split(",")}, cpl)
     need(all(r["Layer"] == "Top" for r in cpl), "a part is not on the top side")
-    for n in ("WindPCB_schematic.pdf", "WindPCB_assembly.pdf", "WindPCB_top.png", "WindPCB_bottom.png"):
+    for n in ("WindPCB_schematic.pdf", "WindPCB_assembly.pdf", "WindPCB_top.png", "WindPCB_bottom.png", "WindPCB_orientation.png"):
         need((FAB / n).exists() and (FAB / n).stat().st_size > 10000, f"{n} missing or empty")
     print("\n".join(bad)); print(f"{'FAIL' if bad else 'OK'} {len(bad)} problems ({len(functions)} gerber layers, {len(drills)} drill files, {len(bom)} BOM lines, {len(placed)} parts)")
     return bool(bad)
