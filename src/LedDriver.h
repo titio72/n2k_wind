@@ -3,6 +3,9 @@
 
 #include <stdint.h>
 
+// Single colour status LED: off until running, steady when all is well, blinking (500 ms) on any wind error
+bool status_led_on(uint8_t error, bool running, unsigned long t_ms);
+
 class LedDriver
 {
 public:

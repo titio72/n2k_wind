@@ -5,6 +5,11 @@
 #include "DataAndConf.h"
 #include <Mcp320x.h>
 
+#ifdef USE_MCP3204
+typedef MCP3204 wind_adc; // PCB v3.0
+#else
+typedef MCP3202 wind_adc;
+#endif
 
 class WindDirectionMCP320x
 {
@@ -24,7 +29,7 @@ public:
 
 private:
     SPISettings spiSettings;
-    MCP3202 adc;
+    wind_adc adc;
     uint16_t sinBuffer[SIN_COS_BUFFER_SIZE];
     uint16_t cosBuffer[SIN_COS_BUFFER_SIZE];
     uint16_t n_samples_cos = 0;

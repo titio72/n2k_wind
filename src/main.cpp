@@ -11,6 +11,9 @@
 #include "WindDirection.h"
 #endif
 #include "LedDriver.h"
+#ifdef SENSOR_SUPPLY_PIN
+#include "SensorSupply.h"
+#endif
 #include "DataAndConf.h"
 #include "Calibration.h"
 #include "CommandHandler.h"
@@ -249,6 +252,10 @@ void _loop()
     if (x==0) wind_speed.read_data(current_data.wind, conf, t_ms);
     x = (x + 1) % SPEED_SENSING_PERIOD_MULTIPLIER; // read speed every 4 loops to reduce noise
     
+    #ifdef SENSOR_SUPPLY_PIN
+    apply_sensor_supply(current_data.wind, sensor_supply_ok(analogReadMilliVolts(SENSOR_SUPPLY_PIN)));
+    #endif
+
     // manage calibration
     if (t_ms > CALIBRATION_SAMPLING_EXCLUSION_PERIOD) // do not sample for X seconds after restart
     {

@@ -29,15 +29,15 @@
 #endif
 
 #if MCP3202_COS_CHANNEL==0
-static const MCP320xTypes::MCP3202::Channel COS_CHANNEL = MCP3202::Channel::SINGLE_0;
+static const wind_adc::Channel COS_CHANNEL = wind_adc::Channel::SINGLE_0;
 #else
-static const MCP320xTypes::MCP3202::Channel COS_CHANNEL = MCP3202::Channel::SINGLE_1;
+static const wind_adc::Channel COS_CHANNEL = wind_adc::Channel::SINGLE_1;
 #endif
 
 #if MCP3202_SIN_CHANNEL==0
-static const MCP320xTypes::MCP3202::Channel SIN_CHANNEL = MCP3202::Channel::SINGLE_0;
+static const wind_adc::Channel SIN_CHANNEL = wind_adc::Channel::SINGLE_0;
 #else
-static const MCP320xTypes::MCP3202::Channel SIN_CHANNEL = MCP3202::Channel::SINGLE_1;
+static const wind_adc::Channel SIN_CHANNEL = wind_adc::Channel::SINGLE_1;
 #endif
 
 #define SAMPLE_BUFFERING
@@ -110,8 +110,8 @@ void WindDirectionMCP320x::setup()
     // The reference voltage is 3.3V, so we can use the default gain of 1x, which gives us a range of 0-4.096V, which is sufficient for our needs.
 
     SPI.beginTransaction(spiSettings);
-    adc.calibrate(MCP3202::Channel::SINGLE_0);
-    adc.calibrate(MCP3202::Channel::SINGLE_1);
+    adc.calibrate(wind_adc::Channel::SINGLE_0);
+    adc.calibrate(wind_adc::Channel::SINGLE_1);
     SPI.endTransaction();
     #endif
 }

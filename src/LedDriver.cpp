@@ -1,6 +1,8 @@
 #include "LedDriver.h"
 #include "WindUtil.h"
-//#include <Arduino.h>
+#ifdef STATUS_LED_PIN
+#include <Arduino.h>
+#endif
 
 #define LED_INTENSITY 5
 
@@ -14,7 +16,16 @@ LedDriver::~LedDriver() {}
 
 void LedDriver::setup()
 {
+  #ifdef STATUS_LED_PIN
+  pinMode(STATUS_LED_PIN, OUTPUT);
+  digitalWrite(STATUS_LED_PIN, HIGH); // active low
+  #endif
+}
 
+bool status_led_on(uint8_t error, bool running, unsigned long t_ms)
+{
+    if (!running) return false;
+    return error == WIND_ERROR_OK || (t_ms / 500) % 2 == 0;
 }
 
 void set_led_color(uint8_t error, bool running, int& r, int& g, int& b)
@@ -66,6 +77,9 @@ void LedDriver::set_error(uint8_t e)
 
 void LedDriver::loop(unsigned long t)
 {
+  #ifdef STATUS_LED_PIN
+  digitalWrite(STATUS_LED_PIN, status_led_on(error, running, t) ? LOW : HIGH); // active low
+  #endif
   #if LED_PIN!=-1
   static unsigned long t0 = 0;
   static bool led_on = false;
