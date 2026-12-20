@@ -6,12 +6,12 @@ from check_nets import VALUES, DNP
 
 R, C, C12, C08 = ("Resistor_SMD:R_0603_1608Metric", "Capacitor_SMD:C_0603_1608Metric",
                   "Capacitor_SMD:C_1206_3216Metric", "Capacitor_SMD:C_0805_2012Metric")
-FP = {"J1": "Connector_Phoenix_MSTB:PhoenixContact_MSTB_2,5_5-GF-5,08_1x05_P5.08mm_Horizontal_ThreadedFlange", "J2": "Connector_Phoenix_MC:PhoenixContact_MC_1,5_5-GF-3.81_1x05_P3.81mm_Horizontal_ThreadedFlange",
+FP = {"J1": "windpcb:KF2EDGRM-5.08-5P", "J2": "windpcb:KF2EDGRM-3.81-5P",
       "J3": "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12", "F1": "Fuse:Fuse_1812_4532Metric", "D1": "Diode_SMD:D_SMB",
-      "Q1": "Package_TO_SOT_SMD:SOT-23", "D4": "Diode_SMD:D_SOD-123", "C1": "Capacitor_SMD:CP_Elec_8x10",
-      "U1": "Package_TO_SOT_SMD:TSOT-23-6", "L1": "Inductor_SMD:L_Changjiang_FNR5040S",
+      "Q1": "Package_TO_SOT_SMD:SOT-23", "D4": "Diode_SMD:D_SOD-123", "C1": "Capacitor_SMD:CP_Elec_6.3x7.7",
+      "U1": "Package_TO_SOT_SMD:TSOT-23-6", "L1": "Inductor_SMD:L_Sunlord_SWPA6045S",
       "U2": "Package_SO:HVSSOP-8-1EP_3x3mm_P0.65mm_EP1.57x1.89mm_ThermalVias", "U3": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
-      "U4": "Package_TO_SOT_SMD:SOT-23-5", "U5": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", "U6": "RF_Module:ESP32-C3-WROOM-02",
+      "U4": "Package_TO_SOT_SMD:SOT-23-5", "U5": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", "U6": "windpcb:ESP32-C3-WROOM-02",
       "U7": "Package_TO_SOT_SMD:SOT-23-6", "D11": "Package_TO_SOT_SMD:SOT-23", "FB1": "Inductor_SMD:L_0805_2012Metric",
       "JP1": "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm", "R22": "Resistor_SMD:R_1206_3216Metric",
       "D6": "LED_SMD:LED_0603_1608Metric", "D12": "LED_SMD:LED_0603_1608Metric"}
@@ -20,7 +20,27 @@ for r in "D7 D8 D9 D10".split(): FP[r] = "Diode_SMD:D_SMF"
 for r in "SW1 SW2".split(): FP[r] = "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
 for r in "C2 C3 C9".split(): FP[r] = C12
 for r in "C6 C7 C10 C21 C27 C29".split(): FP[r] = C08
-LCSC = {}  # ref -> (LCSC, MPN), filled in Task 3
+ORDER = {  # refs -> (LCSC, MPN)
+    "J1": ("C441291", "KF2EDGRM-5.08-5P"), "J2": ("C441271", "KF2EDGRM-3.81-5P"), "J3": ("C165948", "TYPE-C-31-M-12"),
+    "F1": ("C70112", "mSMD050-33V"), "D1": ("C78413", "SMBJ18CA/TR13"), "Q1": ("C10493", "SI2309CDS-T1-GE3"),
+    "D2 D3 D5": ("C78734", "B5819WS-TP"), "D4": ("C43491", "BZT52C12"), "D6 D12": ("C2286", "KT-0603R"),
+    "D7 D8 D9 D10": ("C123800", "SMF12A"), "D11": ("C14486", "NUP2105LT1G"), "L1": ("C57254", "SWPA6045S6R8MT"),
+    "FB1": ("C1017", "GZ2012D601TF"), "SW1 SW2": ("C318884", "TS-1187A-B-A-B"),
+    "U1": ("C2071868", "AP63200WU-7"), "U2": ("C16430", "TPS7A4901DGNR"), "U3": ("C2669887", "MCP3204T-CI/SL"),
+    "U4": ("C19829593", "74LVC1G17GV"), "U5": ("C22433320", "TCAN3413DR"), "U6": ("C2934560", "ESP32-C3-WROOM-02-N4"),
+    "U7": ("C7519", "USBLC6-2SC6"),
+    "C1": ("C72523", "RVT1H470M0607"), "C2 C3 C9": ("C13585", "CL31A106KBHNNNE"), "C10 C21 C27 C29": ("C15850", "CL21A106KAYNNNE"),
+    "C6 C7": ("C45783", "CL21A226MAQNNNE"), "C8": ("C14858", "CL10C101JB8NNNC"), "C11 C12 C23": ("C57112", "0603B103K500NT"),
+    "C13 C14 C15 C16": ("C1588", "CL10B102KB8NNNC"), "C17 C18": ("C21120", "CL10B224KA8NNNC"), "C19 C31": ("C15849", "CL10A105KB8NNNC"),
+    "C4 C5 C20 C22 C24 C25 C26 C28 C30": ("C14663", "CC0603KRX7R9BB104"),
+    "R1 R20": ("C25803", "0603WAF1003T5E"), "R2 R28 R29": ("C23186", "0603WAF5101T5E"), "R3": ("C22807", "0603WAF1503T5E"),
+    "R4": ("C25819", "0603WAF4702T5E"), "R5": ("C22967", "0603WAF2702T5E"), "R6 R17": ("C23162", "0603WAF4701T5E"),
+    "R18 R19 R23 R24 R25 R27 R32": ("C25804", "0603WAF1002T5E"), "R7 R26": ("C4190", "0603WAF2201T5E"),
+    "R8 R10": ("C4184", "0603WAF2002T5E"), "R9 R11": ("C22790", "0603WAF1202T5E"), "R12": ("C22859", "0603WAF100JT5E"),
+    "R13": ("C22975", "0603WAF2001T5E"), "R15": ("C22765", "0603WAF1201T5E"), "R14 R16": ("C21189", "0603WAF0000T5E"),
+    "R21": ("C4216", "0603WAF3302T5E"), "R22": ("C17909", "1206W4F1200T5E"), "R30 R31": ("C23345", "0603WAF220JT5E"),
+}
+LCSC = {r: v for refs, v in ORDER.items() for r in refs.split()}
 
 P = {}
 for refs, v in VALUES.items():
@@ -85,7 +105,7 @@ s.glab("VBUS", (40, 32), 180, "input"); s.w((40, 32), (48, 32)); s.pwr("PWR_FLAG
 s.sym("D3", SCH, (48, 32), 180, "2", txt=((0, -5, None), (0, -3.2, None))); s.w((51, 32), (53, 32), (53, 20))
 
 s.text("3.3 V SUPPLY (BUCK)", (54, 9), 2, True)
-s.text("Vout = 0.8 V x (1 + 196k / 62k) = 3.33 V. Runs from 12 V or from USB.", (54, 10.5))
+s.text("Vout = 0.8 V x (1 + 150k / 47k) = 3.35 V. Runs from 12 V or from USB.", (54, 10.5))
 s.w((51, 20), (66, 20)); s.pwr("PWR_FLAG", (53, 20)); s.lab("VIN_BUCK", (60.5, 20))
 vert(s, "C3", CAP, (54.5, 20)); vert(s, "C4", CAP, (60, 20)); tp(s, "TP2", (57.5, 20))
 u = s.sym("U1", "Regulator_Switching:AP63200WU", (66, 20), 0, "3", txt=((-7.62, -6.6, "left"), (1.5, -6.6, "left")))
@@ -101,7 +121,7 @@ s.pwr("+3V3", (87, 20)); s.pwr("PWR_FLAG", (96, 20)); tp(s, "TP4", (91, 20))
 s.sym("R7", RES, (104, 20), 0, "1"); s.w((104, 23), (104, 24)); s.lab("PWR_LED", (104, 23.5)); vert(s, "D6", "Device:LED", (104, 24), 90)
 
 s.text("8 V MASTHEAD SUPPLY (LDO)", (9, 40), 2, True)
-s.text("Vout = 1.185 V x (1 + 57.6k / 10k) = 8.0 V. Regulates down to about 8.5 V in, so it works at the 9 V N2K minimum.\n"
+s.text("Vout = 1.185 V x (1 + 27k / 4.7k) = 8.0 V. Regulates down to about 8.5 V in, so it works at the 9 V N2K minimum.\n"
        "D5 discharges the output safely at power-down. Off when only USB is connected.", (9, 41.5))
 s.pwr("+12V", (18, 50)); s.w((18, 50), (30, 50)); vert(s, "C9", CAP, (20, 50))
 s.sym("U2", "windpcb:TPS7A4901", (30, 50), 0, "8", txt=((-7.62, -11.4, "left"), (1.5, -11.4, "left")))
@@ -127,7 +147,7 @@ for i, n in enumerate(("SPEED_IN", "SIN_IN", "COS_IN")):
 s.text("Every input: clamp and 1 nF at the connector,\\nthen a divider and filter.", (9, 22.5))
 
 s.text("VANE ANGLE", (9, 29), 2, True)
-s.text("x 9.1k / (15k + 9.1k) = x 0.378, filter 130 Hz. Sensor 2 to 6 V becomes 0.76 to 2.27 V.", (9, 30.5))
+s.text("x 12k / (20k + 12k) = x 0.375, filter 96 Hz. Sensor 2 to 6 V becomes 0.75 to 2.25 V.", (9, 30.5))
 for (y, sig, d, c, ra, rb, cf, t, out) in [(36, "SIN", "D9", "C15", "R8", "R9", "C17", "TP8", 36), (47, "COS", "D10", "C16", "R10", "R11", "C18", "TP9", 37)]:
     s.lab(f"{sig}_IN", (10, y)); s.w((10, y), (24, y)); vert(s, d, ZEN, (15, y), 270); vert(s, c, CAP, (20, y))
     s.sym(ra, RES, (24, y), 90, "1")
@@ -141,7 +161,7 @@ s.w((52, 42), (52, 43), (53, 43), (53, 42)); s.pwr("GND", (53, 43))
 for i, (n, sh) in enumerate([("ADC_SCK", "input"), ("ADC_MISO", "output"), ("ADC_MOSI", "input"), ("ADC_CS", "input")]):
     s.glab(n, (59, 36 + i), 0, sh)
 s.text("ADC REFERENCE AND SUPPLY", (32, 9), 2, True)
-s.text("VREF = 8 V x 910 / (1.5k + 910) = 3.02 V: the same ratio as the inputs, so the reading is\n"
+s.text("VREF = 8 V x 1.2k / (2k + 1.2k) = 3.0 V: the same ratio as the inputs, so the reading is\n"
        "sensor voltage / sensor supply. If the sensor does not follow its supply, move R14 to R16 (3.3 V reference).", (32, 10.5))
 s.pwr("+8V", (33, 17)); s.sym("R13", RES, (33, 17), 0, "1"); s.w((33, 20), (33, 21)); vert(s, "R15", RES, (33, 21)); s.lab("VREF_DIV", (33, 21)); s.w((33, 21), (38, 21))
 s.sym("R14", RES, (38, 21), 90, "1"); s.w((41, 21), (56, 21)); vert(s, "C21", CAP, (42, 21)); vert(s, "C22", CAP, (47.5, 21))

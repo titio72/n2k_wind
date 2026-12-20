@@ -4653,7 +4653,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Phoenix_MSTB:PhoenixContact_MSTB_2,5_5-GF-5,08_1x05_P5.08mm_Horizontal_ThreadedFlange"
+		(property "Footprint" "windpcb:KF2EDGRM-5.08-5P"
 			(at 27.94 55.88 0)
 			(effects
 				(font
@@ -4672,6 +4672,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 27.94 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C441291"
+			(at 27.94 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "KF2EDGRM-5.08-5P"
 			(at 27.94 55.88 0)
 			(effects
 				(font
@@ -4877,6 +4895,24 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C70112"
+			(at 52.07 50.8 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "mSMD050-33V"
+			(at 52.07 50.8 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "92ad1c7b-1382-5e23-9aa8-4b9b89500bd3")
 		)
@@ -4948,6 +4984,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 60.96 54.61 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C78413"
+			(at 60.96 54.61 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "SMBJ18CA/TR13"
 			(at 60.96 54.61 90)
 			(effects
 				(font
@@ -5089,6 +5143,24 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C10493"
+			(at 76.2 53.34 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "SI2309CDS-T1-GE3"
+			(at 76.2 53.34 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "18cffb05-983f-5126-93c8-f1b7c3afe9c0")
 		)
@@ -5171,6 +5243,24 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C43491"
+			(at 86.36 54.61 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "BZT52C12"
+			(at 86.36 54.61 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "5ff6dd14-7ba1-55e5-9987-33309f312d2a")
 		)
@@ -5232,6 +5322,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 81.28 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25803"
+			(at 81.28 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF1003T5E"
 			(at 81.28 64.77 0)
 			(effects
 				(font
@@ -5543,7 +5651,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:CP_Elec_8x10"
+		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x7.7"
 			(at 100.33 54.61 0)
 			(effects
 				(font
@@ -5562,6 +5670,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 100.33 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C72523"
+			(at 100.33 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RVT1H470M0607"
 			(at 100.33 54.61 0)
 			(effects
 				(font
@@ -5705,6 +5831,24 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C13585"
+			(at 113.03 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL31A106KBHNNNE"
+			(at 113.03 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "9c5b47e3-84bf-5d33-8b07-ac171bb037de")
 		)
@@ -5830,6 +5974,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 125.73 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C78734"
+			(at 125.73 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "B5819WS-TP"
 			(at 125.73 50.8 0)
 			(effects
 				(font
@@ -6016,6 +6178,24 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C23186"
+			(at 106.68 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF5101T5E"
+			(at 106.68 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "c7c93f6f-8d5d-5dfd-ad72-583b0315b855")
 		)
@@ -6149,6 +6329,24 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C78734"
+			(at 125.73 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "B5819WS-TP"
+			(at 125.73 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "eba7c1c9-c1fe-5a94-afb3-31a293f8354c")
 		)
@@ -6176,7 +6374,7 @@
 		)
 		(uuid "aa9bb4c9-2c73-5c7a-a791-b9d87c59c1ca")
 	)
-	(text "Vout = 0.8 V x (1 + 196k / 62k) = 3.33 V. Runs from 12 V or from USB."
+	(text "Vout = 0.8 V x (1 + 150k / 47k) = 3.35 V. Runs from 12 V or from USB."
 		(exclude_from_sim no)
 		(at 137.16 26.67 0)
 		(effects
@@ -6317,6 +6515,24 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C13585"
+			(at 138.43 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL31A106KBHNNNE"
+			(at 138.43 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "eb5ca764-847a-52bd-b7a6-580677605be4")
 		)
@@ -6444,6 +6660,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 152.4 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 152.4 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 152.4 54.61 0)
 			(effects
 				(font
@@ -6651,6 +6885,24 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C2071868"
+			(at 177.8 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "AP63200WU-7"
+			(at 177.8 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "3"
 			(uuid "0d11d50e-4500-5f55-8f6f-f91a8bde0687")
 		)
@@ -6808,6 +7060,24 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 195.58 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 195.58 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "de67e632-66ab-5040-8f6f-350f8ca92f5e")
 		)
@@ -6858,7 +7128,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_Changjiang_FNR5040S"
+		(property "Footprint" "Inductor_SMD:L_Sunlord_SWPA6045S"
 			(at 204.47 50.8 90)
 			(effects
 				(font
@@ -6877,6 +7147,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 204.47 50.8 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C57254"
+			(at 204.47 50.8 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "SWPA6045S6R8MT"
 			(at 204.47 50.8 90)
 			(effects
 				(font
@@ -6928,7 +7216,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "196k"
+		(property "Value" "150k"
 			(at 218.2 55.88 0)
 			(effects
 				(font
@@ -6956,6 +7244,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 215.9 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C22807"
+			(at 215.9 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF1503T5E"
 			(at 215.9 54.61 0)
 			(effects
 				(font
@@ -6997,7 +7303,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "62k"
+		(property "Value" "47k"
 			(at 218.2 73.66 0)
 			(effects
 				(font
@@ -7025,6 +7331,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 215.9 72.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25819"
+			(at 215.9 72.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF4702T5E"
 			(at 215.9 72.39 0)
 			(effects
 				(font
@@ -7168,6 +7492,24 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C14858"
+			(at 226.06 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL10C101JB8NNNC"
+			(at 226.06 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "5e8b13c0-de8a-5ecd-9239-908eb79163df")
 		)
@@ -7229,6 +7571,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 236.22 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C45783"
+			(at 236.22 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL21A226MAQNNNE"
 			(at 236.22 54.61 0)
 			(effects
 				(font
@@ -7364,6 +7724,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 250.19 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C45783"
+			(at 250.19 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL21A226MAQNNNE"
 			(at 250.19 54.61 0)
 			(effects
 				(font
@@ -7702,6 +8080,24 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C4190"
+			(at 264.16 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF2201T5E"
+			(at 264.16 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "2ac46384-413e-5b7f-be31-400c969f0b5e")
 		)
@@ -7773,6 +8169,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 264.16 64.77 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C2286"
+			(at 264.16 64.77 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "KT-0603R"
 			(at 264.16 64.77 90)
 			(effects
 				(font
@@ -7874,7 +8288,7 @@
 		)
 		(uuid "d6dd22a5-67b4-5450-96e2-15cf0b06e51d")
 	)
-	(text "Vout = 1.185 V x (1 + 57.6k / 10k) = 8.0 V. Regulates down to about 8.5 V in, so it works at the 9 V N2K minimum.\nD5 discharges the output safely at power-down. Off when only USB is connected."
+	(text "Vout = 1.185 V x (1 + 27k / 4.7k) = 8.0 V. Regulates down to about 8.5 V in, so it works at the 9 V N2K minimum.\nD5 discharges the output safely at power-down. Off when only USB is connected."
 		(exclude_from_sim no)
 		(at 22.86 105.41 0)
 		(effects
@@ -7996,6 +8410,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 50.8 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C13585"
+			(at 50.8 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL31A106KBHNNNE"
 			(at 50.8 130.81 0)
 			(effects
 				(font
@@ -8139,6 +8571,24 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C16430"
+			(at 86.36 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "TPS7A4901DGNR"
+			(at 86.36 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "8"
 			(uuid "34243a98-e538-51d4-bb51-8441e3cbd3ca")
 		)
@@ -8231,6 +8681,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 68.58 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C57112"
+			(at 68.58 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603B103K500NT"
 			(at 68.58 140.97 0)
 			(effects
 				(font
@@ -8448,6 +8916,24 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C78734"
+			(at 86.36 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "B5819WS-TP"
+			(at 86.36 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "ad9fb9dd-1574-570e-8f3c-d02a2b7f556f")
 		)
@@ -8517,6 +9003,24 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C57112"
+			(at 106.68 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603B103K500NT"
+			(at 106.68 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "eca4b912-fa96-5c62-b659-24155da98acf")
 		)
@@ -8550,7 +9054,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "57.6k"
+		(property "Value" "27k"
 			(at 121.68 132.08 0)
 			(effects
 				(font
@@ -8578,6 +9082,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 119.38 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C22967"
+			(at 119.38 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF2702T5E"
 			(at 119.38 130.81 0)
 			(effects
 				(font
@@ -8619,7 +9141,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "4.7k"
 			(at 121.68 142.24 0)
 			(effects
 				(font
@@ -8647,6 +9169,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 119.38 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C23162"
+			(at 119.38 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF4701T5E"
 			(at 119.38 140.97 0)
 			(effects
 				(font
@@ -8782,6 +9322,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 130.81 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C15850"
+			(at 130.81 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL21A106KAYNNNE"
 			(at 130.81 130.81 0)
 			(effects
 				(font
@@ -9052,6 +9610,24 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C1017"
+			(at 161.29 127.0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "GZ2012D601TF"
+			(at 161.29 127.0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "d805148f-4158-51e0-a4ab-d1a985d5970a")
 		)
@@ -9113,6 +9689,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 170.18 130.81 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C123800"
+			(at 170.18 130.81 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "SMF12A"
 			(at 170.18 130.81 90)
 			(effects
 				(font
@@ -9248,6 +9842,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 184.15 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C1588"
+			(at 184.15 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL10B102KB8NNNC"
 			(at 184.15 130.81 0)
 			(effects
 				(font

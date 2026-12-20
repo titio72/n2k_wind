@@ -156,3 +156,12 @@ falls to about 5/8, the sensor follows its supply and the default reference is r
 
 Passive part numbers, exact placement, routing method, final outline, and substitutes of equal or
 better rating when stock runs out.
+
+## Changes made during the build
+
+| Was | Is | Why |
+|---|---|---|
+| Buck feedback 196 k / 62 k, 3.33 V | 150 k / 47 k, 3.35 V | JLCPCB basic parts, two fewer setup fees |
+| LDO feedback 57.6 k / 10 k | 27 k / 4.7 k, 7.99 V | Same |
+| Input dividers 15 k / 9.1 k, reference 1.5 k / 910 | 20 k / 12 k and 2 k / 1.2 k, ratio 0.375, VREF 3.0 V | Same; codes stay 1024 to 3072, filter moves from 128 to 96 Hz |
+| About 70 × 50 mm | 74 × 54 mm | The locking connectors are 36 and 30 mm wide |
