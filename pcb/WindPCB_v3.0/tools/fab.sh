@@ -2,6 +2,7 @@
 # Run every check, then write the files for JLCPCB to fabrication/. Stops at the first check that fails.
 set -uo pipefail
 cd "$(dirname "$0")/.."; export PYTHONDONTWRITEBYTECODE=1
+export PATH=/usr/bin:$PATH  # the system Python: an active virtual environment may lack Pillow
 K=tools/kicad.sh; T=.fab; rm -rf $T; mkdir -p $T/g fabrication
 trap 'rm -rf .fab' EXIT
 
@@ -23,8 +24,13 @@ echo "== export"
 set -e
 $K cli pcb export gerbers --layers "F.Cu,GND.Cu,PWR.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,F.Paste,Edge.Cuts" --subtract-soldermask -o $T/g/ WindPCB.kicad_pcb > $T/gerbers.txt
 $K cli pcb export drill --format excellon --excellon-separate-th -o $T/g/ WindPCB.kicad_pcb > $T/drill.txt
-rm -f $T/g/*.gbrjob fabrication/WindPCB_gerbers.zip
-(cd $T/g && zip -qX ../../fabrication/WindPCB_gerbers.zip *)
+rm -f $T/g/*.gbrjob; Z=fabrication/WindPCB_gerbers.zip; mkdir $T/old
+# A new gerber file means a new JLCPCB quote, so replace it only if more than the dates changed.
+if [ -f $Z ] && unzip -q $Z -d $T/old && diff -rq -I 'CreationDate' -I 'date 20[0-9][0-9]-' $T/old $T/g > /dev/null; then
+  echo "gerbers unchanged: file kept"
+else
+  rm -f $Z; (cd $T/g && zip -qX ../../$Z *); echo "gerbers CHANGED: new file, JLCPCB needs a new quote"
+fi
 $K cli pcb export pos --format csv --units mm --side both -o $T/pos.csv WindPCB.kicad_pcb > $T/pos.txt
 python3 tools/jlc_files.py $T/pos.csv
 $K cli sch export pdf -o fabrication/WindPCB_schematic.pdf WindPCB.kicad_sch > $T/pdf.txt &
