@@ -166,3 +166,5 @@ better rating when stock runs out.
 | Input dividers 15 k / 9.1 k, reference 1.5 k / 910 | 20 k / 12 k and 2 k / 1.2 k, ratio 0.375, VREF 3.0 V | Same; codes stay 1024 to 3072, filter moves from 128 to 96 Hz |
 | About 70 × 50 mm | 74 × 54 mm | The locking connectors are 36 and 30 mm wide |
 | Layer 3: 3.3 V and slow signals | 3.3 V only | Two outer layers were enough for all signals |
+| U7's supply pin on VBUS | Own 100 nF capacitor (C32), not joined to VBUS | Final review: the processor's D+ pull-up would put about 2 V on the unplugged USB socket |
+| "No signal" while +8 V is low | Also for 0.5 s after it returns | Final review: the averaged angle still holds samples taken without supply |

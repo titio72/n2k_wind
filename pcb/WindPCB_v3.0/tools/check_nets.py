@@ -8,11 +8,12 @@ NETS = {  # REF.pad
  "GND":       "J1.2 D1.2 R1.2 C1.2 C2.2 R2.2 C3.2 C4.2 U1.4 C6.2 C7.2 R4.2 U2.4 U2.9 C9.2 C10.2 C11.2 R6.2 "
               "D6.1 D7.2 C13.2 J2.1 D8.2 D9.2 D10.2 C14.2 C15.2 C16.2 R9.2 C17.2 R11.2 C18.2 U3.3 U3.4 U3.7 U3.12 "
               "C19.2 C20.2 R15.2 C21.2 C22.2 R19.2 C23.2 U4.3 C24.2 R21.2 C25.2 U5.2 U5.8 C26.2 C27.2 C28.2 D11.3 "
-              "U6.9 U6.19 C29.2 C30.2 C31.2 SW1.2 SW2.2 J3.GND J3.SHIELD R28.2 R29.2 U7.2 TP6.1 TP7.1",
+              "U6.9 U6.19 C29.2 C30.2 C31.2 SW1.2 SW2.2 J3.GND J3.SHIELD R28.2 R29.2 U7.2 C32.2 TP6.1 TP7.1",
  "12V_FUSED": "F1.2 D1.1 Q1.D",
  "+12V":      "Q1.S D4.K C1.1 C2.1 D2.A U2.8 U2.5 C9.1 D5.K TP1.1",
  "Q1_G":      "Q1.G D4.A R1.1",
- "VBUS":      "J3.VBUS U7.5 D3.A R2.1",
+ "VBUS":      "J3.VBUS D3.A R2.1",           # nothing else: the D+ pull-up would feed the socket through U7
+ "USB_ESD":   "U7.5 C32.1",
  "VIN_BUCK":  "D2.K D3.K C3.1 C4.1 U1.3 U1.2 TP2.1",
  "SW":        "U1.5 L1.1 C5.2",
  "BST":       "U1.6 C5.1",
@@ -70,7 +71,7 @@ VALUES = {
  "R7 R26":"2.2k", "R8 R10":"20k", "R9 R11":"12k", "R12":"10", "R13":"2k", "R14 R16":"0", "R15":"1.2k", "R6 R17":"4.7k",
  "R21":"33k", "R22":"120", "R30 R31":"22",
  "C2 C3 C9":"10uF 50V", "C10 C21 C27 C29":"10uF 25V", "C6 C7":"22uF 25V", "C8":"100pF", "C11 C12 C23":"10nF",
- "C13 C14 C15 C16":"1nF 50V", "C17 C18":"220nF", "C19 C31":"1uF", "C4 C5 C20 C22 C24 C25 C26 C28 C30":"100nF 50V",
+ "C13 C14 C15 C16":"1nF 50V", "C17 C18":"220nF", "C19 C31":"1uF", "C4 C5 C20 C22 C24 C25 C26 C28 C30 C32":"100nF 50V",
 }
 
 # Pin names used above -> pad numbers

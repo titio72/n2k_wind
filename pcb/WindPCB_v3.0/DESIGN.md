@@ -136,7 +136,8 @@ can destroy the converter.
 ### 8 V monitor
 
 R20 and R21 bring 8 V × 33 / 133 = 1.98 V to GPIO0. The firmware can then say "sensor has no power" instead of
-sending a made-up angle.
+sending a made-up angle. After the supply returns, the firmware waits half a second before it trusts the readings
+again, because the angle is an average and still holds samples taken without supply.
 
 ## CAN
 
@@ -176,6 +177,9 @@ sending a made-up angle.
 - R28 and R29 tell a USB-C charger or laptop that a device is there. Each contact needs its own resistor. With one
   shared resistor, some cables give no power.
 - U7 takes static discharge from the connector. It sits next to J3, so the discharge never travels across the board.
+- U7's positive clamp has its own capacitor, C32, and is **not** joined to the USB 5 V. The processor holds one USB data line
+  high all the time. Through U7, that line would put about 2 V on the unplugged socket, and a laptop with a USB-C to
+  USB-C cable may then refuse to switch its 5 V on.
 - R30 and R31 match the lines to the cable.
 
 ## Layout
@@ -271,17 +275,21 @@ Do the steps in order and stop at the first wrong value. Measure against a GND t
 
 1. **Look.** Solder bridges at U2, U3 and J3, part directions as in the table above. Measure resistance from 12V, 8V and 3V3 to GND: none may
    be a short.
-2. **USB only.** 3V3 = 3.35 V, VIN about 4.6 V, 8V near 0, 12V near 0. POWER LED on.
+2. **USB only.** 3V3 = 3.35 V, VIN about 4.6 V, 8V near 0. 12V may show up to about 2 V, because D2 leaks a little and nothing
+   drains that line. POWER LED on. STATUS stays off until the board is programmed.
 3. **USB out, 12 V from a bench supply limited to 100 mA.** 12V = 12 V, 3V3 = 3.35 V, 8V = 8.0 V, VREF = 3.0 V. If the limit trips, unplug
    and look for a hot part. Afterwards raise the limit to 500 mA.
 4. **Program it.** `pio run -e esp32-c3-wind_3_0 -t upload`. If the port does not appear, hold BOOT, press RESET, release BOOT.
+   Afterwards STATUS blinks on USB alone, because the masthead has no power. Steady means all is well, blinking means no signal or
+   calibration off, and off means the program is not running.
 5. **9 V, then 16 V.** 8V must stay at 8.0 V. At 16 V, U2 is warm but you can keep a finger on it.
 6. **Reversed 12 V**, limited to 100 mA. No current, nothing warm. Then turn it round: the board must still work.
 7. **Both sources, every order.** USB then 12 V, 12 V then USB, remove each one first. The board must never restart while one source stays. With
    USB unplugged, the USB 5 V contact must be below 0.5 V. With 12 V disconnected, nothing may come out of J1.
 8. **Connect the masthead and measure its current** in the 8 V wire. The design assumes 50 mA; U2 can give 150 mA.
 9. **CAN.** Connect to the network with JP1 open. The device must appear on the plotter and other devices must keep working.
-10. **Calibrate** by turning the vane slowly through full circles, as with any new board.
+10. **Check the direction.** Turn the vane clockwise, seen from above. The angle must rise. If it falls, swap the green and blue wires.
+11. **Calibrate** by turning the vane slowly through full circles, as with any new board.
 
 ## Assumptions still to prove
 
@@ -290,6 +298,8 @@ Do the steps in order and stop at the first wrong value. Measure against a GND t
   If it doesn't, **move R14 to R16** (a 0 Ω resistor, same size). The converter then uses the 3.3 V supply as its reference, with codes of about 917 to
   2750. Fit one or the other, never both.
 - **The masthead draws about 50 mA.** Measure it in step 8.
+- **Green is SIN and blue is COS.** Raymarine does not say which is which, so the printed colours may be the wrong way round. If they are,
+  the angle turns the wrong way and calibration cannot correct it. Step 10 finds it.
 - **Protection** has been calculated, not tested with a surge generator. The board has no NMEA 2000 or CE certification.
 
 ## Working on the board

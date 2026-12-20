@@ -81,7 +81,7 @@ def main(stage):
     near("D1", "J1", 15); near("F1", "J1", 15); near("D11", "J1", 10); near("U7", "J3", 8)
     for r in "D7 D8 D9 D10".split():
         near(r, "J2", 10)
-    for c, u, pin in (("C20", "U3", 14), ("C22", "U3", 13), ("C24", "U4", 5), ("C26", "U5", 3), ("C28", "U5", 5), ("C30", "U6", 1)):
+    for c, u, pin in (("C20", "U3", 14), ("C22", "U3", 13), ("C24", "U4", 5), ("C26", "U5", 3), ("C28", "U5", 5), ("C30", "U6", 1), ("C32", "U7", 5)):
         d = min(gap(p, pad(u, pin)) for p in fp[c].Pads()); need(d <= 4, f"{c} is {d:.1f} mm from {u}.{pin}")
     d = gap(fp["L1"], fp["U3"]); need(d >= 20, f"L1 is {d:.1f} mm from the ADC")
 

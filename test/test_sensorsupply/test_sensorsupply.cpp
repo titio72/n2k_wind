@@ -37,11 +37,44 @@ void test_status_led() {
     TEST_ASSERT_FALSE(status_led_on(WIND_ERROR_NO_SIGNAL, true, 500));
 }
 
+// The angle is an average over the last 200 ms. Right after the supply returns that average still
+// holds samples taken without supply, so the first loops (250 ms each) must not be trusted.
+void test_supply_must_be_steady() {
+    SensorSupply supply;
+    TEST_ASSERT_FALSE(supply.update(1985, 0));      // first sight: not proven yet
+    TEST_ASSERT_FALSE(supply.update(1985, 499));
+    TEST_ASSERT_TRUE(supply.update(1985, 500));
+    TEST_ASSERT_FALSE(supply.update(0, 750));       // lost: at once
+    TEST_ASSERT_FALSE(supply.update(1985, 1000));   // back, but the average is still mixed
+    TEST_ASSERT_FALSE(supply.update(1985, 1250));
+    TEST_ASSERT_TRUE(supply.update(1985, 1500));
+}
+
+void test_supply_clock_wraps() { // millis() restarts from 0 after 49 days
+    SensorSupply supply;
+    TEST_ASSERT_FALSE(supply.update(1985, (uint32_t)-250));
+    TEST_ASSERT_FALSE(supply.update(1985, 0));
+    TEST_ASSERT_TRUE(supply.update(1985, 250));
+}
+
+// A dip shorter than one loop is seen by the 1 ms timer, not by the loop.
+void test_short_dip_is_remembered() {
+    SensorSupply supply;
+    supply.update(1985, 0);
+    TEST_ASSERT_TRUE(supply.update(1985, 500));
+    supply.sample(0);
+    TEST_ASSERT_FALSE(supply.update(1985, 750));
+    TEST_ASSERT_TRUE(supply.update(1985, 1250));
+}
+
 int main(int, char **) {
     UNITY_BEGIN();
     RUN_TEST(test_supply_threshold);
     RUN_TEST(test_unpowered_masthead_is_no_signal);
     RUN_TEST(test_powered_masthead_is_untouched);
     RUN_TEST(test_status_led);
+    RUN_TEST(test_supply_must_be_steady);
+    RUN_TEST(test_supply_clock_wraps);
+    RUN_TEST(test_short_dip_is_remembered);
     return UNITY_END();
 }

@@ -62,11 +62,25 @@ BoatSpeed boat_speed;
 CommandHandler cmd_handler(conf, confPersistence, calibration, ble_wind, table_edit, correctionPersistence, on_table_changed);
 #pragma endregion
 
+#ifdef SENSOR_SUPPLY_PIN
+SensorSupply sensor_supply;
+static volatile uint32_t sensor_supply_mv = 0;
+#endif
+
 // ESP32 hw timer callback
 inline void on_timer(unsigned long t_micros)
 {
   wind_speed.loop_micros(t_micros);
   wind_direction.loop_micros(t_micros);
+  #ifdef SENSOR_SUPPLY_PIN
+  static uint8_t n = 0;
+  if (++n >= 10) // every 10 ms
+  {
+    n = 0;
+    sensor_supply_mv = analogReadMilliVolts(SENSOR_SUPPLY_PIN);
+    sensor_supply.sample(sensor_supply_mv);
+  }
+  #endif
 }
 
 // Makes t the active table and encodes it once: the same payload feeds the
@@ -253,7 +267,7 @@ void _loop()
     x = (x + 1) % SPEED_SENSING_PERIOD_MULTIPLIER; // read speed every 4 loops to reduce noise
     
     #ifdef SENSOR_SUPPLY_PIN
-    apply_sensor_supply(current_data.wind, sensor_supply_ok(analogReadMilliVolts(SENSOR_SUPPLY_PIN)));
+    apply_sensor_supply(current_data.wind, sensor_supply.update(sensor_supply_mv, t_ms));
     #endif
 
     // manage calibration
