@@ -246,7 +246,8 @@ order**, whether you order 5 boards or 50. Parts and boards come on top.
 
 ### Check the rotation before paying
 
-KiCad and JLCPCB do not always agree on which way is 0°. JLCPCB shows a preview: compare these parts with
+KiCad and JLCPCB do not always agree on which way is 0°. The placement file already corrects the five parts where JLCPCB's preview
+differed: Q1, U2, U3, U5 and U7 (see `TURN` in `tools/jlc_files.py`). Check them all the same: in the preview, compare these parts with
 [WindPCB_top.png](fabrication/WindPCB_top.png) and rotate them there if needed. A wrong rotation is the most common way to
 receive boards that don't work.
 

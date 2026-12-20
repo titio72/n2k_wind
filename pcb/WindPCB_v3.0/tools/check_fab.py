@@ -6,6 +6,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 FAB = ROOT / "fabrication"
 WANT = {"Copper,L1,Top": 1, "Copper,L2,Inr": 1, "Copper,L3,Inr": 1, "Copper,L4,Bot": 1, "Soldermask,Top": 1, "Soldermask,Bot": 1,
         "Legend,Top": 1, "Legend,Bot": 1, "Paste,Top": 1, "Profile,NP": 1}
+# Seen in JLCPCB's preview: their drawing of these parts starts from another angle than KiCad's (degrees, anticlockwise)
+TURN = {"Q1": 180, "U2": -90, "U3": -90, "U5": -90, "U7": -90}
 bad = []
 
 
@@ -40,6 +42,12 @@ def main():
     everything = {r for r in netlist()[0] if not re.match(r"TP|H\d|JP", r)} - {"J1", "J2", "R16"}
     need(set(inbom) == everything, f"parts missing from the files: {sorted(everything ^ set(inbom))}")
     need(all(re.fullmatch(r"C\d+", row["LCSC Part #"]) for row in bom), "a BOM line has no LCSC number")
+    on_board = {}
+    for f in (ROOT / "WindPCB.kicad_pcb").read_text().split("\n\t(footprint ")[1:]:
+        at = re.search(r"\n\t\t\(at \S+ \S+?(?: (\S+))?\)", f); on_board[re.search(r'"Reference" "(.*?)"', f)[1]] = float(at[1] or 0)
+    for r in cpl:
+        want = (on_board[r["Designator"]] + TURN.get(r["Designator"], 0)) % 360
+        need(float(r["Rotation"]) == want, f"{r['Designator']} rotation is {r['Rotation']}, JLCPCB needs {want:.0f}")
     need(all(r["Layer"] == "Top" for r in cpl), "a part is not on the top side")
     for n in ("WindPCB_schematic.pdf", "WindPCB_assembly.pdf", "WindPCB_top.png", "WindPCB_bottom.png"):
         need((FAB / n).exists() and (FAB / n).stat().st_size > 10000, f"{n} missing or empty")
