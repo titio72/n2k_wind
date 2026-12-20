@@ -6,6 +6,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 FAB = ROOT / "fabrication"
 WANT = {"Copper,L1,Top": 1, "Copper,L2,Inr": 1, "Copper,L3,Inr": 1, "Copper,L4,Bot": 1, "Soldermask,Top": 1, "Soldermask,Bot": 1,
         "Legend,Top": 1, "Legend,Bot": 1, "Paste,Top": 1, "Profile,NP": 1}
+HAND = ("J1", "J4", "J5", "J6", "J7", "J8")  # soldered by hand
 bad = []
 
 
@@ -64,8 +65,8 @@ def main():
     need(len(inbom) == len(set(inbom)) and len(placed) == len(set(placed)), "a part is listed twice")
     need(set(inbom) == set(placed), f"BOM and placement differ: {sorted(set(inbom) ^ set(placed))}")
     for r in inbom:
-        need(not re.match(r"TP|H|JP", r) and r not in ("J1", "J2", "R16"), f"{r} must not be machine fitted")
-    everything = {r for r in netlist()[0] if not re.match(r"TP|H\d|JP", r)} - {"J1", "J2", "R16"}
+        need(not re.match(r"TP|H|JP", r) and r not in HAND + ("R16",), f"{r} must not be machine fitted")
+    everything = {r for r in netlist()[0] if not re.match(r"TP|H\d|JP", r)} - {*HAND, "R16"}
     need(set(inbom) == everything, f"parts missing from the files: {sorted(everything ^ set(inbom))}")
     need(all(re.fullmatch(r"C\d+", row["LCSC Part #"]) for row in bom), "a BOM line has no LCSC number")
     check_placement({r: row["LCSC Part #"] for row in bom for r in row["Designator"].split(",")}, cpl)

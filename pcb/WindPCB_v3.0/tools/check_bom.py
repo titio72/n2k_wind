@@ -3,7 +3,7 @@
 import concurrent.futures as cf, json, re, sys, time, urllib.request
 from check_nets import netlist
 
-HAND = ("J1", "J2")                   # soldered by hand, still need an order number
+HAND = ("J1", "J4", "J5", "J6", "J7", "J8")  # soldered by hand, still need an order number
 NOT_PARTS = re.compile(r"^(TP|H|JP)\d+$")
 NODES_12V = "C1 C2 C3 C4 C9".split()  # the surge clamp lets these see 29 V
 MIN_STOCK = 100

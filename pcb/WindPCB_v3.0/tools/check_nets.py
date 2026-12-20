@@ -6,7 +6,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 NETS = {  # REF.pad
  "N2K_12V":   "J1.1 F1.1",
  "GND":       "J1.2 D1.2 R1.2 C1.2 C2.2 R2.2 C3.2 C4.2 U1.4 C6.2 C7.2 R4.2 U2.4 U2.9 C9.2 C10.2 C11.2 R6.2 "
-              "D6.1 D7.2 C13.2 J2.1 D8.2 D9.2 D10.2 C14.2 C15.2 C16.2 R9.2 C17.2 R11.2 C18.2 U3.3 U3.4 U3.7 U3.12 "
+              "D6.1 D7.2 C13.2 J4.1 D8.2 D9.2 D10.2 C14.2 C15.2 C16.2 R9.2 C17.2 R11.2 C18.2 U3.3 U3.4 U3.7 U3.12 "
               "C19.2 C20.2 R15.2 C21.2 C22.2 R19.2 C23.2 U4.3 C24.2 R21.2 C25.2 U5.2 U5.8 C26.2 C27.2 C28.2 D11.3 "
               "U6.9 U6.19 C29.2 C30.2 C31.2 SW1.2 SW2.2 J3.GND J3.SHIELD R28.2 R29.2 U7.2 C32.2 TP6.1 TP7.1",
  "12V_FUSED": "F1.2 D1.1 Q1.D",
@@ -24,10 +24,10 @@ NETS = {  # REF.pad
  "+8V":       "U2.1 R5.1 C12.1 C10.1 D5.A FB1.1 R13.1 R17.1 R20.1 TP3.1",
  "LDO_FB":    "U2.2 R5.2 R6.1 C12.2",
  "LDO_NR":    "U2.6 C11.1",
- "8V_MAST":   "FB1.2 D7.1 C13.1 J2.2",
- "SPEED_IN":  "J2.3 D8.1 C14.1 R17.2 R18.1",
- "SIN_IN":    "J2.4 D9.1 C15.1 R8.1",
- "COS_IN":    "J2.5 D10.1 C16.1 R10.1",
+ "8V_MAST":   "FB1.2 D7.1 C13.1 J5.1",
+ "SPEED_IN":  "J6.1 D8.1 C14.1 R17.2 R18.1",
+ "SIN_IN":    "J7.1 D9.1 C15.1 R8.1",
+ "COS_IN":    "J8.1 D10.1 C16.1 R10.1",
  "SIN_ADC":   "R8.2 R9.1 C17.1 U3.1 TP8.1",
  "COS_ADC":   "R10.2 R11.1 C18.1 U3.2 TP9.1",
  "3V3_ADC":   "R12.2 C19.1 C20.1 U3.14 R16.1",

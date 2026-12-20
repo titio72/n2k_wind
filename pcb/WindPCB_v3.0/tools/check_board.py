@@ -6,8 +6,9 @@ import pcbnew
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MM = 1e6
-J1 = ["12V", "GND", "CAN-H", "CAN-L", "SHLD"]
-J2 = ["GND", "8V", "SPEED", "SIN", "COS"]
+# connector pin -> the name printed beside it
+LABEL = {("J1", 1): "12V", ("J1", 2): "GND", ("J1", 3): "CAN-H", ("J1", 4): "CAN-L", ("J1", 5): "SHLD",
+         ("J4", 1): "GND", ("J5", 1): "8V", ("J6", 1): "SPEED", ("J7", 1): "SIN", ("J8", 1): "COS"}
 NET_OF = {"12V": "N2K_12V", "GND": "GND", "CAN-H": "CAN_H", "CAN-L": "CAN_L", "8V": "8V_MAST",
           "SPEED": "SPEED_IN", "SIN": "SIN_IN", "COS": "COS_IN"}
 bad = []
@@ -51,14 +52,22 @@ def main(stage):
 
     # Printed label beside each wire must be the one for the net on that pin
     texts = [d for d in b.GetDrawings() if d.GetClass() == "PCB_TEXT" and d.GetLayer() == pcbnew.F_SilkS]
-    for ref, names in (("J1", J1), ("J2", J2)):
-        for i, want in enumerate(names, 1):
-            p = pad(ref, i)
-            labels = [t for t in texts if t.GetText() in set(J1 + J2)]
-            got = min(labels, key=lambda t: gap(p, t)).GetText() if labels else None
-            need(got == want, f"label_matches_net: {ref}.{i} is labelled {got}, want {want}")
-            net = short(p.GetNetname())
-            need(net == NET_OF[want] if want != "SHLD" else p.GetNetname().startswith("unconnected"), f"{ref}.{i} carries {net}")
+    labels = [t for t in texts if t.GetText() in LABEL.values()]
+    need(not [r for r, _ in LABEL if r not in fp], f"connectors missing: {sorted({r for r, _ in LABEL if r not in fp})}")
+    for (ref, i), want in LABEL.items():
+        if ref not in fp: continue
+        p = pad(ref, i); got = min(labels, key=lambda t: gap(p, t)).GetText() if labels else None
+        need(got == want, f"label_matches_net: {ref}.{i} is labelled {got}, want {want}")
+        net = short(p.GetNetname())
+        need(net == NET_OF[want] if want != "SHLD" else p.GetNetname().startswith("unconnected"), f"{ref}.{i} carries {net}")
+
+    # Masthead tabs (Keystone 1267): room for a push-on sleeve, and the 4.0 mm shoulder rests on its own pad, not on ground copper
+    tabs = [r for r in ("J4", "J5", "J6", "J7", "J8") if r in fp]
+    for r, q in zip(tabs, tabs[1:]):
+        need(gap(pad(r, 1), pad(q, 1)) >= 5, f"{r} and {q} are {gap(pad(r, 1), pad(q, 1)):.1f} mm apart, sleeves need 5")
+    for r in tabs:
+        p = pad(r, 1); bb = p.GetBoundingBox()
+        need(abs(p.GetDrillSize().x / MM - 1.2) < .01 and bb.GetWidth() / MM >= 4.2, f"{r} hole or pad does not fit a 1267")
 
     # Antenna: at the top edge, nothing metal in its strip for 15 mm each side
     u6 = fp["U6"]
@@ -79,8 +88,8 @@ def main(stage):
 
     d = gap(pad("C4", 1), pad("U1", 3)); need(d < 3, f"C4 is {d:.1f} mm from U1 VIN")
     near("D1", "J1", 15); near("F1", "J1", 15); near("D11", "J1", 10); near("U7", "J3", 8)
-    for r in "D7 D8 D9 D10".split():
-        near(r, "J2", 10)
+    for r, j in (("D7", "J5"), ("D8", "J6"), ("D9", "J7"), ("D10", "J8")):
+        if j in fp: near(r, j, 10)
     for c, u, pin in (("C20", "U3", 14), ("C22", "U3", 13), ("C24", "U4", 5), ("C26", "U5", 3), ("C28", "U5", 5), ("C30", "U6", 1), ("C32", "U7", 5)):
         d = min(gap(p, pad(u, pin)) for p in fp[c].Pads()); need(d <= 4, f"{c} is {d:.1f} mm from {u}.{pin}")
     d = gap(fp["L1"], fp["U3"]); need(d >= 20, f"L1 is {d:.1f} mm from the ADC")

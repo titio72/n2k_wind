@@ -19,7 +19,7 @@ It reads a Raymarine ST50/ST60 masthead, sends wind data to the NMEA 2000 networ
 Bluetooth, and takes its power from the network. USB is for programming and debugging.
 
 ```
-J1 12V ─ F1 fuse ─┬─ Q1 reverse switch ─ +12V ─┬─ U2 ─ +8V ─ FB1 ─ J2 masthead
+J1 12V ─ F1 fuse ─┬─ Q1 reverse switch ─ +12V ─┬─ U2 ─ +8V ─ FB1 ─ J5 masthead
                   D1 surge clamp               └─ D2 ─┐
                                                       ├─ U1 ─ +3V3 (everything else)
 USB 5V ──────────────────────────────────────── D3 ───┘
@@ -220,8 +220,11 @@ why four layers are worth a few euros more than two.
   there the vias carry heat.
 - **Screw heads:** no copper under them, so a scratched board cannot connect ground to a metal case.
 - **Wide where current flows:** 2 mm at the 12 V input, 0.8 to 1 mm for the rest of the 12 V, 0.2 mm for signals.
-- **Connectors:** 5.08 mm for the network and 3.81 mm for the masthead, so the plugs cannot be swapped. Both lock with
-  screws. Names and wire colours are printed beside each position.
+- **Connectors:** a keyed 5-way JST XH for the network (J1) and five single 2.8 mm push-on tabs for the masthead (J4 to J8), so the two can
+  never be swapped. Names and wire colours are printed beside each position. Two masthead wires can still be swapped. That
+  harms nothing on this board (8 V on a signal input stays within its limits), but the readings are wrong.
+- **Tabs:** 5.08 mm apart, so push-on sleeves fit side by side. The tab's shoulder is 4 mm wide and stands on the board, so the copper pad is
+  4.4 mm wide: otherwise only the green varnish would separate a signal from the ground copper under it.
 - **Test points** on every supply and important signal. You will need them on the first day.
 
 ## Ordering from JLCPCB
@@ -237,9 +240,11 @@ Files are in [fabrication/](fabrication/):
 | `WindPCB_assembly.pdf` | Position of every part, including the 30 whose name is not printed on the board |
 
 1. Choose assembly on the **top side**.
-2. Order J1 (C441291) and J2 (C441271) from LCSC and solder them yourself.
-3. Order the matching plugs **with screw flanges**: 5 positions, 5.08 mm and 5 positions, 3.81 mm. Plain plugs fit but do not lock.
-4. J2 had only 471 in stock on 2026-12-20. Buy it first.
+2. Order these from LCSC and solder them yourself: one J1, JST B5B-XH-A (C157991), and **five** tabs per board, Keystone 1267 (C3029539), for
+   J4 to J8. Only 790 tabs were in stock on 2026-12-20.
+3. For the network cable: JST housing XHP-5 and 5 contacts SXH-001T-P0.6, for wire from AWG 28 to 22. For the masthead wires: five
+   **insulated** female push-on terminals, 2.8 × 0.5 mm. Many 2.8 mm terminals are for 0.8 mm tabs and sit loose on these.
+4. Neither connector locks with a screw. Fix both cables to the case close to the board, so that movement on the boat does not pull on them.
 
 **Cost of setup:** JLCPCB charges about $3 for each different part outside its basic list. There are 17, so about **$51 per
 order**, whether you order 5 boards or 50. Parts and boards come on top.
@@ -354,6 +359,7 @@ Pin numbers and pads compared with the datasheet of the exact part ordered, befo
 | D2, D3, D5 | B5819WS-TP | Data sheet could not be downloaded | pad 1 = cathode (standard): **check in JLCPCB's preview** | SOD-323 |
 | D6, D12 | KT-0603R | Data sheet does not state the marking clearly | pad 1 = cathode: **check in JLCPCB's preview** | 0603 |
 | L1 | SWPA6045S6R8MT | KiCad's own footprint for this series | no polarity | match |
-| J1, J2 | KF2EDGRM-5.08-5P, KF2EDGRM-3.81-5P | Maker's drawings, rev A | pins are interchangeable | drawn from the drawings: 1.6 and 1.4 mm holes, screw flanges |
+| J1 | B5B-XH-A(LF)(SN) | JLCPCB part data: 5 pins, 2.5 mm | 1 12 V, 2 GND, 3 CAN-H, 4 CAN-L, 5 shield (our choice) | KiCad's own footprint for this part |
+| J4 to J8 | 1267 | Keystone catalogue M65, page 58 | one leg | drawn from the catalogue: 1.2 mm hole, 4.0 mm shoulder |
 | J3 | TYPE-C-31-M-12 | HRO drawing | A1 to B12: match | match |
 | SW1, SW2 | TS-1187A-B-A-B | XKB drawing | A-B joined, C-D joined: match | match |
