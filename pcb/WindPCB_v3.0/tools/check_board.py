@@ -95,7 +95,87 @@ ANT = (-13.1, -6.9)  # module top edge and end of its antenna, from the footprin
 
 
 def routed(b, fp, short, edge):
-    need(False, "routing checks are written in Task 5")
+    F, L2, L3, B = pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu
+    tracks = [t for t in b.GetTracks() if t.GetClass() != "PCB_VIA"]
+    vias = [t for t in b.GetTracks() if t.GetClass() == "PCB_VIA"]
+    zones = [z for z in b.Zones() if not z.GetIsRuleArea()]
+
+    def filled(layer, net):
+        """(number of pieces, mm2) of the filled copper of one net on one layer"""
+        ps = [z.GetFilledPolysList(layer) for z in zones if z.IsOnLayer(layer) and short(z.GetNetname()) == net]
+        return sum(p.OutlineCount() for p in ps), sum(p.Area() for p in ps) / MM ** 2
+
+    # Layer 2 is one unbroken ground plane
+    need(not [t for t in tracks if t.IsOnLayer(L2)], "tracks on layer 2")
+    need(not [z for z in zones if z.IsOnLayer(L2) and z.GetNetname() != "GND"], "layer 2 carries something other than GND")
+    n, area = filled(L2, "GND"); need(n == 1 and area > 2800, f"layer 2 ground: {n} pieces, {area:.0f} mm2")
+    n, area = filled(L3, "+3V3"); need(n == 1 and area > 2500, f"layer 3 supply: {n} pieces, {area:.0f} mm2")
+    for l in (F, B):
+        need(filled(l, "GND")[1] > 800, f"no ground fill on {b.GetLayerName(l)}")
+
+    # Switching node: top layer only, small
+    sw = [t for t in b.GetTracks() if short(t.GetNetname()) == "SW"]
+    need(not [t for t in sw if t.GetClass() == "PCB_VIA" or not t.IsOnLayer(F)], "SW leaves the top layer")
+    area = sum(t.GetLength() * t.GetWidth() for t in sw if t.GetClass() != "PCB_VIA") / MM ** 2 + filled(F, "SW")[1]
+    need(0 < area < 60 and not any(filled(l, "SW")[0] for l in (L2, L3, B)), f"SW copper {area:.0f} mm2")
+
+    # Pairs: same length, side by side
+    def pair(name, x, y, limit, apart):
+        m = [[t for t in tracks if short(t.GetNetname()) in s] for s in (x, y)]
+        ln = [sum(t.GetLength() for t in k) / MM for k in m]
+        need(all(ln) and abs(ln[0] - ln[1]) <= 2 and max(ln) < limit, f"{name} lengths {ln[0]:.1f} / {ln[1]:.1f} mm")
+        pts = [[xy(q) for t in k for q in (t.GetStart(), t.GetEnd(), t.GetCenter())] for k in m]
+        far = max((min(math.dist(p, q) for q in pts[1 - i]) for i in (0, 1) for p in pts[i]), default=99)
+        need(far <= apart, f"{name} pair is {far:.1f} mm apart somewhere")
+    pair("USB", {"USB_DP_J", "USB_DP_C", "USB_DP"}, {"USB_DN_J", "USB_DN_C", "USB_DN"}, 40, 3)
+    pair("CAN", {"CAN_H"}, {"CAN_L"}, 40, 6)
+
+    # Ground vias along the edges, at most 10 mm apart (the antenna strip stays empty)
+    x0, y0, x1, y1 = edge
+    g = [xy(v.GetPosition()) for v in vias if v.GetNetname() == "GND"]
+    w, h = x1 - x0, y1 - y0
+    ring = []
+    for x, y in g:
+        d = {"t": y - y0, "r": x1 - x, "b": y1 - y, "l": x - x0}; s = min(d, key=d.get)
+        if d[s] <= 3:
+            ring.append(({"t": x - x0, "r": w + y - y0, "b": w + h + x1 - x, "l": 2 * w + h + y1 - y}[s], x, y))
+    ring.sort()
+    cx = fp["U6"].GetPosition().x / MM
+    for p, q in zip(ring, ring[1:] + ring[:1]):
+        over = p[1] < cx < q[1] and min(p[2], q[2]) - y0 < 8
+        need(over or math.dist(p[1:], q[1:]) <= 10, f"no ground via between ({p[1]-x0:.0f},{p[2]-y0:.0f}) and ({q[1]-x0:.0f},{q[2]-y0:.0f}) on the edge")
+    need(len(ring) >= 15, f"only {len(ring)} ground vias along the edges")
+
+    # Heat: vias under the two parts with a metal belly
+    for ref in ("U2", "U6"):
+        big = max((p for p in fp[ref].Pads() if p.GetNetname() == "GND"), key=lambda p: p.GetBoundingBox().GetArea()).GetBoundingBox()
+        n = len([p for p in fp[ref].Pads() if p.GetNetname() == "GND" and p.GetDrillSize().x and big.Contains(p.GetPosition())]) + \
+            len([v for v in vias if v.GetNetname() == "GND" and big.Contains(v.GetPosition())])
+        need(n >= 4, f"{n} vias under {ref}")
+
+    # No via drilled into a soldering pad: the solder would run down the hole
+    for f in fp.values():
+        for p in f.Pads():
+            if p.GetDrillSize().x or (f.GetReference(), p.GetNumber()) in (("U2", "9"), ("U6", "19")):
+                continue
+            bb = p.GetBoundingBox()
+            for v in vias:
+                x, y = xy(v.GetPosition()); r = v.GetDrill() / MM / 2
+                dx = max(bb.GetLeft() / MM - x, 0, x - bb.GetRight() / MM); dy = max(bb.GetTop() / MM - y, 0, y - bb.GetBottom() / MM)
+                need(math.hypot(dx, dy) >= r, f"via in pad {f.GetReference()}.{p.GetNumber()}")
+
+    # Screw heads (M3, 6 mm) must not sit on copper
+    for r in ("H1", "H2", "H3", "H4"):
+        c = fp[r].GetPosition()
+        for l in (F, B):
+            hit = [a for a in range(0, 360, 10) for z in zones if z.IsOnLayer(l) and
+                   z.GetFilledPolysList(l).Contains(pcbnew.VECTOR2I(int(c.x + 3e6 * math.cos(math.radians(a))), int(c.y + 3e6 * math.sin(math.radians(a)))))]
+            need(not hit, f"copper under the screw head at {r} on {b.GetLayerName(l)}")
+
+    # The supply path is wide enough for the fuse current
+    for t in tracks:
+        if short(t.GetNetname()) in ("N2K_12V", "12V_FUSED"):
+            need(t.GetWidth() / MM >= 0.8, f"{short(t.GetNetname())} track only {t.GetWidth()/MM} mm wide")
 
 
 if __name__ == "__main__":
