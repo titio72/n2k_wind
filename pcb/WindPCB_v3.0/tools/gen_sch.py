@@ -7,7 +7,7 @@ from check_nets import VALUES, DNP
 R, C, C12, C08 = ("Resistor_SMD:R_0603_1608Metric", "Capacitor_SMD:C_0603_1608Metric",
                   "Capacitor_SMD:C_1206_3216Metric", "Capacitor_SMD:C_0805_2012Metric")
 FP = {"J1": "windpcb:KF2EDGRM-5.08-5P", "J2": "windpcb:KF2EDGRM-3.81-5P",
-      "J3": "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12", "F1": "Fuse:Fuse_1812_4532Metric", "D1": "Diode_SMD:D_SMB",
+      "J3": "windpcb:USB_C_Receptacle_HRO_TYPE-C-31-M-12", "F1": "Fuse:Fuse_1812_4532Metric", "D1": "Diode_SMD:D_SMB",
       "Q1": "Package_TO_SOT_SMD:SOT-23", "D4": "Diode_SMD:D_SOD-123", "C1": "Capacitor_SMD:CP_Elec_6.3x7.7",
       "U1": "Package_TO_SOT_SMD:TSOT-23-6", "L1": "Inductor_SMD:L_Sunlord_SWPA6045S",
       "U2": "Package_SO:HVSSOP-8-1EP_3x3mm_P0.65mm_EP1.57x1.89mm_ThermalVias", "U3": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",

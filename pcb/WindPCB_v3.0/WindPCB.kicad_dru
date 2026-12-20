@@ -1,0 +1,5 @@
+(version 1)
+# U2 is a 0.65 mm pitch package: its own pads are 0.15 mm apart.
+(rule "U2 fine pitch"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U2') && B.memberOfFootprint('U2')")
+  (constraint clearance (min 0.15mm)))
