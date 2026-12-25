@@ -17,7 +17,9 @@ grep -qi 'swap' site/docs/wiring.md && grep -qi 'green' site/docs/wiring.md || f
 # firmware pages (Task 3)
 grep -q 'esp32-c3-seeed_1_0' site/docs/flash.md || fail "flash: v1.0 env missing"
 ! grep -q 'seeed_2_0' site/docs/flash.md || fail "flash: mentions the v2.0 env"
-grep -q 130306 site/docs/reference.md && grep -q 128259 site/docs/reference.md || fail "reference: PGNs missing"
+grep -q 130306 site/docs/reference.md && grep -q 130900 site/docs/reference.md || fail "reference: PGNs missing"
+! grep -rqE '128259|boat speed|TWS' site/docs/*.md || fail "correction table still described as true wind"
+grep -q 'half the difference' site/docs/calibrate.md || fail "calibrate: tack tuning rule missing"
 grep -qi apache site/docs/reference.md || fail "reference: licence missing"
 # app page (Task 4)
 for n in wind calibration adjust correction settings devices; do

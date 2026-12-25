@@ -5,7 +5,6 @@
 | PGN | Direction | What | Notes |
 |---|---|---|---|
 | 130306 | Sent | Wind data: apparent wind angle and speed | Standard message. The two reserved bytes carry the vane ellipse and correction status for tools that know about them. |
-| 128259 | Received | Boat speed (speed through water) | Used only by the upwash correction table. |
 | 130900 | Sent | Correction table in use (proprietary) | Sent 5 s after start-up and every 60 s, so a logger can recover the raw wind. |
 
 ## Bluetooth commands
@@ -30,8 +29,8 @@ own tools. Each command is the letter followed by its value, e.g. `O-5` sets a â
 | `D` | USB debug log | 0 = off, 1 = on |
 | `H` | Heartbeat (keeps the connection alive) | none |
 | `C` | Correction table on/off | 0 or 1 |
-| `U` | Add or replace a correction row | `tws,a1,dA1,dS1,a2,dA2,dS2,a3,dA3,dS3` |
-| `Z` | Delete the correction row for a TWS | TWS in knots |
+| `U` | Add or replace a correction row | `aws,a1,dA1,dS1,a2,dA2,dS2,a3,dA3,dS3` |
+| `Z` | Delete the correction row for an AWS | AWS in knots |
 | `Y` | Clear the correction table | none |
 
 ## Troubleshooting

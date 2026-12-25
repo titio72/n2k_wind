@@ -11,7 +11,6 @@ flowchart LR
         X --- C
     end
     C -- "PGN 130306 apparent wind" --> N[("NMEA 2000<br/>backbone")]
-    N -- "PGN 128259 boat speed" --> C
     X <-. "Bluetooth" .-> A["NMEAWind2<br/>Android app"]
 ```
 
@@ -40,8 +39,8 @@ Every display on the network sees a standard **wind data** message (PGN 130306) 
 apparent wind angle and speed. Nothing on the network needs to know this is a home-built
 sensor.
 
-If a speed log on the network sends **boat speed** (PGN 128259), the board can use it
-for the optional upwash correction (see [Calibrate and correct](calibrate.md)).
+The board can also apply an optional upwash correction to the angle and speed before sending
+them (see [Calibrate and correct](calibrate.md)).
 
 ## The app
 

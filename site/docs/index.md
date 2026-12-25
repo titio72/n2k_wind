@@ -16,7 +16,7 @@ talks to the board over Bluetooth so you can calibrate it and tune it from the c
 - Apparent wind angle and speed on NMEA 2000 (PGN 130306), from a masthead you already own.
 - Calibration of the direction sensor by turning the boat, done from your phone.
 - An optional **upwash correction table**: the board can correct the wind angle and
-  speed for the distortion caused by the sails, using boat speed read from the network.
+  speed for the distortion caused by the sails.
 - Open hardware, open firmware, open app: you can build, fix and change everything.
 
 ## What you need

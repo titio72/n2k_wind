@@ -54,11 +54,10 @@ steadier, slower reading. Higher values react faster but jump around more.
 
 On the wind, the sails bend the airflow around the mast. The masthead sees the wind further
 from the bow than it really is, and the error changes with wind strength. As a result, the
-true wind direction you see changes when you tack. The correction table fixes this
-the way high-end systems do. For each true wind speed (TWS) it holds three anchor points,
-each with a true wind angle, an angle correction (dA) and a speed correction (dS). The board uses boat
-speed from the network (PGN 128259) to work out true wind, applies the correction, and
-sends the corrected apparent wind.
+true wind direction you see changes when you tack. The correction table reduces this. For each
+apparent wind speed (AWS) it holds three anchor points, each with an apparent wind angle
+(AWA), an angle correction (dA) and a speed correction (dS). The board applies the correction
+directly to the apparent wind it measures, so it needs no other instrument.
 
 **Sign of the corrections:** positive dA moves the angle away from the bow (wider), negative
 dA moves it towards the bow. A masthead that reads too wide needs **negative** dA. Positive dS
@@ -69,15 +68,38 @@ adds wind speed, negative dS removes it.
   lines starting with `#` are comments, an optional leading `U` is ignored):
 
     ```text
-    # tws, angle1, dA1, dS1, angle2, dA2, dS2, angle3, dA3, dS3
+    # aws, angle1, dA1, dS1, angle2, dA2, dS2, angle3, dA3, dS3
     10.0, 40, -6.0, -0.4, 90, -3.0, -0.2, 150, -1.0, 0.0
     ```
 
-- Turn the correction on or off with the **Correction** switch. While it's on, the board
-  needs boat speed on the network. Without it, the wind passes through uncorrected.
+- Turn the correction on or off with the **Correction** switch.
+
+!!! note "Old tables"
+    Tables made before this version were based on true wind. Their numbers mean something
+    else here: don't import them.
 
 !!! warning "Keep corrections gentle"
     The board rejects a row whose corrections change too steeply between anchors or
     between neighbouring rows (more than 0.5° per degree, or 0.5 kn per knot), and it never
     corrects by more than 30° or 10 kn.
+
+### Tune it from your tacks
+
+Sail a few tacks in steady wind, sailing equally fast on both sides, and note the true
+wind direction (TWD) on each tack. Take **half the difference** between the two and divide it
+by the factor for your point of sail (a change in the apparent angle moves the true angle by
+a different amount):
+
+| Point of sail (true wind angle) | Factor |
+|---|---|
+| Close-hauled to 60° | 1.2–1.4 (higher in light wind) |
+| Beam reach | 1.0 |
+| 120° | 0.55–0.75 |
+| 150° | 0.4–0.6 |
+
+The factors were computed for a Dufour 40; other boats will differ a little.
+
+- If TWD reads higher on starboard tack (wind from starboard), make dA more negative;
+  if it reads higher on port tack, make it less negative.
+- Change the row nearest your **apparent** wind speed, then measure again.
 

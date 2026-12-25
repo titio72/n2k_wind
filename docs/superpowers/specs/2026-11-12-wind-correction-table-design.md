@@ -2,6 +2,7 @@
 
 **Date:** 2026-11-12
 **Status:** draft for review
+**Superseded in part (2026-12-25):** the table is now indexed by apparent wind and needs no boat speed; see 2026-12-25-apparent-wind-correction-design.md.
 **Repos touched:** `n2k_wind` (this repo, the masthead sensor firmware) and `rust_nmea_router` (`~/dev/rust_nmea_router`).
 
 ## Why
