@@ -129,35 +129,37 @@ void test_write_uses_current_version(void)
     TEST_ASSERT_TRUE(p.write(make_t1()));
     mockEEPROM.begin(EEPROM_TOTAL_SIZE); // write() ended its session
     TEST_ASSERT_EQUAL_UINT8(CORRECTION_EEPROM_VERSION, mockEEPROM.read(CORRECTION_EEPROM_OFFSET + 1));
-    TEST_ASSERT_EQUAL_UINT8(2, CORRECTION_EEPROM_VERSION);
+    TEST_ASSERT_EQUAL_UINT8(3, CORRECTION_EEPROM_VERSION);
 }
 
 // Review finding: a table stored by older firmware is read only if it still
 // passes the current validation; otherwise it is ignored (and logged).
-void test_previous_version_valid_table_is_kept(void)
+// Versions 1 and 2 hold true-wind rows, which mean something else now.
+void test_true_wind_tables_are_discarded(void)
 {
-    correction_table t1 = make_t1();
-    store_raw(CORRECTION_EEPROM_VERSION_PREVIOUS, t1);
-    CorrectionPersistence p;
-    correction_table t = filled();
-    TEST_ASSERT_TRUE(p.read(t));
-    TEST_ASSERT_EQUAL_MEMORY(&t1, &t, sizeof(t));
-}
+    for (uint8_t version = 1; version <= 2; version++)
+    {
+        ConfPersistence cp;
+        configuration conf;
+        conf.offset = 45;
+        conf.sin_range.set(Range(300, 3100));
+        TEST_ASSERT_TRUE(cp.write(conf));
+        mockEEPROM.begin(EEPROM_TOTAL_SIZE); // cp.write() closed it
+        store_raw(version, make_t1()); // valid and enabled
+        TEST_ASSERT_EQUAL_UINT8(version, mockEEPROM.read(CORRECTION_EEPROM_OFFSET + 1));
 
-void test_previous_version_table_failing_new_rules_is_ignored(void)
-{
-    correction_table steep;
-    correction_clear(steep);
-    steep.n_rows = 2;
-    // different anchor angles, 1 kn jump over 1 kn of AWS: only the new rules reject it
-    steep.rows[0] = {100, {{10, 0, 0}, {20, 0, 10}, {30, 0, 0}}};
-    steep.rows[1] = {110, {{100, 0, 0}, {110, 0, 10}, {170, 0, 0}}};
-    store_raw(CORRECTION_EEPROM_VERSION_PREVIOUS, steep);
-    CorrectionPersistence p;
-    correction_table t = filled();
-    TEST_ASSERT_FALSE(p.read(t));
-    TEST_ASSERT_EQUAL_UINT8(0, t.enabled);
-    TEST_ASSERT_EQUAL_UINT8(0, t.n_rows);
+        CorrectionPersistence p;
+        correction_table t = filled();
+        TEST_ASSERT_FALSE(p.read(t));
+        TEST_ASSERT_EQUAL_UINT8(0, t.enabled);
+        TEST_ASSERT_EQUAL_UINT8(0, t.n_rows);
+
+        configuration back;
+        TEST_ASSERT_TRUE(cp.read(back));
+        TEST_ASSERT_EQUAL_INT16(45, back.offset);
+        TEST_ASSERT_EQUAL_INT(300, back.sin_range.low());
+        TEST_ASSERT_EQUAL_INT(3100, back.sin_range.high());
+    }
 }
 
 void test_unknown_version_is_ignored(void)
@@ -180,8 +182,7 @@ int main(int argc, char **argv)
     RUN_TEST(test_config_write_does_not_clobber_table);
     RUN_TEST(test_corrupt_block);
     RUN_TEST(test_write_uses_current_version);
-    RUN_TEST(test_previous_version_valid_table_is_kept);
-    RUN_TEST(test_previous_version_table_failing_new_rules_is_ignored);
+    RUN_TEST(test_true_wind_tables_are_discarded);
     RUN_TEST(test_unknown_version_is_ignored);
     return UNITY_END();
 }

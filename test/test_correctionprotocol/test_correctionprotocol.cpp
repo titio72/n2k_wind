@@ -16,9 +16,7 @@ static correction_table make_t1()
 }
 
 static const uint8_t T1_PAYLOAD[] = {
-    0xFE, 0x9F, 0x01, 0x01, 0xDE, 0xA1, 0x30, 0x53, 0x01, 0x02, 0x3C, 0x00, 0x2D, 0xC4, 0xFF,
-    0x00, 0x00, 0x5F, 0xD8, 0xFF, 0x00, 0x00, 0x96, 0xEC, 0xFF, 0x00, 0x00, 0x64, 0x00, 0x28,
-    0xDD, 0xFF, 0x00, 0x00, 0x5F, 0xF6, 0xFF, 0x00, 0x00, 0x96, 0x14, 0x00, 0x05, 0x00};
+    0xFE, 0x9F, 0x01, 0x02, 0xB5, 0x0E, 0xA0, 0xA2, 0x03, 0x02, 0x3C, 0x00, 0x2D, 0xC4, 0xFF, 0x00, 0x00, 0x5F, 0xD8, 0xFF, 0x00, 0x00, 0x96, 0xEC, 0xFF, 0x00, 0x00, 0x64, 0x00, 0x28, 0xDD, 0xFF, 0x00, 0x00, 0x5F, 0xF6, 0xFF, 0x00, 0x00, 0x96, 0x14, 0x00, 0x05, 0x00};
 
 void setUp(void) {}
 void tearDown(void) {}
@@ -40,11 +38,17 @@ void test_encode_t1_golden(void)
 void test_table_ids(void)
 {
     correction_table t = make_t1();
-    TEST_ASSERT_EQUAL_HEX32(0x5330A1DE, correction_table_id(t));
+    TEST_ASSERT_EQUAL_HEX32(0xA2A00EB5, correction_table_id(t));
     t.enabled = 0;
-    TEST_ASSERT_EQUAL_HEX32(0xC640754B, correction_table_id(t));
+    TEST_ASSERT_EQUAL_HEX32(0x37D0DA20, correction_table_id(t));
     correction_clear(t);
-    TEST_ASSERT_EQUAL_HEX32(0x41D912FF, correction_table_id(t));
+    TEST_ASSERT_EQUAL_HEX32(0x73EF707D, correction_table_id(t));
+}
+
+// The same rows published by the true-wind firmware (payload version 1) had this id.
+void test_id_differs_from_true_wind_scheme(void)
+{
+    TEST_ASSERT_TRUE(correction_table_id(make_t1()) != 0x5330A1DEUL);
 }
 
 // Encoding once is enough: the table_id is in the payload header.
@@ -57,7 +61,7 @@ void test_payload_table_id_matches_table_id(void)
     TEST_ASSERT_EQUAL_HEX32(correction_table_id(t), correction_payload_table_id(buf, n));
     correction_clear(t);
     n = encode_correction_table(t, 0x123, buf, sizeof(buf));
-    TEST_ASSERT_EQUAL_HEX32(0x41D912FF, correction_payload_table_id(buf, n));
+    TEST_ASSERT_EQUAL_HEX32(0x73EF707D, correction_payload_table_id(buf, n));
     TEST_ASSERT_EQUAL_HEX32(0, correction_payload_table_id(buf, 7));
     TEST_ASSERT_EQUAL_HEX32(0, correction_payload_table_id(nullptr, 20));
 }
@@ -110,6 +114,7 @@ int main(int argc, char **argv)
     RUN_TEST(test_crc32_check_value);
     RUN_TEST(test_encode_t1_golden);
     RUN_TEST(test_table_ids);
+    RUN_TEST(test_id_differs_from_true_wind_scheme);
     RUN_TEST(test_payload_table_id_matches_table_id);
     RUN_TEST(test_full_table_size);
     RUN_TEST(test_buffer_too_small);

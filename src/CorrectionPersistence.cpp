@@ -32,8 +32,8 @@ bool CorrectionPersistence::read(correction_table &t)
     bool ok = false;
     const char *why = "none";
     uint8_t version = EEE.read(CORRECTION_EEPROM_OFFSET + 1);
-    if (EEE.read(CORRECTION_EEPROM_OFFSET) == CORRECTION_EEPROM_MAGIC &&
-        (version == CORRECTION_EEPROM_VERSION || version == CORRECTION_EEPROM_VERSION_PREVIOUS))
+    bool magic = EEE.read(CORRECTION_EEPROM_OFFSET) == CORRECTION_EEPROM_MAGIC;
+    if (magic && version == CORRECTION_EEPROM_VERSION)
     {
         correction_table tmp;
         EEE.get(CORRECTION_EEPROM_OFFSET + 2, tmp);
@@ -45,10 +45,12 @@ bool CorrectionPersistence::read(correction_table &t)
         else
         {
             // Kept in EEPROM until the next edit overwrites it, but not used.
-            why = (version == CORRECTION_EEPROM_VERSION_PREVIOUS)
-                      ? "rejected: written by older firmware, fails the current validation"
-                      : "rejected: fails validation";
+            why = "rejected: fails validation";
         }
+    }
+    else if (magic && version < CORRECTION_EEPROM_VERSION)
+    {
+        why = "rejected: true-wind table from older firmware";
     }
     EEE.end();
     Log::trace("[CORR] Read correction table {%s}\n", ok ? "OK" : why);

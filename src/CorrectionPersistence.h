@@ -6,11 +6,10 @@
 
 // EEPROM block after the configuration struct: magic, version, correction_table.
 #define CORRECTION_EEPROM_MAGIC 0xC7
-// Version 2: same layout as 1, written under the tighter validation rules
-// (slope limits between rows). Bump it whenever the rules change again.
-// Version 1 blocks are still read, but must pass the current validation.
-#define CORRECTION_EEPROM_VERSION 2
-#define CORRECTION_EEPROM_VERSION_PREVIOUS 1
+// Versions 1 and 2 held true-wind rows: they are discarded. Version 3 has the
+// same layout with apparent-wind rows. Bump it whenever the meaning or the
+// validation rules change again.
+#define CORRECTION_EEPROM_VERSION 3
 #define CORRECTION_EEPROM_OFFSET (sizeof(configuration))
 
 class CorrectionPersistence

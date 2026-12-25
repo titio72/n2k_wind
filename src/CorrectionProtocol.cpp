@@ -39,7 +39,7 @@ size_t encode_correction_table(const correction_table &t, uint16_t manufacturer_
     put_u16(buf, (uint16_t)((manufacturer_code & 0x7FF) | (3 << 11) | (CORRECTION_INDUSTRY_CODE << 13)));
     buf[2] = CORRECTION_MSG_TYPE_TABLE;
     buf[3] = CORRECTION_PAYLOAD_VERSION;
-    buf[8] = t.enabled;
+    buf[8] = CORRECTION_FLAG_APPARENT | (t.enabled ? CORRECTION_FLAG_ENABLED : 0);
     buf[9] = n;
     uint8_t *p = buf + 10;
     for (int i = 0; i < n; i++)

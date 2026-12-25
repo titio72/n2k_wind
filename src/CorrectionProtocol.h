@@ -9,15 +9,18 @@
 // Payload (little-endian):
 //   0  2   manufacturer code (11 bits) | reserved (2 bits, 1s) | industry code (3 bits) = 4
 //   2  1   message type = 1 (correction table)
-//   3  1   payload format version = 1
+//   3  1   payload format version = 2 (1 was the true-wind table)
 //   4  4   table_id = CRC-32 over bytes 8..end
-//   8  1   enabled
+//   8  1   flags: bit 0 enabled, bit 1 always 1 (apparent wind). The CRC does not
+//          cover the version, so bit 1 keeps ids distinct from version 1 tables
 //   9  1   row count N
 //   10 17N rows: aws u16 0.1 kn, 3 x [angle u8 deg, dA i16 0.1 deg, dS i16 0.1 kn]
 
 #define CORRECTION_PGN 130900UL
 #define CORRECTION_MSG_TYPE_TABLE 1
-#define CORRECTION_PAYLOAD_VERSION 1
+#define CORRECTION_PAYLOAD_VERSION 2
+#define CORRECTION_FLAG_ENABLED 0x01
+#define CORRECTION_FLAG_APPARENT 0x02
 #define CORRECTION_MAX_PAYLOAD 223
 #define CORRECTION_INDUSTRY_CODE 4
 

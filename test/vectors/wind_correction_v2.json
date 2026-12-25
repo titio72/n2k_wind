@@ -1,0 +1,126 @@
+{
+  "version": 2,
+  "scheme": "apparent",
+  "description": "Shared vectors for the apparent-wind correction table (n2k_wind encoder/correction, rust_nmea_router and NMEAWind2 decoders). Angles in degrees, speeds in knots. Sample awa/aws are the raw apparent wind; out_awa/out_aws are what the sensor sends on PGN 130306. Byte 5 of 130306 is always 0x02 (apparent); 'status' is byte 7: bit 3 corrected, bits 4-7 table_id low nibble. PGN 130900 payload byte 3 is 2; byte 8 is flags (bit 0 enabled, bit 1 apparent wind).",
+  "manufacturer_code": 2046,
+  "pgn": 130900,
+  "table": {
+    "enabled": 1,
+    "rows": [
+      {
+        "aws": 6.0,
+        "anchors": [
+          [
+            45,
+            -6.0,
+            0.0
+          ],
+          [
+            95,
+            -4.0,
+            0.0
+          ],
+          [
+            150,
+            -2.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "aws": 10.0,
+        "anchors": [
+          [
+            40,
+            -3.5,
+            0.0
+          ],
+          [
+            95,
+            -1.0,
+            0.0
+          ],
+          [
+            150,
+            2.0,
+            0.5
+          ]
+        ]
+      }
+    ]
+  },
+  "payload_hex": "FE9F0102B50EA0A203023C002DC4FF00005FD8FF000096ECFF0000640028DDFF00005FF6FF00009614000500",
+  "table_id": "0xA2A00EB5",
+  "samples": [
+    {
+      "awa": 40,
+      "aws": 15,
+      "out_awa": 36.5,
+      "out_aws": 15.0,
+      "status": 88
+    },
+    {
+      "awa": 320,
+      "aws": 15,
+      "out_awa": 323.5,
+      "out_aws": 15.0,
+      "status": 88
+    },
+    {
+      "awa": 95,
+      "aws": 12,
+      "out_awa": 94.0,
+      "out_aws": 12.0,
+      "status": 88
+    },
+    {
+      "awa": 150,
+      "aws": 20,
+      "out_awa": 152.0,
+      "out_aws": 20.5,
+      "status": 88
+    },
+    {
+      "awa": 150,
+      "aws": 8,
+      "out_awa": 150.0,
+      "out_aws": 8.25,
+      "status": 88
+    },
+    {
+      "awa": 40,
+      "aws": 4,
+      "out_awa": 34.6667,
+      "out_aws": 4.0,
+      "status": 88
+    },
+    {
+      "awa": 20,
+      "aws": 8,
+      "out_awa": 17.7917,
+      "out_aws": 8.0,
+      "status": 88
+    },
+    {
+      "awa": 170,
+      "aws": 8,
+      "out_awa": 170.0,
+      "out_aws": 8.0833,
+      "status": 88
+    },
+    {
+      "awa": 0,
+      "aws": 10,
+      "out_awa": 0.0,
+      "out_aws": 10.0,
+      "status": 88
+    },
+    {
+      "awa": 180,
+      "aws": 10,
+      "out_awa": 180.0,
+      "out_aws": 10.0,
+      "status": 88
+    }
+  ]
+}
