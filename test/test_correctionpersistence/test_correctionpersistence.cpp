@@ -104,7 +104,7 @@ void test_config_write_does_not_clobber_table(void)
 void test_corrupt_block(void)
 {
     correction_table bad = make_t1();
-    bad.rows[1].tws = 50; // rows not sorted
+    bad.rows[1].aws = 50; // rows not sorted
     uint8_t hdr[2] = {CORRECTION_EEPROM_MAGIC, CORRECTION_EEPROM_VERSION};
     mockEEPROM.set_data(CORRECTION_EEPROM_OFFSET, hdr, 2);
     mockEEPROM.set_data(CORRECTION_EEPROM_OFFSET + 2, (const uint8_t *)&bad, sizeof(bad));
@@ -149,7 +149,7 @@ void test_previous_version_table_failing_new_rules_is_ignored(void)
     correction_table steep;
     correction_clear(steep);
     steep.n_rows = 2;
-    // different anchor angles, 1 kn jump over 1 kn of TWS: only the new rules reject it
+    // different anchor angles, 1 kn jump over 1 kn of AWS: only the new rules reject it
     steep.rows[0] = {100, {{10, 0, 0}, {20, 0, 10}, {30, 0, 0}}};
     steep.rows[1] = {110, {{100, 0, 0}, {110, 0, 10}, {170, 0, 0}}};
     store_raw(CORRECTION_EEPROM_VERSION_PREVIOUS, steep);

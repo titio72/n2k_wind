@@ -13,9 +13,9 @@ struct wind_output
     uint8_t status; // wind_status_byte()
 };
 
-// Corrects the sample when STW is valid and the table is usable; otherwise
-// passes it through unchanged with status 0.
+// Corrects the sample when the table is usable; otherwise passes it through
+// unchanged with status 0.
 wind_output compute_wind_output(const correction_table &t, uint32_t table_id,
-                                double awa_deg, double aws_kn, bool stw_valid, double stw_kn);
+                                double awa_deg, double aws_kn);
 
 #endif

@@ -37,7 +37,7 @@ const uint8_t TEMP_ERROR_OK = 0x00;
 #define N2K_DEVICE_CLASS 60
 #define N2K_MANIFACTURER_CODE 2046 // just one available...
 // CAN frames the driver holds between two reads. The default (5) overflows on a busy bus
-// and loses the boat speed the wind correction needs.
+// and loses address claims and requests.
 #define N2K_RX_QUEUE_SIZE 128
 
 /*

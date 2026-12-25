@@ -26,7 +26,6 @@ public:
             n2k.set_desired_source(src);
             n2k.add_pgn(130306L);
             n2k.add_pgn(CORRECTION_PGN);
-            n2k.add_rx_pgn(128259L); // STW for the correction table
             n2k.set_rx_queue_size(N2K_RX_QUEUE_SIZE);
             n2k_device_info info;
             info.ModelSerialCode = N2K_MODEL_SERIAL_CODE;

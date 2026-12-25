@@ -23,7 +23,6 @@
 #include "WindCorrection.h"
 #include "CorrectionPersistence.h"
 #include "CorrectionProtocol.h"
-#include "BoatSpeed.h"
 #include "WindOutput.h"
 
 void on_n2k_source(unsigned char old_src, unsigned char new_src);
@@ -58,7 +57,6 @@ uint32_t table_id = 0;          // id of table_active
 // table_active encoded once (PGN 130900 payload = BLE characteristic value)
 uint8_t table_payload[CORRECTION_MAX_PAYLOAD];
 size_t table_payload_len = 0;
-BoatSpeed boat_speed;
 CommandHandler cmd_handler(conf, confPersistence, calibration, ble_wind, table_edit, correctionPersistence, on_table_changed);
 #pragma endregion
 
@@ -169,19 +167,9 @@ void on_table_changed(const correction_table &committed)
   portEXIT_CRITICAL(&table_lock);
 }
 
-// Called from n2k_wind.loop() (main loop)
-void on_n2k_message(const tN2kMsg &msg)
+// Called from n2k_wind.loop() (main loop). The sensor consumes no PGN.
+void on_n2k_message(const tN2kMsg &)
 {
-  if (msg.PGN == 128259L)
-  {
-    unsigned char sid;
-    double water, ground;
-    tN2kSpeedWaterReferenceType swrt;
-    if (ParseN2kBoatSpeed(msg, sid, water, ground, swrt) && !N2kIsNA(water))
-    {
-      boat_speed.on_stw(msToKnots(water), msg.Source, millis());
-    }
-  }
 }
 
 // Adopts the table edited over BLE, then keeps broadcasting it.
@@ -285,9 +273,7 @@ void _loop()
     manage_correction_table(t_ms);
     if (check_elapsed(t_ms, wind_n2k_t0, WIND_N2K_DATA_FREQ))
     {
-      double stw = NAN;
-      bool stw_ok = boat_speed.get(t_ms, stw);
-      wind_output out = compute_wind_output(table_active, table_id, current_data.get_out_angle(conf), current_data.wind.speed, stw_ok, stw);
+      wind_output out = compute_wind_output(table_active, table_id, current_data.get_out_angle(conf), current_data.wind.speed);
       current_data.correction.table_id = table_id;
       current_data.correction.enabled = table_active.enabled;
       current_data.correction.corrected = out.corrected ? 1 : 0;
@@ -308,8 +294,8 @@ void _loop()
   }
 
   // Drain the CAN RX queue every pass, not every 250 ms: the TWAI driver
-  // queues only 5 frames and drops the rest, so a busy bus would starve
-  // the STW (PGN 128259) the correction needs.
+  // queues only 5 frames and drops the rest, so a busy bus could lose
+  // address claims and requests addressed to us.
   n2k_wind.loop(t_ms);
 
   delay(25);

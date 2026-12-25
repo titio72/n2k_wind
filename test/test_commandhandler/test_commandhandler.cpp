@@ -664,7 +664,7 @@ void test_command_table_upsert(void)
     TEST_CONTEXT
     TEST_ASSERT_EQUAL(CommandResult::SUCCESS, handler.exec_command(ROW10));
     TEST_ASSERT_EQUAL_UINT8(1, table.n_rows);
-    TEST_ASSERT_EQUAL_UINT16(100, table.rows[0].tws);
+    TEST_ASSERT_EQUAL_UINT16(100, table.rows[0].aws);
     TEST_ASSERT_EQUAL_INT16(-35, table.rows[0].anchors[0].d_angle);
     TEST_ASSERT_EQUAL_INT(1, tablePersistence.writes);
     TEST_ASSERT_EQUAL_INT(1, table_changed_calls);
@@ -724,7 +724,7 @@ void test_command_table_upsert_conflict_is_not_table_full(void)
     TEST_CONTEXT
     TEST_ASSERT_EQUAL(CommandResult::SUCCESS, handler.exec_command("U10.0,40,0,0,95,0,0,150,0,0"));
     correction_table before = table;
-    // +2 kn over 1 kn of TWS
+    // +2 kn over 1 kn of AWS
     TEST_ASSERT_EQUAL(CommandResult::TABLE_CONFLICT, handler.exec_command("U11.0,40,0,2.0,95,0,0,150,0,0"));
     TEST_ASSERT_EQUAL_MEMORY(&before, &table, sizeof(table));
     TEST_ASSERT_EQUAL_INT(1, tablePersistence.writes);
@@ -740,7 +740,7 @@ void test_command_table_upsert_conflict_when_replacing_in_full_table(void)
         snprintf(cmd, sizeof(cmd), "U%d.0,40,-3.5,0.0,95,-1.0,0.0,150,2.0,0.5", i);
         TEST_ASSERT_EQUAL(CommandResult::SUCCESS, handler.exec_command(cmd));
     }
-    // existing row, so the table is not the problem: 1.4 kn over 1 kn of TWS
+    // existing row, so the table is not the problem: 1.4 kn over 1 kn of AWS
     TEST_ASSERT_EQUAL(CommandResult::TABLE_CONFLICT, handler.exec_command("U5.0,40,-3.5,1.4,95,-1.0,0.0,150,2.0,0.5"));
 }
 

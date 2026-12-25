@@ -45,7 +45,7 @@ size_t encode_correction_table(const correction_table &t, uint16_t manufacturer_
     for (int i = 0; i < n; i++)
     {
         const correction_row &r = t.rows[i];
-        put_u16(p, r.tws);
+        put_u16(p, r.aws);
         p += 2;
         for (int j = 0; j < CORRECTION_ANCHORS; j++)
         {

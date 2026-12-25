@@ -283,7 +283,7 @@ CommandResult command_table_upsert(CommandContext &ctx, const char *command_valu
         // breaks the slope limits against a neighbour
         bool replaces = false;
         for (int i = 0; i < ctx.table.n_rows; i++)
-            replaces = replaces || ctx.table.rows[i].tws == row.tws;
+            replaces = replaces || ctx.table.rows[i].aws == row.aws;
         bool full = !replaces && ctx.table.n_rows >= CORRECTION_MAX_ROWS;
         return full ? CommandResult::OUT_OF_RANGE : CommandResult::TABLE_CONFLICT;
     }
@@ -296,14 +296,14 @@ CommandResult command_table_delete(CommandContext &ctx, const char *command_valu
     if (command_value == nullptr || command_value[0] == 0)
         return CommandResult::INVALID_FORMAT;
     char *end = nullptr;
-    double tws = strtod(command_value, &end);
-    if (end == command_value || *end != 0 || !isfinite(tws))
+    double aws = strtod(command_value, &end);
+    if (end == command_value || *end != 0 || !isfinite(aws))
         return CommandResult::INVALID_FORMAT;
-    long tws_units = lround(tws * 10.0);
-    if (tws_units < 0 || tws_units > CORRECTION_MAX_TWS)
+    long aws_units = lround(aws * 10.0);
+    if (aws_units < 0 || aws_units > CORRECTION_MAX_AWS)
         return CommandResult::OUT_OF_RANGE;
     correction_table edited = ctx.table;
-    if (!correction_delete(edited, (uint16_t)tws_units))
+    if (!correction_delete(edited, (uint16_t)aws_units))
         return CommandResult::OUT_OF_RANGE;
     return ctx.commit_table(edited);
 }
@@ -339,7 +339,7 @@ CommandHandler::CommandHandler(configuration &c, ConfPersistence &confPersistenc
     commands['N'] = command_change_ble_name; // change BLE device name
     commands['C'] = command_table_enable; // correction table on/off (0/1)
     commands['U'] = command_table_upsert; // correction table: upsert row
-    commands['Z'] = command_table_delete; // correction table: delete row by TWS
+    commands['Z'] = command_table_delete; // correction table: delete row by AWS
     commands['Y'] = command_table_clear; // correction table: clear
 }
 

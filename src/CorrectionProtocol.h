@@ -13,7 +13,7 @@
 //   4  4   table_id = CRC-32 over bytes 8..end
 //   8  1   enabled
 //   9  1   row count N
-//   10 17N rows: tws u16 0.1 kn, 3 x [angle u8 deg, dA i16 0.1 deg, dS i16 0.1 kn]
+//   10 17N rows: aws u16 0.1 kn, 3 x [angle u8 deg, dA i16 0.1 deg, dS i16 0.1 kn]
 
 #define CORRECTION_PGN 130900UL
 #define CORRECTION_MSG_TYPE_TABLE 1
