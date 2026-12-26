@@ -11,7 +11,7 @@ Reference designators below are the v2.1 ones (they differ from v2.0).
 | ID | Requirement |
 |----|-------------|
 | R1 | In normal operation the board is powered **only** from NMEA 2000 (12 V, J1 pin 2, through JP1). |
-| R2 | In normal operation the XIAO's onboard 3.3 V regulator must stay idle (it heats up). The XIAO is fed through its 3V3 pin from the K7803 converter (U5). |
+| R2 | In normal operation the XIAO's onboard 3.3 V regulator must stay idle (it heats up). The XIAO is fed through its 3V3 pin from the K7803 converter (U4). |
 | R3 | USB must be usable on its own (flashing, serial console, bench work) with NMEA 2000 disconnected. |
 | R4 | USB and NMEA 2000 may be connected **at the same time** (debugging on the boat or bench). This must be safe, with no manual switching. |
 | R5 | Neither source may back-feed the other: no current into USB VBUS or into the K7803 output. |
@@ -24,21 +24,21 @@ Reference designators below are the v2.1 ones (they differ from v2.0).
  NMEA 2000 NET-S (J1 pin 2)
    --JP1--> F2 (PTC, 0.75 A hold) --> 12V_FUSED --+--> D2 SMAJ18CA (TVS to GND)
                                                   |
-                                                  +--> D3 SS14 (series Schottky) --> +12V   (C13 100 uF bulk)
+                                                  +--> D3 SS14 (series Schottky) --> +12V   (C10 100 uF bulk)
 
- +12V --> K7803-500R3 (U5) --> 3V3_TSR (C14) --> U10 -+
-            (C18 in, C19 out)                         |
-                                                      +--> +3.3V --> XIAO 3V3 pin (U3.12), MCP3202 (U7),
+ +12V --> K7803-500R3 (U4) --> 3V3_TSR (C11) --> U7 -+
+            (C14 in, C15 out)                         |
+                                                      +--> +3.3V --> XIAO 3V3 pin (U3.12), MCP3202 (U6),
  XIAO onboard LDO (from VBUS) ------------------------+              74AHC1G14 (U1), TCAN3413 VCC + VIO (U2),
                                                                      R7, R9
 
- +12V --> 78M08 (U6, C17 in / C5 out) --> F1 (250 mA) --> +8V --> wind sensor supply (J_VCC1), SPEED pull-up R5
+ +12V --> 78M08 (U5, C13 in / C5 out) --> F1 (250 mA) --> +8V --> wind sensor supply (J_VCC1), SPEED pull-up R5
 ```
 
 There is no 5 V rail. The CAN transceiver (U2, TCAN3413) runs from `+3.3V`, and
 the board leaves the XIAO 5V pin (U3.14) unconnected.
 
-U10 is an LM66100 ideal diode, wired VIN = `3V3_TSR`, VOUT = `+3.3V`,
+U7 is an LM66100 ideal diode, wired VIN = `3V3_TSR`, VOUT = `+3.3V`,
 CE (pin 3) = VOUT, ST (pin 5) = GND.
 
 - CE tied to VOUT is the connection the datasheet documents for reverse-current
@@ -48,7 +48,7 @@ CE (pin 3) = VOUT, ST (pin 5) = GND.
   into a dead rail therefore works.
 
 The XIAO's onboard LDO has no ideal diode of its own: its output is the XIAO 3V3
-pin, which sits directly on `+3.3V`. U10 is what keeps it from back-feeding the K7803.
+pin, which sits directly on `+3.3V`. U7 is what keeps it from back-feeding the K7803.
 
 ### 12 V input protection
 
@@ -58,50 +58,50 @@ pin, which sits directly on `+3.3V`. U10 is what keeps it from back-feeding the 
 | F2 | Resettable PTC fuse, 0.75 A hold, 33 V. Protects the drop cable. |
 | D2 | SMAJ18CA bidirectional TVS (18 V stand-off, about 29 V clamp). Clamps surges. |
 | D3 | SS14 Schottky in series. Blocks a reversed 12 V / GND connection. Costs about 0.4 V. |
-| C13 | 100 µF / 35 V bulk capacitor on `+12V`. |
+| C10 | 100 µF / 35 V bulk capacitor on `+12V`. |
 
 The TVS clamp (about 29 V) is below every downstream rating: 78M08 (35 V),
-K7803-500R3 (36 V), C13 (35 V), C17/C18 (50 V).
+K7803-500R3 (36 V), C10 (35 V), C13/C14 (50 V).
 
 ## 3. Rails
 
 | Rail | Source(s) | Loads |
 |------|-----------|-------|
-| `+12V` | NMEA 2000 via JP1, F2, D3; bulk C13 | U5, U6 |
-| `+3.3V` | max(K7803 via U10, XIAO onboard LDO) | XIAO (3V3 pin), MCP3202 VDD/VREF (U7), 74AHC1G14 (U1), TCAN3413 VCC and VIO (U2), TXD pull-up R7, CS pull-up R9 |
+| `+12V` | NMEA 2000 via JP1, F2, D3; bulk C10 | U4, U5 |
+| `+3.3V` | max(K7803 via U7, XIAO onboard LDO) | XIAO (3V3 pin), MCP3202 VDD/VREF (U6), 74AHC1G14 (U1), TCAN3413 VCC and VIO (U2), TXD pull-up R7, CS pull-up R9 |
 | `+8V` | 78M08 via fuse F1 (250 mA) | Wind sensor supply, SPEED pull-up R5 |
 
-- U5 (K7803-500R3) gives 500 mA. The worst case is about 450 mA (estimate: 350 mA
+- U4 (K7803-500R3) gives 500 mA. The worst case is about 450 mA (estimate: 350 mA
   for the XIAO's radio peaks, 55 mA for U2, the rest small).
-- U5 needs ceramic capacitors right at its pins: C18 (10 µF 50 V) on the input and
-  C19 (22 µF) on the output.
-- The net is still called `3V3_TSR`, after the TSR 1-2433 that U5 replaced.
+- U4 needs ceramic capacitors right at its pins: C14 (10 µF 50 V) on the input and
+  C15 (22 µF) on the output.
+- The net is still called `3V3_TSR`, after the TSR 1-2433 that U4 replaced.
 - The TCAN3413 needs 3.0–3.6 V and draws up to 55 mA while it drives the bus
   (60 Ω load). That current comes in pulses with the CAN traffic, on the same rail
   that is the MCP3202 reference (see V5).
 - `+8V` exists only when NMEA 2000 12 V is present. In USB-only mode the wind
   sensor is unpowered.
-- The 78M08 (U6, MC78M08BDTRKG, DPAK) needs roughly 10 V at its input. After D3 and F2 that means a supply
+- The 78M08 (U5, MC78M08BDTRKG, DPAK) needs roughly 10 V at its input. After D3 and F2 that means a supply
   of about 10.5 V or more; below that, `+8V` sags. The SPEED high level sags with it
-  (about 2.9 V at 8 V, set by R5/R12/R1).
-- U6 heat is (`+12V` − 8 V) × load: at 14 V, about 0.3 W for a 50 mA sensor
+  (about 2.9 V at 8 V, set by R5/R11/R1).
+- U5 heat is (`+12V` − 8 V) × load: at 14 V, about 0.3 W for a 50 mA sensor
   (assumed, not measured) and 1.5 W at F1's 250 mA rating.
 
 ## 4. Required behaviour per power mode
 
 ### 4.1 NMEA 2000 only (normal operation)
-- `+3.3V` is supplied by the K7803 through U10 and drives the XIAO 3V3 pin. The XIAO's onboard LDO has no input and stays idle (R2).
+- `+3.3V` is supplied by the K7803 through U7 and drives the XIAO 3V3 pin. The XIAO's onboard LDO has no input and stays idle (R2).
 - The board does not drive the XIAO 5V pin.
 - All functions are available: CAN, ADC, 8 V sensor supply.
 
 ### 4.2 USB only (bench / flashing)
-- VBUS feeds the XIAO LDO, which supplies `+3.3V`. U10 blocks, so nothing flows into the K7803 output.
+- VBUS feeds the XIAO LDO, which supplies `+3.3V`. U7 blocks, so nothing flows into the K7803 output.
 - The XIAO LDO also powers the CAN transceiver. With no bus attached its load is small.
 - Available: XIAO, MCP3202, TCAN3413 (no bus attached).
 - **Not available: `+8V`.** Wind-sensor inputs are meaningless unless the sensor or a test source is supplied separately.
 
 ### 4.3 Both connected (debug)
-- `+3.3V` is the higher of the K7803 output and the XIAO LDO. U10 blocks the LDO from back-feeding the K7803.
+- `+3.3V` is the higher of the K7803 output and the XIAO LDO. U7 blocks the LDO from back-feeding the K7803.
 - The XIAO LDO is **awake** because it is fed straight from VBUS. If it sits above the K7803 it carries the whole 3.3 V load, including the CAN transceiver's pulses (up to 55 mA). This is the one case where the LDO is not idle and may run warm.
 - No current flows into VBUS or the K7803 output (R5).
 - Either source can be unplugged while the other keeps the board running (R6). Expect only a brief dip at the handover.
@@ -118,10 +118,10 @@ K7803-500R3 (36 V), C13 (35 V), C17/C18 (50 V).
 | # | Item | How to verify |
 |---|------|---------------|
 | V1 | XIAO onboard LDO is not back-driven harmfully in NMEA-only mode (K7803 drives its output while its input is dead). | Measure the XIAO 5V-pin voltage and board current with NMEA only. The board leaves this pin floating, so any voltage on it comes through the XIAO. |
-| V2 | LM66100 (U10) reverse leakage in the blocking state (not confirmed from the datasheet text read so far). | Measure `3V3_TSR` with USB only. It should not rise. |
-| V3 | Which source wins `+3.3V` in the "both" case. | Probe each side of U10 with both connected. |
-| V4 | Wind sensor current, and U6 temperature. | Measure the current in the `+8V` wire, then touch / thermocouple on U6 at 14.4 V input. |
-| V5 | Whether CAN traffic disturbs the ADC reference, now that U2 shares `+3.3V` with the MCP3202. | Compare SIN/COS noise with the CAN bus idle and busy; look at `+3.3V` at U7 with a scope. |
+| V2 | LM66100 (U7) reverse leakage in the blocking state (not confirmed from the datasheet text read so far). | Measure `3V3_TSR` with USB only. It should not rise. |
+| V3 | Which source wins `+3.3V` in the "both" case. | Probe each side of U7 with both connected. |
+| V4 | Wind sensor current, and U5 temperature. | Measure the current in the `+8V` wire, then touch / thermocouple on U5 at 14.4 V input. |
+| V5 | Whether CAN traffic disturbs the ADC reference, now that U2 shares `+3.3V` with the MCP3202. | Compare SIN/COS noise with the CAN bus idle and busy; look at `+3.3V` at U6 with a scope. |
 
 ## 7. Bring-up checklist
 

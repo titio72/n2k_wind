@@ -1,12 +1,12 @@
 %TF.GenerationSoftware,KiCad,Pcbnew,9.0.7*%
-%TF.CreationDate,2026-12-26T11:31:00+01:00*%
+%TF.CreationDate,2026-12-26T11:35:27+01:00*%
 %TF.ProjectId,WindPCB,57696e64-5043-4422-9e6b-696361645f70,rev?*%
 %TF.SameCoordinates,Original*%
 %TF.FileFunction,Copper,L3,Inr*%
 %TF.FilePolarity,Positive*%
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 9.0.7) date 2026-12-26 11:31:00*
+G04 Created by KiCad (PCBNEW 9.0.7) date 2026-12-26 11:35:27*
 %MOMM*%
 %LPD*%
 G01*
@@ -78,7 +78,7 @@ X71700000Y-17700000D03*
 %TD*%
 D13*
 %TO.N,+12V*%
-%TO.C,U5*%
+%TO.C,U4*%
 X62832500Y-46317500D03*
 D14*
 %TO.N,GND*%

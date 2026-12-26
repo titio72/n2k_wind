@@ -150,10 +150,10 @@
 	(net 7 "/3V3_TSR")
 	(net 8 "Net-(J_COS1-Pad1)")
 	(net 9 "Net-(J_SIN1-Pad1)")
-	(net 10 "Net-(U7-CH1)")
-	(net 11 "Net-(U7-CH0)")
+	(net 10 "Net-(U6-CH1)")
+	(net 11 "Net-(U6-CH0)")
 	(net 12 "Net-(U3-PA6_A10_D10_MOSI)")
-	(net 13 "Net-(C8-Pad1)")
+	(net 13 "Net-(C7-Pad1)")
 	(net 14 "Net-(J_SPEED1-Pad1)")
 	(net 15 "unconnected-(U1-NC-Pad1)")
 	(net 16 "unconnected-(U3-PA02_A0_D0-Pad1)")
@@ -163,9 +163,9 @@
 	(net 20 "Net-(U3-PA7_A8_D8_SCK)")
 	(net 21 "Net-(U3-PA4_A1_D1)")
 	(net 22 "unconnected-(U3-PA9_A5_D5_SCL-Pad6)")
-	(net 23 "Net-(U6-VO)")
+	(net 23 "Net-(U5-VO)")
 	(net 24 "/12V_FUSED")
-	(net 25 "unconnected-(U10-NC-Pad4)")
+	(net 25 "unconnected-(U7-NC-Pad4)")
 	(net 26 "/CAN_L")
 	(net 27 "/CAN_H")
 	(net 28 "/12V_RAW")
@@ -329,7 +329,7 @@
 			(size 1.025 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
-			(net 13 "Net-(C8-Pad1)")
+			(net 13 "Net-(C7-Pad1)")
 			(pintype "passive")
 			(uuid "95f77b47-253e-47ac-8aa1-eb67ea374a4e")
 		)
@@ -361,7 +361,7 @@
 		(at 64.3 42.2)
 		(descr "Capacitor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "capacitor")
-		(property "Reference" "C18"
+		(property "Reference" "C14"
 			(at 0 -1.85 0)
 			(layer "F.SilkS")
 			(uuid "9801182f-862b-487c-b6b2-0216a447d250")
@@ -1156,7 +1156,7 @@
 		(at 62.8325 46.3175 180)
 		(descr "DCDC-Converter, TRACO, TSR 1-xxxx")
 		(tags "DCDC-Converter TRACO TSR-1")
-		(property "Reference" "U5"
+		(property "Reference" "U4"
 			(at 2.5325 -6.65 180)
 			(layer "F.SilkS")
 			(uuid "e02d4594-04c0-413e-a6f1-f7d383f40080")
@@ -1918,7 +1918,7 @@
 			(size 1.025 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
-			(net 11 "Net-(U7-CH0)")
+			(net 11 "Net-(U6-CH0)")
 			(pintype "passive")
 			(uuid "53b28947-5f72-482b-bd7b-d7e8fb2758e9")
 		)
@@ -2260,7 +2260,7 @@
 		(at 73.7 45.5 180)
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "capacitor")
-		(property "Reference" "C17"
+		(property "Reference" "C13"
 			(at 0.025 1.4 0)
 			(layer "F.SilkS")
 			(uuid "48780326-3db4-4293-8c80-47cde814de67")
@@ -2946,7 +2946,7 @@
 			(size 1.025 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
-			(net 11 "Net-(U7-CH0)")
+			(net 11 "Net-(U6-CH0)")
 			(pintype "passive")
 			(uuid "e21001ba-8217-4e88-b292-2aad16eefcd4")
 		)
@@ -3606,7 +3606,7 @@
 			(at 2.455 0)
 			(size 1.96 3.15)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net 23 "Net-(U6-VO)")
+			(net 23 "Net-(U5-VO)")
 			(pintype "passive")
 			(uuid "7ffdeb39-eac6-4d61-95cd-e2da74bef2f2")
 		)
@@ -3629,7 +3629,7 @@
 		(at 51.8 31)
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
 		(tags "capacitor")
-		(property "Reference" "C12"
+		(property "Reference" "C9"
 			(at 0 -1.68 0)
 			(layer "F.SilkS")
 			(uuid "c794dfc5-660a-4544-9ffd-d81f93070953")
@@ -4137,7 +4137,7 @@
 			(size 1 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net 10 "Net-(U7-CH1)")
+			(net 10 "Net-(U6-CH1)")
 			(pintype "passive")
 			(uuid "61143afa-5bbe-4098-afdd-b0e58ccbf1cf")
 		)
@@ -4169,7 +4169,7 @@
 		(at 72.2 53.3 -90)
 		(descr "TO-252/DPAK SMD package, http://www.infineon.com/cms/en/product/packages/PG-TO252/PG-TO252-3-1/")
 		(tags "DPAK TO-252 DPAK-3 TO-252-3 SOT-428")
-		(property "Reference" "U6"
+		(property "Reference" "U5"
 			(at 0 -4.5 270)
 			(layer "F.SilkS")
 			(uuid "4c42f682-2bbe-496c-9e3b-0843d59a254f")
@@ -4528,7 +4528,7 @@
 			(size 2.2 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
-			(net 23 "Net-(U6-VO)")
+			(net 23 "Net-(U5-VO)")
 			(pinfunction "VO")
 			(pintype "power_out")
 			(uuid "d6779aa7-dab7-4884-9fd0-cf7fac4e1af2")
@@ -4552,7 +4552,7 @@
 		(at 71.1 37.3575 90)
 		(descr "SMD capacitor, aluminum electrolytic, Nichicon, 8.0x10mm")
 		(tags "capacitor electrolytic")
-		(property "Reference" "C13"
+		(property "Reference" "C10"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(uuid "3084f1da-ec92-4966-9362-0ebe6257a5bb")
@@ -5167,7 +5167,7 @@
 			(size 1.025 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
-			(net 10 "Net-(U7-CH1)")
+			(net 10 "Net-(U6-CH1)")
 			(pintype "passive")
 			(uuid "6d50c0ad-fe11-4e3b-86b8-e8cb99dc10f9")
 		)
@@ -5199,7 +5199,7 @@
 		(at 24 49.25)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor")
-		(property "Reference" "R12"
+		(property "Reference" "R11"
 			(at 0 -1.65 0)
 			(layer "F.SilkS")
 			(uuid "76ed77ef-8e37-44c4-8845-b916a966b3c6")
@@ -5347,7 +5347,7 @@
 			(size 1.025 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
-			(net 13 "Net-(C8-Pad1)")
+			(net 13 "Net-(C7-Pad1)")
 			(pintype "passive")
 			(uuid "4f4d8848-4eec-4b99-bd9d-a944d55ffbd2")
 		)
@@ -5379,7 +5379,7 @@
 		(at 45.9 21.3 -90)
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "capacitor")
-		(property "Reference" "C11"
+		(property "Reference" "C8"
 			(at 2.9 0.3 0)
 			(layer "F.SilkS")
 			(uuid "29978f95-3cc7-44ea-a076-7e12922cf3ce")
@@ -5735,7 +5735,7 @@
 		(at 58.7 42.7)
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
 		(tags "capacitor")
-		(property "Reference" "C19"
+		(property "Reference" "C15"
 			(at 0 -1.68 0)
 			(layer "F.SilkS")
 			(uuid "0839793c-ee11-47cf-9d13-a5e64b2e1db3")
@@ -5916,7 +5916,7 @@
 		(at 55.324999 35.0375)
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
 		(tags "capacitor")
-		(property "Reference" "C16"
+		(property "Reference" "C12"
 			(at 0 -1.68 0)
 			(layer "F.SilkS")
 			(uuid "7f683891-0597-4ea2-8d38-c55006e66077")
@@ -358098,7 +358098,7 @@
 		(at 55.5 38.9875 90)
 		(descr "SOT, 6 Pin (https://home.jeita.or.jp/tsc/std-pdf/ED-7500A.pdf#page=170, JEDEC MO-203, variant AB, https://www.jedec.org/document_search?search_api_views_fulltext=MO-203), generated with kicad-footprint-generator ipc_gullwing_generator.py")
 		(tags "SOT TO_SOT_SMD SC-88 SOT-363 SC-70-6 US6 UMT6 S-Mini6 TSSOP6")
-		(property "Reference" "U10"
+		(property "Reference" "U7"
 			(at 0 -2 90)
 			(layer "F.SilkS")
 			(uuid "85b240b4-c264-482b-b1dd-98abca8e1dd4")
@@ -358400,7 +358400,7 @@
 			(size 1.325 0.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net 25 "unconnected-(U10-NC-Pad4)")
+			(net 25 "unconnected-(U7-NC-Pad4)")
 			(pinfunction "NC")
 			(pintype "no_connect")
 			(uuid "7867da45-d702-4a5d-afec-deba76aecb7f")
@@ -358876,7 +358876,7 @@
 			(size 1 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net 23 "Net-(U6-VO)")
+			(net 23 "Net-(U5-VO)")
 			(pintype "passive")
 			(uuid "55ed3bfb-8aee-4f21-8182-61423ddb892f")
 		)
@@ -358899,7 +358899,7 @@
 		(at 48.6 43.7 180)
 		(descr "SMD capacitor, aluminum electrolytic, Nichicon, 6.3x5.8mm")
 		(tags "capacitor electrolytic")
-		(property "Reference" "C14"
+		(property "Reference" "C11"
 			(at 2.8 -4.3 0)
 			(layer "F.SilkS")
 			(uuid "0f4fab1e-e8f9-4bcf-ab48-d47169d58c57")
@@ -359517,7 +359517,7 @@
 			(size 1.025 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
-			(net 10 "Net-(U7-CH1)")
+			(net 10 "Net-(U6-CH1)")
 			(pintype "passive")
 			(uuid "b8c4f531-0214-41cb-992a-18e6267ed6b9")
 		)
@@ -359549,7 +359549,7 @@
 		(at 29.5 45.25)
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
 		(tags "capacitor")
-		(property "Reference" "C8"
+		(property "Reference" "C7"
 			(at 0 -1.68 0)
 			(layer "F.SilkS")
 			(uuid "6a541953-c5b4-43d5-ae54-4fafdd91bfd5")
@@ -359697,7 +359697,7 @@
 			(size 1 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net 13 "Net-(C8-Pad1)")
+			(net 13 "Net-(C7-Pad1)")
 			(pintype "passive")
 			(uuid "c7f58da5-15df-44c5-a722-fa2299ab8cf2")
 		)
@@ -359979,7 +359979,7 @@
 			(size 1.56 0.65)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net 13 "Net-(C8-Pad1)")
+			(net 13 "Net-(C7-Pad1)")
 			(pintype "input")
 			(uuid "ebe31718-e1d2-427b-bfbe-84107a8edca4")
 		)
@@ -360433,7 +360433,7 @@
 		(at 38 37.8 180)
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
 		(tags "capacitor")
-		(property "Reference" "C7"
+		(property "Reference" "C6"
 			(at 0 1.7 0)
 			(layer "F.SilkS")
 			(uuid "42eb67fd-7fcb-4959-80f3-554d120a73d3")
@@ -360581,7 +360581,7 @@
 			(size 1 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net 11 "Net-(U7-CH0)")
+			(net 11 "Net-(U6-CH0)")
 			(pintype "passive")
 			(uuid "e7cdf6cf-2cbb-4aa7-aa0b-2e995c7e3479")
 		)
@@ -361784,7 +361784,7 @@
 		(at 48.299999 35.695)
 		(descr "SOIC, 8 Pin (JEDEC MS-012AA, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_8.pdf), generated with kicad-footprint-generator ipc_gullwing_generator.py")
 		(tags "SOIC SO")
-		(property "Reference" "U7"
+		(property "Reference" "U6"
 			(at 0 -3.4 0)
 			(layer "F.SilkS")
 			(uuid "2657de86-7624-4d43-aca3-d5d9852b1b0b")
@@ -362104,7 +362104,7 @@
 			(size 1.95 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net 11 "Net-(U7-CH0)")
+			(net 11 "Net-(U6-CH0)")
 			(pinfunction "CH0")
 			(pintype "passive")
 			(uuid "9145cfc7-f63e-4400-b9f2-14b49fc38cff")
@@ -362114,7 +362114,7 @@
 			(size 1.95 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net 10 "Net-(U7-CH1)")
+			(net 10 "Net-(U6-CH1)")
 			(pinfunction "CH1")
 			(pintype "passive")
 			(uuid "cca69271-c200-48d5-8ed1-52b9b12354b3")
