@@ -4,6 +4,7 @@
   fabrication/WindPCB_BOM.csv            general BOM (with LCSC column)
   fabrication/jlcpcb/WindPCB_BOM_JLCPCB.csv
   fabrication/jlcpcb/WindPCB_CPL_JLCPCB.csv
+  fabrication/jlcpcb/gerbers/ and WindPCB_v2.1_gerbers.zip (every copper layer in the board)
 
 CPL rotation fixes (JLCPCB footprint 0deg != KiCad 0deg) are keyed by LCSC part,
 in degrees CCW positive. They were found on the JLCPCB 3D preview for the same
@@ -12,7 +13,7 @@ Through-hole parts are placed at their pad centre: KiCad's THT footprints have
 their origin on pin 1, JLCPCB centres them.
 
 usage (from the project dir): python3 fabrication/jlcpcb/make_jlc.py [kicad-cli]"""
-import csv, math, os, re, subprocess, sys
+import csv, glob, json, math, os, re, subprocess, sys, zipfile
 
 CLI = sys.argv[1] if len(sys.argv) > 1 else "/snap/bin/kicad.kicad-cli"
 NAME = "WindPCB"
@@ -37,7 +38,7 @@ SHIFT = {
 # Checked on the router with no fix needed: C43116 SOT-89, C47460/C151240 SMA,
 # C5156920 LED 0805, C128462/C336737 electrolytics, C151170 1812, chip R/C.
 UNVERIFIED = {"C22433320": "TCAN3413DR SOIC-8 (fix inferred)",
-              "C53183919": "TSR 1-2433 (router has K7803)",
+              "C5369643": "K7803-500R3 module",
               "C56997": "MCP3202 SOIC-8 (fix inferred)"}
 
 
@@ -64,9 +65,43 @@ def cli(*args):
     subprocess.run([CLI, *args], check=True, capture_output=True)
 
 
+def check_board():
+    """Stop if the saved board has rule errors, such as zones not refilled after an edit."""
+    rpt = f"{OUT}/.drc.json"
+    cli("pcb", "drc", f"{NAME}.kicad_pcb", "--severity-error", "--format", "json", "-o", rpt)
+    d = json.load(open(rpt)); os.remove(rpt)
+    bad = d["violations"] + d["unconnected_items"]
+    if bad:
+        kinds = sorted({b["type"] for b in bad})
+        sys.exit(f"{len(bad)} board errors ({', '.join(kinds)}): nothing written. "
+                 "Refill zones (B) in KiCad, run DRC, save, and try again.")
+
+
+def gerbers():
+    """Plot gerbers and drills, and zip them. Copper layers are read from the board."""
+    t = open(f"{NAME}.kicad_pcb").read()
+    i = t.index("\n\t(layers")
+    copper = re.findall(r'"([^"]+\.Cu)"', t[i:t.index("\n\t)", i)])
+    out = f"{OUT}/gerbers"
+    for p in glob.glob(f"{out}/{NAME}-*"):
+        os.remove(p)
+    cli("pcb", "export", "gerbers", f"{NAME}.kicad_pcb", "-o", out + "/", "-l", ",".join(copper + [
+        "F.Paste", "B.Paste", "F.Silkscreen", "B.Silkscreen", "F.Mask", "B.Mask", "Edge.Cuts"]))
+    cli("pcb", "export", "drill", f"{NAME}.kicad_pcb", "-o", out + "/", "--format", "excellon",
+        "--excellon-units", "mm", "--excellon-separate-th", "--generate-map", "--map-format", "gerberx2")
+    files = sorted(p for p in glob.glob(f"{out}/{NAME}-*") if not p.endswith((".gbr", ".gbrjob")))
+    plotted = [p for p in files if "FileFunction,Copper" in open(p).read()]
+    assert len(plotted) == len(copper), (copper, plotted)
+    with zipfile.ZipFile(f"{OUT}/{NAME}_v2.1_gerbers.zip", "w", zipfile.ZIP_DEFLATED) as z:
+        for p in files:
+            z.write(p, os.path.basename(p))
+    print(len(copper), "copper layers in the gerbers:", ", ".join(copper))
+
+
 dkey = lambda d: (re.match(r"[A-Z_]+", d).group(), int(re.search(r"\d+$", d).group()))
 
 if __name__ == "__main__":
+    check_board()
     raw, pos = f"{OUT}/.bom_raw.csv", f"{OUT}/.pos.csv"
     cli("sch", "export", "bom", f"{NAME}.kicad_sch", "-o", raw,
         "--fields", "Reference,Value,Footprint,${QUANTITY},${DNP},MPN,Manufacturer,LCSC",
@@ -126,6 +161,7 @@ if __name__ == "__main__":
                         "Top" if r["Side"] == "top" else "Bottom", f"{rot:g}"])
     os.remove(pos)
 
+    gerbers()
     print(len(jlc), "JLCPCB BOM lines;", "THT centred:", ",".join(sorted(C, key=dkey)))
     print("no LCSC code:", ",".join(sorted((x for x, l in lcsc_of.items() if not l), key=dkey)))
     for l, what in UNVERIFIED.items():

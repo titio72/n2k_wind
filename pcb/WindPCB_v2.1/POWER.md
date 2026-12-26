@@ -11,10 +11,10 @@ Reference designators below are the v2.1 ones (they differ from v2.0).
 | ID | Requirement |
 |----|-------------|
 | R1 | In normal operation the board is powered **only** from NMEA 2000 (12 V, J1 pin 2, through JP1). |
-| R2 | In normal operation the XIAO's onboard 3.3 V regulator must stay idle (it heats up). The XIAO is fed through its 3V3 pin from the TSR converter. |
+| R2 | In normal operation the XIAO's onboard 3.3 V regulator must stay idle (it heats up). The XIAO is fed through its 3V3 pin from the K7803 converter (U5). |
 | R3 | USB must be usable on its own (flashing, serial console, bench work) with NMEA 2000 disconnected. |
 | R4 | USB and NMEA 2000 may be connected **at the same time** (debugging on the boat or bench). This must be safe, with no manual switching. |
-| R5 | Neither source may back-feed the other: no current into USB VBUS or into the TSR output. |
+| R5 | Neither source may back-feed the other: no current into USB VBUS or into the K7803 output. |
 | R6 | Connecting or disconnecting either source while the other is live must not reset or damage the board. |
 | R7 | The 12 V input survives a reversed connection and voltage surges on the NMEA 2000 supply. |
 
@@ -26,7 +26,8 @@ Reference designators below are the v2.1 ones (they differ from v2.0).
                                                   |
                                                   +--> D3 SS14 (series Schottky) --> +12V   (C13 100 uF bulk)
 
- +12V --> TSR 1-2433 (U5) --> 3V3_TSR (C14) --> U10 --+
+ +12V --> K7803-500R3 (U5) --> 3V3_TSR (C14) --> U10 -+
+            (C18 in, C19 out)                         |
                                                       +--> +3.3V --> XIAO 3V3 pin (U3.12), MCP3202 (U7),
  XIAO onboard LDO (from VBUS) ------------------------+              74AHC1G14 (U1), TCAN3413 VCC + VIO (U2),
                                                                      R7, R9
@@ -47,7 +48,7 @@ CE (pin 3) = VOUT, ST (pin 5) = GND.
   into a dead rail therefore works.
 
 The XIAO's onboard LDO has no ideal diode of its own: its output is the XIAO 3V3
-pin, which sits directly on `+3.3V`. U10 is what keeps it from back-feeding the TSR.
+pin, which sits directly on `+3.3V`. U10 is what keeps it from back-feeding the K7803.
 
 ### 12 V input protection
 
@@ -60,16 +61,21 @@ pin, which sits directly on `+3.3V`. U10 is what keeps it from back-feeding the 
 | C13 | 100 µF / 35 V bulk capacitor on `+12V`. |
 
 The TVS clamp (about 29 V) is below every downstream rating: 78M08 (35 V),
-TSR 1-2433 (36 V), C13 (35 V), C17 (50 V).
+K7803-500R3 (36 V), C13 (35 V), C17/C18 (50 V).
 
 ## 3. Rails
 
 | Rail | Source(s) | Loads |
 |------|-----------|-------|
 | `+12V` | NMEA 2000 via JP1, F2, D3; bulk C13 | U5, U6 |
-| `+3.3V` | max(TSR via U10, XIAO onboard LDO) | XIAO (3V3 pin), MCP3202 VDD/VREF (U7), 74AHC1G14 (U1), TCAN3413 VCC and VIO (U2), TXD pull-up R7, CS pull-up R9 |
+| `+3.3V` | max(K7803 via U10, XIAO onboard LDO) | XIAO (3V3 pin), MCP3202 VDD/VREF (U7), 74AHC1G14 (U1), TCAN3413 VCC and VIO (U2), TXD pull-up R7, CS pull-up R9 |
 | `+8V` | 78M08 via fuse F1 (250 mA) | Wind sensor supply, SPEED pull-up R5 |
 
+- U5 (K7803-500R3) gives 500 mA. The worst case is about 450 mA (estimate: 350 mA
+  for the XIAO's radio peaks, 55 mA for U2, the rest small).
+- U5 needs ceramic capacitors right at its pins: C18 (10 µF 50 V) on the input and
+  C19 (22 µF) on the output.
+- The net is still called `3V3_TSR`, after the TSR 1-2433 that U5 replaced.
 - The TCAN3413 needs 3.0–3.6 V and draws up to 55 mA while it drives the bus
   (60 Ω load). That current comes in pulses with the CAN traffic, on the same rail
   that is the MCP3202 reference (see V5).
@@ -84,22 +90,22 @@ TSR 1-2433 (36 V), C13 (35 V), C17 (50 V).
 ## 4. Required behaviour per power mode
 
 ### 4.1 NMEA 2000 only (normal operation)
-- `+3.3V` is supplied by the TSR through U10 and drives the XIAO 3V3 pin. The XIAO's onboard LDO has no input and stays idle (R2).
+- `+3.3V` is supplied by the K7803 through U10 and drives the XIAO 3V3 pin. The XIAO's onboard LDO has no input and stays idle (R2).
 - The board does not drive the XIAO 5V pin.
 - All functions are available: CAN, ADC, 8 V sensor supply.
 
 ### 4.2 USB only (bench / flashing)
-- VBUS feeds the XIAO LDO, which supplies `+3.3V`. U10 blocks, so nothing flows into the TSR output.
+- VBUS feeds the XIAO LDO, which supplies `+3.3V`. U10 blocks, so nothing flows into the K7803 output.
 - The XIAO LDO also powers the CAN transceiver. With no bus attached its load is small.
 - Available: XIAO, MCP3202, TCAN3413 (no bus attached).
 - **Not available: `+8V`.** Wind-sensor inputs are meaningless unless the sensor or a test source is supplied separately.
 
 ### 4.3 Both connected (debug)
-- `+3.3V` is the higher of the TSR output and the XIAO LDO. U10 blocks the LDO from back-feeding the TSR.
-- The XIAO LDO is **awake** because it is fed straight from VBUS. If it sits above the TSR it carries the whole 3.3 V load, including the CAN transceiver's pulses (up to 55 mA). This is the one case where the LDO is not idle and may run warm.
-- No current flows into VBUS or the TSR output (R5).
+- `+3.3V` is the higher of the K7803 output and the XIAO LDO. U10 blocks the LDO from back-feeding the K7803.
+- The XIAO LDO is **awake** because it is fed straight from VBUS. If it sits above the K7803 it carries the whole 3.3 V load, including the CAN transceiver's pulses (up to 55 mA). This is the one case where the LDO is not idle and may run warm.
+- No current flows into VBUS or the K7803 output (R5).
 - Either source can be unplugged while the other keeps the board running (R6). Expect only a brief dip at the handover.
-- `+3.3V` is also the MCP3202 reference. A change of source (TSR ↔ XIAO LDO) shifts the reference by a few tens of mV, so ADC readings taken in this mode can differ slightly from normal operation.
+- `+3.3V` is also the MCP3202 reference. A change of source (K7803 ↔ XIAO LDO) shifts the reference by a few tens of mV, so ADC readings taken in this mode can differ slightly from normal operation.
 
 ## 5. Debug-session cautions (both connected)
 
@@ -111,7 +117,7 @@ TSR 1-2433 (36 V), C13 (35 V), C17 (50 V).
 
 | # | Item | How to verify |
 |---|------|---------------|
-| V1 | XIAO onboard LDO is not back-driven harmfully in NMEA-only mode (TSR drives its output while its input is dead). | Measure the XIAO 5V-pin voltage and board current with NMEA only. The board leaves this pin floating, so any voltage on it comes through the XIAO. |
+| V1 | XIAO onboard LDO is not back-driven harmfully in NMEA-only mode (K7803 drives its output while its input is dead). | Measure the XIAO 5V-pin voltage and board current with NMEA only. The board leaves this pin floating, so any voltage on it comes through the XIAO. |
 | V2 | LM66100 (U10) reverse leakage in the blocking state (not confirmed from the datasheet text read so far). | Measure `3V3_TSR` with USB only. It should not rise. |
 | V3 | Which source wins `+3.3V` in the "both" case. | Probe each side of U10 with both connected. |
 | V4 | Wind sensor current, and U6 temperature. | Measure the current in the `+8V` wire, then touch / thermocouple on U6 at 14.4 V input. |
@@ -120,7 +126,7 @@ TSR 1-2433 (36 V), C13 (35 V), C17 (50 V).
 ## 7. Bring-up checklist
 
 1. NMEA only: `+12V` ≈ supply − 0.4 V, `+3.3V` ≈ 3.3 V, `+8V` ≈ 8 V. The XIAO is cool.
-2. USB only (or JP1 open): `+3.3V` ≈ 3.3 V, `+8V` = 0 V. The TSR output (`3V3_TSR`) stays near 0 V.
+2. USB only (or JP1 open): `+3.3V` ≈ 3.3 V, `+8V` = 0 V. The K7803 output (`3V3_TSR`) stays near 0 V.
 3. Both: all rails stable. Measure which source wins `+3.3V`, and check there is no current into VBUS.
 4. Hot-plug USB while NMEA is running, then unplug it. Then hot-plug NMEA while USB is running. No resets in either direction.
 5. Reverse-polarity check: with the XIAO removed, apply 12 V reversed through a current-limited supply. `+12V` must stay at 0 V and the current must be near zero.

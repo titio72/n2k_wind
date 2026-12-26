@@ -6501,13 +6501,23 @@
 	)
 	(wire
 		(pts
-			(xy 146.05 -171.45) (xy 168.91 -171.45)
+			(xy 146.05 -171.45) (xy 157.48 -171.45)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "a94439cb-e64c-53b8-8d37-841906a15a36")
+	)
+	(wire
+		(pts
+			(xy 157.48 -171.45) (xy 168.91 -171.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e694c78e-00f9-473e-a132-bf6370ed5aa4")
 	)
 	(wire
 		(pts
@@ -6651,13 +6661,23 @@
 	)
 	(wire
 		(pts
-			(xy 106.68 -171.45) (xy 125.73 -171.45)
+			(xy 106.68 -171.45) (xy 116.84 -171.45)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "b86041d6-53db-5b76-8ae2-b7f9992cb632")
+	)
+	(wire
+		(pts
+			(xy 116.84 -171.45) (xy 125.73 -171.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "032edd32-f1fe-4848-b3a2-649e1c0405ca")
 	)
 	(wire
 		(pts
@@ -14360,7 +14380,7 @@
 				)
 			)
 		)
-		(property "Value" "TSR_1-2433"
+		(property "Value" "K7803-500R3"
 			(at 135.89 -172.41 0)
 			(effects
 				(font
@@ -14377,7 +14397,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.mornsun-power.com/public/uploads/pdf/K78xx-500R3.pdf"
 			(at 135.89 -168.91 0)
 			(effects
 				(font
@@ -14386,7 +14406,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "3.3V 500mA switching regulator module, 4.75-36V input, SIP-3"
 			(at 135.89 -168.91 0)
 			(effects
 				(font
@@ -14394,16 +14414,7 @@
 				)
 			)
 		)
-		(property "MPN" "TSR 1-2433"
-			(at 135.89 -168.91 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "Traco Power"
+		(property "MPN" "K7803-500R3"
 			(at 135.89 -168.91 0)
 			(effects
 				(font
@@ -14412,7 +14423,16 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C53183919"
+		(property "Manufacturer" "MORNSUN"
+			(at 135.89 -168.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C5369643"
 			(at 135.89 -168.91 0)
 			(effects
 				(font
@@ -15434,6 +15454,336 @@
 				)
 			)
 		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 116.84 -167.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "9ef5de83-46cf-4827-b36b-3bc050eb854e")
+		(property "Reference" "C18"
+			(at 120.34 -169.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10uF 50V"
+			(at 120.34 -166.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+			(at 116.84 -167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 116.84 -167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 116.84 -167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL31A106KBHNNNE"
+			(at 116.84 -167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 116.84 -167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C13585"
+			(at 116.84 -167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ae0506e3-7d34-479f-b7e5-7ed7e8f9cae3")
+		)
+		(pin "2"
+			(uuid "3da69dcf-91b9-4b38-9db3-a20f24328f48")
+		)
+		(instances
+			(project ""
+				(path "/da20d695-47ed-4f24-a1bd-fc5873563b4c"
+					(reference "C18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 116.84 -163.83 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "c72bece0-3559-476c-9441-e798a4b6237f")
+		(property "Reference" "#PWR0124"
+			(at 116.84 -157.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 116.84 -160.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 116.84 -163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 116.84 -163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 116.84 -163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2ad295a0-60b0-4e7c-91e5-9415c42f97fe")
+		)
+		(instances
+			(project ""
+				(path "/da20d695-47ed-4f24-a1bd-fc5873563b4c"
+					(reference "#PWR0124")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 116.84 -171.45)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "81bd8f42-7594-4c6f-8b0b-55127ab9fa3d")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 157.48 -167.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "66d22e4f-cf6a-4de1-b5c4-eefe5e763e6e")
+		(property "Reference" "C19"
+			(at 160.98 -169.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "22uF 25V"
+			(at 160.98 -166.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 157.48 -167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 157.48 -167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 157.48 -167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21A226MAQNNNE"
+			(at 157.48 -167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 157.48 -167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C45783"
+			(at 157.48 -167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e2cd59d9-c937-4566-9857-48d8bec851dc")
+		)
+		(pin "2"
+			(uuid "c7881e08-ed3c-455d-990a-fb3bf96efcf5")
+		)
+		(instances
+			(project ""
+				(path "/da20d695-47ed-4f24-a1bd-fc5873563b4c"
+					(reference "C19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 157.48 -163.83 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "55d0208e-142d-4a04-9e23-b2fecae3d2e3")
+		(property "Reference" "#PWR0125"
+			(at 157.48 -157.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 157.48 -160.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 157.48 -163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 157.48 -163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 157.48 -163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c47238ff-6a6b-4ce7-a8fe-4ccc12e123bd")
+		)
+		(instances
+			(project ""
+				(path "/da20d695-47ed-4f24-a1bd-fc5873563b4c"
+					(reference "#PWR0125")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 157.48 -171.45)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "65a51be4-ac09-4bea-86c5-f56ec4ca6e9b")
 	)
 	(sheet_instances
 		(path "/"
