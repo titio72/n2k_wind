@@ -5511,16 +5511,6 @@
 	)
 	(wire
 		(pts
-			(xy 175.26 130.81) (xy 175.26 143.51)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "21366dd9-b4df-4eaa-9268-6c2d3d13b150")
-	)
-	(wire
-		(pts
 			(xy 119.38 -256.54) (xy 119.38 -248.92)
 		)
 		(stroke
@@ -6318,16 +6308,6 @@
 			(type default)
 		)
 		(uuid "9105c262-dc75-4a62-86bb-7fe5c98c0016")
-	)
-	(wire
-		(pts
-			(xy 163.83 143.51) (xy 175.26 143.51)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "92049184-6c05-4b85-8e86-b32f0063c179")
 	)
 	(wire
 		(pts
@@ -7605,6 +7585,409 @@
 			(justify right)
 		)
 		(uuid "f7b98546-7e79-5453-9aec-c7e11924dd5a")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 175.26 137.16 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1f4e77f9-90b3-4e0a-9fb6-11905e626895")
+		(property "Reference" "R12"
+			(at 178.76 135.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10"
+			(at 178.76 138.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 175.26 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 175.26 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 175.26 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF100JT5E"
+			(at 175.26 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 175.26 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C22859"
+			(at 175.26 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d7b72d26-ff5a-439f-9841-786944efe5f3")
+		)
+		(pin "2"
+			(uuid "eb439c09-3aeb-4a7c-9b8d-1992a29adab2")
+		)
+		(instances
+			(project "WindPCB"
+				(path "/da20d695-47ed-4f24-a1bd-fc5873563b4c"
+					(reference "R12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 62.23 -95.25 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "cb3ba9ad-7d66-49bb-8da6-7ae9fa5b4dca")
+		(property "Reference" "C16"
+			(at 65.73 -96.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10uF"
+			(at 65.73 -93.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 62.23 -95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 62.23 -95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 62.23 -95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21A106KOQNNNE"
+			(at 62.23 -95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 62.23 -95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C1713"
+			(at 62.23 -95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "9b801954-c45d-411d-9294-be64515a5232")
+		)
+		(pin "2"
+			(uuid "c9fbc6f3-e402-4d7f-938e-6628e9a30973")
+		)
+		(instances
+			(project "WindPCB"
+				(path "/da20d695-47ed-4f24-a1bd-fc5873563b4c"
+					(reference "C16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 62.23 -88.9 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "2976d284-b8c2-494c-8ff9-133ec95460ce")
+		(property "Reference" "#PWR0126"
+			(at 62.23 -82.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 62.23 -85.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 62.23 -88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 62.23 -88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 62.23 -88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "79cfbe3d-98c8-4250-8576-bd4d30e8bc4d")
+		)
+		(instances
+			(project "WindPCB"
+				(path "/da20d695-47ed-4f24-a1bd-fc5873563b4c"
+					(reference "#PWR0126")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 168.91 143.51 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "cd9ffd10-729a-4646-b600-411db2261ab7")
+		(property "Reference" "#FLG05"
+			(at 168.91 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 168.91 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 168.91 143.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 168.91 143.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from , ground"
+			(at 168.91 143.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "04c6370a-6534-455e-8590-debc5c875659")
+		)
+		(instances
+			(project "WindPCB"
+				(path "/da20d695-47ed-4f24-a1bd-fc5873563b4c"
+					(reference "#FLG05")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 175.26 130.81) (xy 175.26 133.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6325ff9e-7426-432f-84b2-c8e607fc487c")
+	)
+	(wire
+		(pts
+			(xy 175.26 140.97) (xy 175.26 143.51)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "995c4d0d-d386-47d9-b34d-f62a2f526c52")
+	)
+	(wire
+		(pts
+			(xy 163.83 143.51) (xy 168.91 143.51)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "659b1705-3108-414f-a48f-8180292754b5")
+	)
+	(wire
+		(pts
+			(xy 168.91 143.51) (xy 175.26 143.51)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aa1427f8-604d-4e56-86f1-72aab4080b2b")
+	)
+	(junction
+		(at 168.91 143.51)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4040fb1e-b13a-4264-aaf8-31c1da97f432")
+	)
+	(wire
+		(pts
+			(xy 62.23 -99.06) (xy 80.01 -99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c1196124-a377-4d85-b0c9-9cd1fe7f2885")
+	)
+	(wire
+		(pts
+			(xy 62.23 -91.44) (xy 62.23 -88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "386fd6f2-c3d8-4608-b6bc-bc3fc76dcdb0")
+	)
+	(junction
+		(at 80.01 -99.06)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d647f715-12d7-47c0-a75f-3ab1331b615b")
+	)
+	(label "3V3_ADC"
+		(at 163.83 143.51 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ea616d88-fe46-43d0-9d9e-3ad80b67dc53")
 	)
 	(symbol
 		(lib_id "Device:R")

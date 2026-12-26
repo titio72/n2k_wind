@@ -28,7 +28,7 @@ Reference designators below are the v2.1 ones (they differ from v2.0).
 
  +12V --> K7803-500R3 (U4) --> 3V3_TSR (C11) --> U7 -+
             (C14 in, C15 out)                         |
-                                                      +--> +3.3V --> XIAO 3V3 pin (U3.12), MCP3202 (U6),
+                                                      +--> +3.3V --> XIAO 3V3 pin (U3.12), MCP3202 (U6, through R12),
  XIAO onboard LDO (from VBUS) ------------------------+              74AHC1G14 (U1), TCAN3413 VCC + VIO (U2),
                                                                      R7, R9
 
@@ -68,7 +68,8 @@ K7803-500R3 (36 V), C10 (35 V), C13/C14 (50 V).
 | Rail | Source(s) | Loads |
 |------|-----------|-------|
 | `+12V` | NMEA 2000 via JP1, F2, D3; bulk C10 | U4, U5 |
-| `+3.3V` | max(K7803 via U7, XIAO onboard LDO) | XIAO (3V3 pin), MCP3202 VDD/VREF (U6), 74AHC1G14 (U1), TCAN3413 VCC and VIO (U2), TXD pull-up R7, CS pull-up R9 |
+| `+3.3V` | max(K7803 via U7, XIAO onboard LDO) | XIAO (3V3 pin), 74AHC1G14 (U1), TCAN3413 VCC and VIO (U2), TXD pull-up R7, CS pull-up R9, `3V3_ADC` via R12 |
+| `3V3_ADC` | `+3.3V` through R12 (10 Ω) | MCP3202 VDD/VREF (U6), with C3 (100 nF) and C9 (10 µF) |
 | `+8V` | 78M08 via fuse F1 (250 mA) | Wind sensor supply, SPEED pull-up R5 |
 
 - U4 (K7803-500R3) gives 500 mA. The worst case is about 450 mA (estimate: 350 mA
@@ -77,8 +78,12 @@ K7803-500R3 (36 V), C10 (35 V), C13/C14 (50 V).
   C15 (22 µF) on the output.
 - The net is still called `3V3_TSR`, after the TSR 1-2433 that U4 replaced.
 - The TCAN3413 needs 3.0–3.6 V and draws up to 55 mA while it drives the bus
-  (60 Ω load). That current comes in pulses with the CAN traffic, on the same rail
-  that is the MCP3202 reference (see V5).
+  (60 Ω load), in pulses while this board transmits. C16 (10 µF), next to C8, supplies
+  those pulses locally.
+- The MCP3202 uses its supply pin as the reference, so R12 with C3 and C9 filters it
+  above about 1.6 kHz (CAN pulses, converter ripple, fast radio peaks). R12 drops at most about
+  5 mV, which calibration absorbs. Slow changes of `+3.3V` still reach the reference.
+  Connect nothing else to `3V3_ADC` (see V5).
 - `+8V` exists only when NMEA 2000 12 V is present. In USB-only mode the wind
   sensor is unpowered.
 - The 78M08 (U5, MC78M08BDTRKG, DPAK) needs roughly 10 V at its input. After D3 and F2 that means a supply
@@ -105,7 +110,7 @@ K7803-500R3 (36 V), C10 (35 V), C13/C14 (50 V).
 - The XIAO LDO is **awake** because it is fed straight from VBUS. If it sits above the K7803 it carries the whole 3.3 V load, including the CAN transceiver's pulses (up to 55 mA). This is the one case where the LDO is not idle and may run warm.
 - No current flows into VBUS or the K7803 output (R5).
 - Either source can be unplugged while the other keeps the board running (R6). Expect only a brief dip at the handover.
-- `+3.3V` is also the MCP3202 reference. A change of source (K7803 ↔ XIAO LDO) shifts the reference by a few tens of mV, so ADC readings taken in this mode can differ slightly from normal operation.
+- `+3.3V` is also the MCP3202 reference (through R12). A change of source (K7803 ↔ XIAO LDO) shifts the reference by a few tens of mV, so ADC readings taken in this mode can differ slightly from normal operation.
 
 ## 5. Debug-session cautions (both connected)
 
@@ -121,7 +126,7 @@ K7803-500R3 (36 V), C10 (35 V), C13/C14 (50 V).
 | V2 | LM66100 (U7) reverse leakage in the blocking state (not confirmed from the datasheet text read so far). | Measure `3V3_TSR` with USB only. It should not rise. |
 | V3 | Which source wins `+3.3V` in the "both" case. | Probe each side of U7 with both connected. |
 | V4 | Wind sensor current, and U5 temperature. | Measure the current in the `+8V` wire, then touch / thermocouple on U5 at 14.4 V input. |
-| V5 | Whether CAN traffic disturbs the ADC reference, now that U2 shares `+3.3V` with the MCP3202. | Compare SIN/COS noise with the CAN bus idle and busy; look at `+3.3V` at U6 with a scope. |
+| V5 | Whether CAN traffic disturbs the ADC reference, since U2 and the MCP3202 share `+3.3V` (through R12). | Compare SIN/COS noise with the CAN bus idle and busy; look at `+3.3V` and at U6 pin 8 (`3V3_ADC`) with a scope. |
 
 ## 7. Bring-up checklist
 
