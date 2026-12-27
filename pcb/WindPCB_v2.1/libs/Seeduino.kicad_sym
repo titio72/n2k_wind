@@ -66,7 +66,7 @@
 			)
 		)
 		(symbol "SeeeduinoXIAO_1_1"
-			(pin unspecified line
+			(pin bidirectional line
 				(at -21.59 11.43 0)
 				(length 2.54)
 				(name "PA02_A0_D0"
@@ -84,7 +84,7 @@
 					)
 				)
 			)
-			(pin unspecified line
+			(pin bidirectional line
 				(at -21.59 7.62 0)
 				(length 2.54)
 				(name "PA4_A1_D1"
@@ -102,7 +102,7 @@
 					)
 				)
 			)
-			(pin unspecified line
+			(pin bidirectional line
 				(at -21.59 3.81 0)
 				(length 2.54)
 				(name "PA10_A2_D2"
@@ -120,7 +120,7 @@
 					)
 				)
 			)
-			(pin unspecified line
+			(pin bidirectional line
 				(at -21.59 0 0)
 				(length 2.54)
 				(name "PA11_A3_D3"
@@ -138,7 +138,7 @@
 					)
 				)
 			)
-			(pin unspecified line
+			(pin bidirectional line
 				(at -21.59 -3.81 0)
 				(length 2.54)
 				(name "PA8_A4_D4_SDA"
@@ -156,7 +156,7 @@
 					)
 				)
 			)
-			(pin unspecified line
+			(pin bidirectional line
 				(at -21.59 -7.62 0)
 				(length 2.54)
 				(name "PA9_A5_D5_SCL"
@@ -174,7 +174,7 @@
 					)
 				)
 			)
-			(pin unspecified line
+			(pin bidirectional line
 				(at -21.59 -11.43 0)
 				(length 2.54)
 				(name "PB08_A6_D6_TX"
@@ -354,7 +354,7 @@
 					)
 				)
 			)
-			(pin unspecified line
+			(pin bidirectional line
 				(at 20.32 0 180)
 				(length 2.54)
 				(name "PA6_A10_D10_MOSI"
@@ -372,7 +372,7 @@
 					)
 				)
 			)
-			(pin unspecified line
+			(pin bidirectional line
 				(at 20.32 -3.81 180)
 				(length 2.54)
 				(name "PA5_A9_D9_MISO"
@@ -390,7 +390,7 @@
 					)
 				)
 			)
-			(pin unspecified line
+			(pin bidirectional line
 				(at 20.32 -7.62 180)
 				(length 2.54)
 				(name "PA7_A8_D8_SCK"
@@ -408,7 +408,7 @@
 					)
 				)
 			)
-			(pin unspecified line
+			(pin bidirectional line
 				(at 20.32 -11.43 180)
 				(length 2.54)
 				(name "PB09_A7_D7_RX"
