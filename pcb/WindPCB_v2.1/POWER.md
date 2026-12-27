@@ -80,6 +80,9 @@ K7803-500R3 (36 V), C10 (35 V), C13/C14 (50 V).
 - The TCAN3413 needs 3.0–3.6 V and draws up to 55 mA while it drives the bus
   (60 Ω load), in pulses while this board transmits. C16 (10 µF), next to C8, supplies
   those pulses locally.
+- C17 (10 µF) sits under the XIAO, right at its 3V3 and GND pins (U3.12, U3.13), and
+  supplies the fast part of the radio peaks. The XIAO must be fitted on header pins or a
+  socket, not soldered flat to the board.
 - The MCP3202 uses its supply pin as the reference, so R12 with C3 and C9 filters it
   above about 1.6 kHz (CAN pulses, converter ripple, fast radio peaks). R12 drops at most about
   5 mV, which calibration absorbs. Slow changes of `+3.3V` still reach the reference.

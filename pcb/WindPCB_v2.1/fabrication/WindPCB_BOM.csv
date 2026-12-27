@@ -3,7 +3,7 @@
 "C2","10nF","Capacitor_SMD:C_0603_1608Metric","1","CC0603KRX7R9BB103","Yageo","C100042"
 "C7","22nF","Capacitor_SMD:C_0805_2012Metric","1","CC0805KRX7R9BB223","Yageo","C107147"
 "C8","100nF","Capacitor_SMD:C_0603_1608Metric","1","CC0603KRX7R9BB104","Yageo","C14663"
-"C9, C12, C16","10uF","Capacitor_SMD:C_0805_2012Metric","3","CL21A106KOQNNNE","Samsung Electro-Mechanics","C1713"
+"C9, C12, C16, C17","10uF","Capacitor_SMD:C_0805_2012Metric","4","CL21A106KOQNNNE","Samsung Electro-Mechanics","C1713"
 "C10","100uF 35V","Capacitor_SMD:CP_Elec_8x10","1","EEE-FK1V101P","Panasonic","C128462"
 "C11","100uF 6.3V","Capacitor_SMD:CP_Elec_6.3x5.8","1","EEE-FK0J101AP","Panasonic","C336737"
 "C13","1uF 50V","Capacitor_SMD:C_0603_1608Metric","1","CL10B105KB8NQNC","Samsung Electro-Mechanics","C5199872"
