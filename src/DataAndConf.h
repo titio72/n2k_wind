@@ -81,11 +81,21 @@ struct correction_status
   double aws = NAN; // sent AWS, kn
 };
 
+// NMEA 2000 counters since boot
+struct n2k_stats
+{
+  uint32_t sent = 0;     // messages accepted for sending
+  uint32_t failed = 0;   // messages that could not be sent
+  uint32_t received = 0; // messages received
+  uint32_t dropped = 0;  // received CAN frames lost
+  uint8_t open = 0;      // the CAN interface is open
+};
+
 struct all_data
 {
   // system data
   uint8_t n2k_err = 1;
-  unsigned long n2k_rx_dropped = 0; // received CAN frames lost since boot
+  n2k_stats n2k;
   unsigned long heap = 0;
 
   wind_data wind;

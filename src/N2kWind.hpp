@@ -7,6 +7,8 @@
 #include "WindUtil.h"
 #include "WindCorrection.h"
 #include "CorrectionProtocol.h"
+#include "DataAndConf.h"
+#include "N2kError.h"
 
 #ifndef N2K_ENABLED
 #define N2K_ENABLED true
@@ -97,7 +99,7 @@ public:
 
             last_stats = s;
             no_stats = false;
-            n2k_err = s.fail>0; //!n2k.is_bus_connected();
+            n2k_err = error_monitor.update(milliseconds, s.canbus != 0, s.fail);
         }
     }
 
@@ -106,10 +108,15 @@ public:
         return n2k_err;
     }
 
-    // received CAN frames lost since boot
-    unsigned long get_rx_dropped()
+    n2k_stats get_stats() const
     {
-        return last_stats.dropped;
+        n2k_stats s;
+        s.sent = last_stats.sent;
+        s.failed = last_stats.fail;
+        s.received = last_stats.recv;
+        s.dropped = last_stats.dropped;
+        s.open = last_stats.canbus;
+        return s;
     }
 
 private:
@@ -118,6 +125,7 @@ private:
     N2KStats last_stats;
     bool no_stats;
     bool n2k_err;
+    N2kErrorMonitor error_monitor;
 };
 
 #endif

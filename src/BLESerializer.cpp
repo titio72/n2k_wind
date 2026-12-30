@@ -70,7 +70,13 @@ ByteBuffer& make_message(const configuration &conf, const all_data &wdata, const
             << i_corr_aws                               // +8 u16 0.1 kn, 0xFFFF = n/a
             // candidate calibration recorded so far (low > high = nothing recorded yet)
             << calib.get_candidate_range_sin()          // +10 u16 low, u16 high
-            << calib.get_candidate_range_cos();         // +14 u16 low, u16 high
+            << calib.get_candidate_range_cos()          // +14 u16 low, u16 high
+            // NMEA 2000 counters since boot
+            << wdata.n2k.sent                           // +18 u32
+            << wdata.n2k.failed                         // +22 u32
+            << wdata.n2k.received                       // +26 u32
+            << wdata.n2k.dropped                        // +30 u32
+            << wdata.n2k.open;                          // +34 u8
 
     return buffer;
 }

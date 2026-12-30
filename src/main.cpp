@@ -135,13 +135,15 @@ void do_log(const configuration &conf, const all_data &wdata, const Wind360 &cal
 {
   if (!Log::is_enabled()) return;
   
-  Log::trace("[APP] Wind %s Sin/Cos {%d[%d..%d]/%d[%d..%d] %.1f} Dir {%5.1f[%5.1f]} Speed {%.1fKn/%.1fHz} Auto {%d} Err {%d %d} RxDrop {%lu}",
+  Log::trace("[APP] Wind %s Sin/Cos {%d[%d..%d]/%d[%d..%d] %.1f} Dir {%5.1f[%5.1f]} Speed {%.1fKn/%.1fHz} Auto {%d} Err {%d %d} N2K tx {%lu/%lu} rx {%lu} drop {%lu}",
              conf.vane_type ? "ST60" : "ST50",
              wdata.wind.i_sin, conf.sin_range.low(), conf.sin_range.high(),
              wdata.wind.i_cos, conf.cos_range.low(), conf.cos_range.high(),
              wdata.wind.ellipse, wdata.wind.angle, wdata.wind.smooth_angle,
              wdata.wind.speed, wdata.wind.frequency,
-             calibration.is_enabled(), wdata.wind.angle_error, wdata.n2k_err, wdata.n2k_rx_dropped);
+             calibration.is_enabled(), wdata.wind.angle_error, wdata.n2k_err,
+             (unsigned long)wdata.n2k.sent, (unsigned long)wdata.n2k.failed,
+             (unsigned long)wdata.n2k.received, (unsigned long)wdata.n2k.dropped);
 
   if (cal_progr.size())
   {
@@ -282,7 +284,7 @@ void _loop()
       n2k_wind.send_N2K(out.awa, out.aws, current_data.wind.ellipse, out.status);
     }
     current_data.n2k_err = n2k_wind.is_n2k_err() ? 1 : 0;
-    current_data.n2k_rx_dropped = n2k_wind.get_rx_dropped();
+    current_data.n2k = n2k_wind.get_stats();
 
     // update led
     update_led(current_data.wind);

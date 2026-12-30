@@ -463,7 +463,7 @@ void test_make_message_correction_status(void) {
     make_message(conf, data, calib, buf);
 
     size_t off = correction_offset(calib);
-    TEST_ASSERT_EQUAL_UINT32(off + 10 + 8, buf.length()); // correction status + candidate ranges
+    TEST_ASSERT_EQUAL_UINT32(off + 10 + 8 + 17, buf.length()); // correction status + candidate ranges + N2K stats
     TEST_ASSERT_TRUE(buf.length() <= 125); // one BLE packet: MTU 128 - 3
     TEST_ASSERT_EQUAL_HEX32(0x5330A1DE, get_uint32(buf, off));
     TEST_ASSERT_EQUAL_UINT8(1, get_uint8(buf, off + 4));
@@ -559,6 +559,29 @@ static correction_table make_t1()
 static uint32_t le32(const uint8_t *p)
 {
     return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
+}
+
+void test_make_message_n2k_stats(void) {
+    configuration conf = create_default_config();
+    all_data data = create_default_data();
+    data.n2k.sent = 100000;
+    data.n2k.failed = 3;
+    data.n2k.received = 0x01020304;
+    data.n2k.dropped = 7;
+    data.n2k.open = 1;
+    Calibration calib;
+    ByteBuffer buf(256);
+    make_message(conf, data, calib, buf);
+
+    // appended last: the older fields keep their offsets
+    size_t off = 43 + 1 + calib.get_wind360().buffer_size() + 1 + 18;
+    TEST_ASSERT_EQUAL_UINT32(off + 17, buf.length());
+    TEST_ASSERT_TRUE(buf.length() <= 125); // one BLE packet: MTU 128 - 3
+    TEST_ASSERT_EQUAL_UINT32(100000, get_uint32(buf, off));
+    TEST_ASSERT_EQUAL_UINT32(3, get_uint32(buf, off + 4));
+    TEST_ASSERT_EQUAL_UINT32(0x01020304, get_uint32(buf, off + 8));
+    TEST_ASSERT_EQUAL_UINT32(7, get_uint32(buf, off + 12));
+    TEST_ASSERT_EQUAL_UINT8(1, get_uint8(buf, off + 16));
 }
 
 void test_make_table_message_t1(void) {
@@ -678,6 +701,7 @@ int main(int argc, char **argv) {
     RUN_TEST(test_make_message_correction_awa_wraps);
     RUN_TEST(test_make_message_candidate_ranges);
     RUN_TEST(test_make_message_candidate_ranges_empty);
+    RUN_TEST(test_make_message_n2k_stats);
     RUN_TEST(test_make_table_message_t1);
     RUN_TEST(test_make_table_message_crc_is_table_id);
     RUN_TEST(test_make_table_message_empty);
