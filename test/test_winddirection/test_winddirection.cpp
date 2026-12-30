@@ -595,8 +595,25 @@ void test_read_data_mixed_valid_invalid(void) {
 // Run All Tests
 // ============================================================================
 
+/**
+ * The configured alpha is per 250 ms; reading every WIND_SENSING_PERIOD must not change the time constant.
+ */
+void test_read_data_smoothing_is_rescaled_to_the_sensing_period(void) {
+    WindDirection wd(16, 17);
+    configuration conf = create_default_config(); // angle smoothing 50%
+    wd.apply_configuration(conf);
+    wind_data wd_data = create_default_wind_data(); // smooth_angle 0
+
+    wd.loop_micros(1000, 2000, 3400); // cos mid, sin max: 90 degrees
+    wd.read_data(wd_data, conf, 1000);
+
+    double expected = 90.0 * (1.0 - pow(0.5, WIND_SENSING_PERIOD / 250.0));
+    TEST_ASSERT_DOUBLE_WITHIN(0.1, expected, wd_data.smooth_angle);
+}
+
 void setup(void) {
     UNITY_BEGIN();
+    RUN_TEST(test_read_data_smoothing_is_rescaled_to_the_sensing_period);
     
     // Construction & Initialization
     RUN_TEST(test_construction);

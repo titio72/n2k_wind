@@ -240,19 +240,37 @@ void _loop()
   static all_data current_data;
   unsigned long t_ms = millis();
   static unsigned long t0 = t_ms;
-  static unsigned long wind_n2k_t0 = t_ms;
+  static unsigned long wind_t0 = t_ms;
   static int x = 0;
+
+  // wind angle: read and sent on the N2K bus
+  if (periodic_due(t_ms, wind_t0, WIND_SENSING_PERIOD))
+  {
+    wind_direction.apply_configuration(conf);
+    wind_direction.read_data(current_data.wind, conf, t_ms);
+    #ifdef SENSOR_SUPPLY_PIN
+    apply_sensor_supply(current_data.wind, sensor_supply.update(sensor_supply_mv, t_ms));
+    #endif
+
+    manage_correction_table(t_ms); // a new table goes out before any sample using it
+    wind_output out = compute_wind_output(table_active, table_id, current_data.get_out_angle(conf), current_data.wind.speed);
+    current_data.correction.table_id = table_id;
+    current_data.correction.enabled = table_active.enabled;
+    current_data.correction.corrected = out.corrected ? 1 : 0;
+    current_data.correction.awa = out.awa;
+    current_data.correction.aws = out.aws;
+    n2k_wind.send_N2K(out.awa, out.aws, current_data.wind.ellipse, out.status);
+  }
+
   if (check_elapsed(t_ms, t0, MAIN_LOOP_PERIOD_LOW_FREQ))
   {
     current_data.heap = get_free_mem();
 
     // reload configuration
     wind_speed.apply_configuration(conf);
-    wind_direction.apply_configuration(conf);
     calibration.apply_configuration(conf);
     
     // read data
-    wind_direction.read_data(current_data.wind, conf,  t_ms);
     if (x==0) wind_speed.read_data(current_data.wind, conf, t_ms);
     x = (x + 1) % SPEED_SENSING_PERIOD_MULTIPLIER; // read speed every 4 loops to reduce noise
     
@@ -271,18 +289,6 @@ void _loop()
     ble_wind.send_BLE(conf, current_data, calibration);
     ble_wind.loop(t_ms);
 
-    // send data to n2k
-    manage_correction_table(t_ms);
-    if (check_elapsed(t_ms, wind_n2k_t0, WIND_N2K_DATA_FREQ))
-    {
-      wind_output out = compute_wind_output(table_active, table_id, current_data.get_out_angle(conf), current_data.wind.speed);
-      current_data.correction.table_id = table_id;
-      current_data.correction.enabled = table_active.enabled;
-      current_data.correction.corrected = out.corrected ? 1 : 0;
-      current_data.correction.awa = out.awa;
-      current_data.correction.aws = out.aws;
-      n2k_wind.send_N2K(out.awa, out.aws, current_data.wind.ellipse, out.status);
-    }
     current_data.n2k_err = n2k_wind.is_n2k_err() ? 1 : 0;
     current_data.n2k = n2k_wind.get_stats();
 
@@ -300,7 +306,7 @@ void _loop()
   // address claims and requests addressed to us.
   n2k_wind.loop(t_ms);
 
-  delay(25);
+  delay(10); // short enough to send wind close to every WIND_SENSING_PERIOD
 }
 
 #ifndef PIO_UNIT_TESTING

@@ -141,7 +141,8 @@ void WindDirectionMCP320x::read_data(wind_data &wd, configuration &conf, unsigne
         double v_cos = cos_calib_range.to_analog(-1, 1, wd.i_cos);
         wd.ellipse = sqrt(v_sin * v_sin + v_cos * v_cos);
         wd.angle = norm_deg(to_degrees(atan2(v_sin, v_cos)));
-        wd.smooth_angle = lpf_angle(wd.smooth_angle, wd.angle, conf.get_angle_smoothing_factor());
+        wd.smooth_angle = lpf_angle(wd.smooth_angle, wd.angle,
+            rescale_alpha(conf.get_angle_smoothing_factor(), ANGLE_SMOOTHING_REFERENCE_PERIOD, WIND_SENSING_PERIOD));
         set_error(wd.angle_error, false, WIND_ERROR_NO_SIGNAL);
     }
     last_read_time = milliseconds;

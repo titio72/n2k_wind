@@ -515,6 +515,30 @@ void test_set_error_no_interference(void) {
 // Run All Tests
 // ============================================================================
 
+void test_rescale_alpha(void) {
+    // the extremes keep their meaning whatever the period
+    TEST_ASSERT_DOUBLE_WITHIN(1e-9, 0.0, rescale_alpha(0.0, 250, 100));
+    TEST_ASSERT_DOUBLE_WITHIN(1e-9, 1.0, rescale_alpha(1.0, 250, 100));
+    // 5 steps of 100 ms smooth as much as 2 steps of 250 ms
+    double a = rescale_alpha(0.5, 250, 100);
+    TEST_ASSERT_DOUBLE_WITHIN(1e-9, pow(0.5, 2), pow(1.0 - a, 5));
+}
+
+void test_periodic_due_keeps_the_average_rate(void) {
+    unsigned long last = 1000;
+    int fired = 0;
+    for (unsigned long t = 1000; t <= 2000; t += 37) // loop passes, not multiples of 100
+        if (periodic_due(t, last, 100)) fired++;
+    TEST_ASSERT_EQUAL_INT(9, fired); // t ends at 1999: 1100..1900
+}
+
+void test_periodic_due_does_not_burst_after_a_stall(void) {
+    unsigned long last = 1000;
+    TEST_ASSERT_TRUE(periodic_due(1550, last, 100));
+    TEST_ASSERT_FALSE(periodic_due(1560, last, 100));
+    TEST_ASSERT_TRUE(periodic_due(1650, last, 100));
+}
+
 void setup(void) {
     UNITY_BEGIN();
     
@@ -561,6 +585,9 @@ void setup(void) {
     RUN_TEST(test_lpf_angle_alpha_zero);
     RUN_TEST(test_lpf_angle_alpha_one);
     RUN_TEST(test_lpf_angle_alpha_blend);
+    RUN_TEST(test_rescale_alpha);
+    RUN_TEST(test_periodic_due_keeps_the_average_rate);
+    RUN_TEST(test_periodic_due_does_not_burst_after_a_stall);
     
     // Error flag tests
     RUN_TEST(test_set_error_set_flag);

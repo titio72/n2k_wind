@@ -51,6 +51,14 @@ bool parse_value(int32_t &target_value, const char *s_value, int32_t max_value, 
 
 double lpf_angle(double previous, double current, double alpha);
 
+// An LPF coefficient tuned for one sample every from_ms, converted to one every
+// to_ms with the same time constant.
+double rescale_alpha(double alpha, double from_ms, double to_ms);
+
+// True once every period on average, however unevenly it is polled. After a
+// stall of more than a period it restarts from now instead of catching up.
+bool periodic_due(unsigned long now, unsigned long &last, unsigned long period);
+
 void set_error(uint8_t& error, bool condition, uint8_t error_flag);
 
 #endif

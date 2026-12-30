@@ -21,6 +21,7 @@ const uint8_t TEMP_ERROR_OK = 0x00;
 
 #define DEFAULT_WIND_SPEED_SMOOTHING 50 // %
 #define DEFAULT_WIND_ANGLE_SMOOTHING 50 // %
+#define ANGLE_SMOOTHING_REFERENCE_PERIOD 250L // (millis) the angle smoothing setting is the LPF alpha at this sample period
 #define DEFAULT_STW_SMOOTHING 50 // %
 #define DEFAULT_TEMP_SMOOTHING 50 // %
 
@@ -64,7 +65,8 @@ Raymarine says that 20Hz (10Hz considering a full revolution) is 20Knots, which 
 
 // main loop
 #define MAIN_LOOP_PERIOD_LOW_FREQ 250L // (millis) regulates the main loop used to read sensors and interacts with N2K & BLE
-#define WIND_N2K_DATA_FREQ 500L // (millis) regulates how frequently send out wind info on the N2K bus
+#define WIND_N2K_DATA_FREQ 100L // (millis) regulates how frequently send out wind info on the N2K bus
+#define WIND_SENSING_PERIOD WIND_N2K_DATA_FREQ // (millis) wind angle read period: every message carries a fresh one
 #define STW_N2K_DATA_FREQ 1000L // (millis) regulates how frequently send out speed through water info on the N2K bus
 #define CORRECTION_TABLE_FIRST_BROADCAST 5000L // (millis) first PGN 130900 broadcast after boot
 #define CORRECTION_TABLE_BROADCAST_PERIOD 60000L // (millis) PGN 130900 repeat period

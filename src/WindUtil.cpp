@@ -114,6 +114,19 @@ bool parse_value(int32_t &target_value, const char *s_value, int32_t max_value, 
     return false;
 }
 
+double rescale_alpha(double alpha, double from_ms, double to_ms)
+{
+    return 1.0 - pow(1.0 - alpha, to_ms / from_ms);
+}
+
+bool periodic_due(unsigned long now, unsigned long &last, unsigned long period)
+{
+    if (now - last < period) return false;
+    last += period;
+    if (now - last >= period) last = now;
+    return true;
+}
+
 double lpf_angle(double previous, double current, double alpha)
 {
     if (isnan(previous)) return current;
