@@ -8,7 +8,7 @@
 "C11","100uF 6.3V","Capacitor_SMD:CP_Elec_6.3x5.8","1","EEE-FK0J101AP","Panasonic","C336737"
 "C13","1uF 50V","Capacitor_SMD:C_0603_1608Metric","1","CL10B105KB8NQNC","Samsung Electro-Mechanics","C5199872"
 "C14","10uF 50V","Capacitor_SMD:C_1206_3216Metric","1","CL31A106KBHNNNE","Samsung Electro-Mechanics","C13585"
-"C15","22uF 25V","Capacitor_SMD:C_0805_2012Metric","1","CL21A226MAQNNNE","Samsung Electro-Mechanics","C45783"
+"C15","22uF 25V","Capacitor_SMD:C_0805_2012Metric","1","GRM21BR61E226ME44L","Murata","C86816"
 "D1","LED_RED","LED_SMD:LED_0805_2012Metric","1","150080RS75000","Wurth Elektronik","C5156920"
 "D2","SMAJ18CA","Diode_SMD:D_SMA","1","SMAJ18CA","Littelfuse","C151240"
 "D3","SS14","Diode_SMD:D_SMA","1","SS14-E3/61T","Vishay","C47460"

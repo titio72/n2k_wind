@@ -5965,7 +5965,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21A226MAQNNNE"
+		(property "MPN" "GRM21BR61E226ME44L"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5978,7 +5978,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Manufacturer" "Murata"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5991,7 +5991,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C45783"
+		(property "LCSC" "C86816"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
