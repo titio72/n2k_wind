@@ -241,13 +241,14 @@ void _loop()
   unsigned long t_ms = millis();
   static unsigned long t0 = t_ms;
   static unsigned long wind_t0 = t_ms;
-  static int x = 0;
 
-  // wind angle: read and sent on the N2K bus
+  // wind angle and speed: read and sent on the N2K bus
   if (periodic_due(t_ms, wind_t0, WIND_SENSING_PERIOD))
   {
     wind_direction.apply_configuration(conf);
     wind_direction.read_data(current_data.wind, conf, t_ms);
+    wind_speed.apply_configuration(conf);
+    wind_speed.read_data(current_data.wind, conf, t_ms);
     #ifdef SENSOR_SUPPLY_PIN
     apply_sensor_supply(current_data.wind, sensor_supply.update(sensor_supply_mv, t_ms));
     #endif
@@ -267,12 +268,7 @@ void _loop()
     current_data.heap = get_free_mem();
 
     // reload configuration
-    wind_speed.apply_configuration(conf);
     calibration.apply_configuration(conf);
-    
-    // read data
-    if (x==0) wind_speed.read_data(current_data.wind, conf, t_ms);
-    x = (x + 1) % SPEED_SENSING_PERIOD_MULTIPLIER; // read speed every 4 loops to reduce noise
     
     #ifdef SENSOR_SUPPLY_PIN
     apply_sensor_supply(current_data.wind, sensor_supply.update(sensor_supply_mv, t_ms));

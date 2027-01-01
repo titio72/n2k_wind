@@ -22,7 +22,18 @@ Correction: The only intended method to correct this is to use the correct type 
 #define USE_SPEED_SENSOR_INTERRUPT 0
 #endif
 
-WindSpeed::WindSpeed(int pin) : vane_type(VANE_TYPE_DEFAULT), speed_sensor(pin), last_valid_read_ts(0)
+// The timer task writes the window, the loop reads it
+#ifndef NATIVE
+#include <Arduino.h>
+static portMUX_TYPE window_lock = portMUX_INITIALIZER_UNLOCKED;
+#define LOCK_WINDOW() portENTER_CRITICAL(&window_lock)
+#define UNLOCK_WINDOW() portEXIT_CRITICAL(&window_lock)
+#else
+#define LOCK_WINDOW()
+#define UNLOCK_WINDOW()
+#endif
+
+WindSpeed::WindSpeed(int pin) : vane_type(VANE_TYPE_DEFAULT), speed_sensor(pin)
 {
 }
 
@@ -30,34 +41,25 @@ WindSpeed::~WindSpeed()
 {
 }
 
-void WindSpeed::read_data(wind_data &data, configuration &conf, unsigned long milliseconds)
+// Call every WIND_SENSING_PERIOD
+void WindSpeed::read_data(wind_data &data, configuration &conf, unsigned long)
 {
-  speed_sensor.set_alpha(conf.get_speed_smoothing_factor());
+  if (speed_sensor.get_pin() < 0)
+  {
+    data.speed_error = WIND_ERROR_NO_SIGNAL;
+    return;
+  }
 
-  double frequency = 0.0;
-  int counter = speed_sensor.get_counter();
-  if (counter > 2 || (milliseconds - last_valid_read_ts) > 999)
-  {
-    bool read = speed_sensor.read_data(milliseconds, frequency, counter);
-    if (read)
-    {
-      last_valid_read_ts = milliseconds;
-      data.frequency = frequency;
-      data.speed = frequency * adjustment_factor * ((vane_type == VANE_TYPE_ST60) ? HZ_TO_KNOTS_ST60 : HZ_TO_KNOTS_ST50);
-      data.speed_error = WIND_ERROR_OK;
-      //Log::tracex("WIND", "SpeedSensor", "Read speed sensor: counter {%d} frequency {%.2f}Hz speed {%.2f}knots", counter, frequency, data.speed);
-    }
-    else
-    {
-      data.speed_error = WIND_ERROR_NO_SIGNAL;
-    }
-  }
-  else
-  {
-    //Log::tracex("WIND", "WindSpeed", "Ignoring speed sensor reading: counter {%d} time since last valid reading {%lu}ms", counter, milliseconds - last_valid_read_ts);
-    // do nothing, keep previous value and wait for a valid reading
-    // this should decrease the frequency of wind speed updates for very light winds, but reduce noise
-  }
+  LOCK_WINDOW();
+  double frequency = window.frequency(last_micros);
+  UNLOCK_WINDOW();
+
+  double alpha = rescale_alpha(conf.get_speed_smoothing_factor(), SPEED_SMOOTHING_REFERENCE_PERIOD, WIND_SENSING_PERIOD);
+  smooth_frequency += alpha * (frequency - smooth_frequency);
+
+  data.frequency = smooth_frequency;
+  data.speed = data.frequency * adjustment_factor * ((vane_type == VANE_TYPE_ST60) ? HZ_TO_KNOTS_ST60 : HZ_TO_KNOTS_ST50);
+  data.speed_error = WIND_ERROR_OK;
 }
 
 void WindSpeed::apply_configuration(configuration &conf)
@@ -66,10 +68,17 @@ void WindSpeed::apply_configuration(configuration &conf)
   vane_type = conf.vane_type;
 }
 
-// the time is in micros! called from an ISR every 1ms
-void WindSpeed::loop_micros(unsigned long t)
+// the time is in micros! called every 1ms from the timer task, not from the loop.
+// The sensor counts the edges in its ISR; its counter is never reset here, so a change is a new edge.
+void WindSpeed::loop_micros(unsigned long t, int test_edges)
 {
   speed_sensor.loop_micros(t);
+  int edges = test_edges >= 0 ? test_edges : speed_sensor.get_counter();
+
+  LOCK_WINDOW();
+  for (; seen_edges != edges; seen_edges++) window.edge(t);
+  last_micros = t;
+  UNLOCK_WINDOW();
 }
 
 void WindSpeed::setup()

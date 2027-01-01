@@ -4,6 +4,8 @@
 #define USE_SPEED_SENSOR_INTERRUPT 1 // set to true to use SpeedSensorInterrupt instead of SpeedSensor
 
 
+#include "SpeedWindow.h"
+
 struct wind_data;
 struct configuration;
 
@@ -19,13 +21,11 @@ public:
     WindSpeed(int pin);
     ~WindSpeed();
 
-    unsigned long get_sample_age() const { return speed_sensor.get_sample_age(); }
-
     void setup();
 
     void read_data(wind_data &data, configuration & conf, unsigned long milliseconds);
 
-    void loop_micros(unsigned long now_micros);
+    void loop_micros(unsigned long now_micros, int test_edges = -1); // test_edges: total edges so far
 
     void apply_configuration(configuration& conf);
 
@@ -39,7 +39,10 @@ private:
     double adjustment_factor = 1.0;
     uint8_t vane_type;
 
-    unsigned long last_valid_read_ts = 0;
+    SpeedWindow window;
+    int seen_edges = 0;
+    uint32_t last_micros = 0;
+    double smooth_frequency = 0.0;
 };
 
 #endif
