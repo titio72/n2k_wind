@@ -58,6 +58,7 @@ nav:
       - 3. Install and wire: wiring.md
       - 4. Install the app: app.md
       - 5. Calibrate and correct: calibrate.md
+  - Response time: response-time.md
   - Reference: reference.md
 
 validation:
